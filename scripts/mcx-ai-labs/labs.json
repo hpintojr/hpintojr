@@ -424,7 +424,7 @@
         }
       ],
       "video": {
-        "src": "/media/mercury-cx-discovery-presentation.mp4",
+        "src": "/media/presentation.mp4",
         "poster": "/media/mercury-cx-discovery-poster.jpg",
         "title": "My presentation",
         "meta": "4 min 15 s &middot; recorded in my own voice",
@@ -450,14 +450,14 @@
             "tag": "Reusable skill &middot; MD",
             "title": "ux-persona-builder &amp; market packet",
             "body": "The portable ChatGPT/Claude skill specification plus the 5-source B2B market discovery packet.",
-            "href": "/MCX-AI-Labs/files/synthetic-research-cx-discovery/ux-persona-builder-skill.md",
+            "href": "/ux-persona-builder-skill.md",
             "link": "Download the skill"
           },
           {
             "tag": "Reader",
             "title": "Recording script",
             "body": "The timed script with screen cues and reading controls, as used for the recording.",
-            "href": "/MCX-AI-Labs/files/synthetic-research-cx-discovery/Recording_Script.md",
+            "href": "/Recording_Script.md",
             "link": "Read the script"
           }
         ]
@@ -468,12 +468,12 @@
           "items": [
             {
               "label": "Recording script",
-              "href": "/files/Recording_Script.md",
+              "href": "/Recording_Script.md",
               "meta": "MD &middot; timed four-minute walkthrough"
             },
             {
               "label": "All 11 step prompts",
-              "href": "/files/All_11_Step_Prompts.md",
+              "href": "/All_11_Step_Prompts.md",
               "meta": "MD &middot; complete prompt chain"
             }
           ]
@@ -483,17 +483,17 @@
           "items": [
             {
               "label": "Leadership brief",
-              "href": "/files/Leadership_Brief.md",
+              "href": "/Leadership_Brief.md",
               "meta": "MD &middot; the recommendation and why"
             },
             {
               "label": "Verification record",
-              "href": "/files/Verification_Record.md",
+              "href": "/Verification_Record.md",
               "meta": "MD &middot; every check and what remains unvalidated"
             },
             {
               "label": "Reusable ux-persona-builder skill",
-              "href": "/files/ux-persona-builder-skill.md",
+              "href": "/ux-persona-builder-skill.md",
               "meta": "MD &middot; portable skill workflow"
             }
           ]
@@ -503,7 +503,7 @@
           "items": [
             {
               "label": "Mercury CRM market packet",
-              "href": "/files/Mercury_CRM_Market_Packet.txt",
+              "href": "/Mercury_CRM_Market_Packet.txt",
               "meta": "TXT &middot; 5-source evidence packet"
             }
           ]
