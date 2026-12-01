@@ -3,7 +3,7 @@
   "sessions": [
     {
       "slug": "2026-11-30",
-      "status": "upcoming",
+      "status": "completed",
       "dateLabel": "Monday, Nov 30",
       "longDate": "Monday, November 30, 2026",
       "shortDate": "Nov 30",
@@ -28,7 +28,7 @@
       },
       "resource": {
         "title": "AI Harness Starter Guide",
-        "kicker": "For the cohort · free download",
+        "kicker": "For the cohort \u00b7 free download",
         "href": "/strategy/AI-Harness-Starter-Guide.pdf",
         "body": "A short report on getting more out of your AI agent while burning fewer tokens: 27 free agent skills from AI Hero and how to install them in Claude Code, Codex and other agents, a primer on Composio for connecting your apps through one MCP, and four habits for a smarter agent on fewer tokens. We'll walk through it live in hour one.",
         "points": [
@@ -37,7 +37,7 @@
           "Composio: one connection for your apps and saved skills",
           "Four habits that cut token burn"
         ],
-        "meta": "PDF · 7 pages"
+        "meta": "PDF \u00b7 7 pages"
       },
       "upcomingWeek": [],
       "ogImage": "og-2026-11-30.jpg",
@@ -96,6 +96,49 @@
         "body": "Members brought real projects, AI setups and questions, and we worked them live."
       },
       "upcomingWeek": []
+    },
+    {
+      "slug": "2026-12-07",
+      "status": "upcoming",
+      "dateLabel": "Monday, Dec 7",
+      "longDate": "Monday, December 7, 2026",
+      "shortDate": "Dec 7",
+      "timeLabel": "3:00 to 5:00 PM PT",
+      "etLabel": "6:00 to 8:00 PM ET",
+      "startUtc": "2026-12-07T23:00:00Z",
+      "endUtc": "2026-12-08T01:00:00Z",
+      "meetUrl": "https://meet.google.com/pnf-bhve-vek",
+      "sulusFormId": "z17688hjrbema3tck9z96wev0n8k9fj1",
+      "headlineA": "Two hours.",
+      "headlineB": "Study session, then open Q&A.",
+      "lede": "We're back from Thanksgiving break and keeping the study-session format: bring any AI lab, past or current, and whatever you're stuck on. Hour two is an open floor for the struggles nobody has solved yet.",
+      "planNote": "It's yours: study whatever lab you need, then work through what's slowing you down.",
+      "ticketNote": "Study session, then open Q&A",
+      "hourOne": {
+        "title": "AI Labs study session & Q&A",
+        "body": "Bring any MCX AI lab, past or current. We work through the steps together, fill the gaps and answer questions live, so you leave with the lab done or unblocked."
+      },
+      "hourTwo": {
+        "title": "Open floor: what you're struggling with",
+        "body": "Bring the problem in front of you, technical or strategic, and hear how others in the cohort are solving theirs."
+      },
+      "resource": {
+        "title": "AI Harness Starter Guide",
+        "kicker": "For the cohort \u00b7 free download",
+        "href": "/strategy/AI-Harness-Starter-Guide.pdf",
+        "body": "A short report on getting more out of your AI agent while burning fewer tokens: 27 free agent skills from AI Hero and how to install them in Claude Code, Codex and other agents, a primer on Composio for connecting your apps through one MCP, and four habits for a smarter agent on fewer tokens. We'll walk through it live in hour one.",
+        "points": [
+          "27 agent skills, what each one does and when to use it",
+          "Step-by-step install for Claude Code and Codex",
+          "Composio: one connection for your apps and saved skills",
+          "Four habits that cut token burn"
+        ],
+        "meta": "PDF \u00b7 7 pages"
+      },
+      "upcomingWeek": [],
+      "ogHour1": "AI Labs study session & Q&A",
+      "ogHour2": "Open floor: what you're struggling with",
+      "ogImage": "og-2026-12-07.jpg"
     }
   ]
 }
