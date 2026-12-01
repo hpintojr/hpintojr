@@ -118,7 +118,7 @@ const EXTRA_CSS = `<style>
 .res-meta{font-size:13px!important;color:#b7aec2!important;margin:10px 0 0!important}
 .res-cover{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:8.5/11;max-width:260px;justify-self:center;width:100%;border-radius:12px;padding:22px;text-decoration:none;background:radial-gradient(120% 80% at 10% 0%,#5b3f86 0%,transparent 55%),radial-gradient(90% 70% at 100% 100%,#1f5a55 0%,transparent 60%),#1a122b;box-shadow:0 30px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);transform:rotate(2deg);transition:transform .2s}
 .res-cover:hover{transform:rotate(0) translateY(-4px)}
-.rc-k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a9d1c3;margin-bottom:8px}
+.rc-sig{display:block;width:100%;height:auto;margin-bottom:auto}
 .rc-t{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.1;color:#fff}
 .rc-s{font-size:12px;color:#cfc6d8;margin-top:8px}
 @media (max-width:760px){.res{grid-template-columns:1fr;padding:28px 22px}.res-cover{max-width:200px}}
@@ -396,7 +396,7 @@ function resource(s) {
         <p class="res-meta">${esc(r.meta || 'PDF')}</p>
       </div>
       <a class="res-cover" href="${esc(r.href)}" target="_blank" rel="noopener" aria-label="Open the ${esc(r.title)} PDF">
-        <span class="rc-k">Hamilton Pinto Jr.</span>
+        <img class="rc-sig" src="/hamilton-signature-email-white.png" alt="Hamilton Pinto Jr., Consultant" width="480" height="155">
         <span class="rc-t">${esc(r.title)}</span>
         <span class="rc-s">Skills and Composio</span>
       </a>
