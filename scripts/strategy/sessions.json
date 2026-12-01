@@ -135,7 +135,12 @@
         ],
         "meta": "PDF \u00b7 7 pages"
       },
-      "upcomingWeek": [],
+      "upcomingWeek": [
+        {"date": "11/30", "who": "ElevenLabs", "kind": "AI Lab Office Hours", "blurb": "Join ElevenLabs for any follow-up questions from previous week's AI lab."},
+        {"date": "12/02", "who": "David Rogier", "kind": "Q&A", "blurb": "Join MasterClass CEO David Rogier to discuss Founder Mode."},
+        {"date": "12/03", "who": "CoreWeave", "kind": "AI Lab", "blurb": "Practical frameworks for governing AI, managing risk, and keeping quality high."},
+        {"date": "12/04", "who": "Community", "kind": "Office Hours", "blurb": "Bring your questions, share ideas, and connect with your cohort."}
+      ],
       "ogHour1": "AI Labs study session & Q&A",
       "ogHour2": "Open floor: what you're struggling with",
       "ogImage": "og-2026-12-07.jpg"

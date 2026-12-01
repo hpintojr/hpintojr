@@ -284,12 +284,16 @@ const kindClass = (k) => (/lab/i.test(k) ? 'k-lab' : /office/i.test(k) ? 'k-offi
 function lineup(s) {
   if (!s.upcomingWeek?.length) return '';
   const year = s.slug.slice(0, 4);
-  const sessionDay = new Date(`${s.slug}T12:00:00-08:00`).getTime();
+  // Past means before TODAY (build date, Pacific), not before the session date:
+  // for a future session the lineup is this week's upcoming program. (The Nov 23
+  // precedent crossed out past dates on a session page that had already happened.)
+  const todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const todayDay = new Date(`${todayIso}T12:00:00-08:00`).getTime();
   const cards = s.upcomingWeek.map((w) => {
     const [m, d] = w.date.split('/');
     const iso = `${year}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
     const p = parts(iso);
-    const past = new Date(`${iso}T12:00:00-08:00`).getTime() < sessionDay;
+    const past = new Date(`${iso}T12:00:00-08:00`).getTime() < todayDay;
     return `
       <article class="lu ${kindClass(w.kind)}${past ? ' past' : ''}">
         <p class="lu-date"><b>${esc(w.date)}</b><span>${p.wd}</span></p>
