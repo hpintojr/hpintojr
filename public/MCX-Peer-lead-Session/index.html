@@ -109,14 +109,15 @@
     <h2>One Notion page in. <em>A live website out.</em></h2>
     <p class="sub">The trick is not a smarter model. It is giving every model the same plan and the same tools, so nobody copies and pastes anything.</p>
     <ol class="pipe">
-      <li><span class="n">1</span><b>Talk it out</b><span>Voice or chat with Gemini. Brainstorm, then narrow down.</span></li>
-      <li><span class="n">2</span><b>Markdown spec in Notion</b><span>Gemini writes the plan into a Notion page through Composio.</span></li>
+      <li><span class="n">1</span><b>Talk it out</b><span>Voice or chat with any model that can talk with you: ChatGPT, Claude or Gemini. Brainstorm, then narrow down.<sup class="fn"><a href="#fn-models">*</a></sup></span></li>
+      <li><span class="n">2</span><b>Markdown spec in Notion</b><span>That same model writes the plan into a Notion page through Composio.</span></li>
       <li><span class="n">3</span><b>Composio MCP hub</b><span>One private link gives every AI the same Notion, GitHub and Vercel access.</span></li>
-      <li><span class="n">4</span><b>Codex + Claude build in parallel</b><span>Codex builds the core. Claude takes copy, PDF and QA on its own lane.</span></li>
+      <li><span class="n">4</span><b>Codex + Claude build in parallel</b><span>Codex builds the core. Claude takes copy, PDF and QA on its own lane. Any of the AI models can fill either lane.<sup class="fn"><a href="#fn-models">*</a></sup></span></li>
       <li><span class="n">5</span><b>GitHub repo</b><span>Every change is saved, labeled and reversible.</span></li>
       <li><span class="n">6</span><b>Live Vercel site</b><span>A shareable https link, updated on every push.</span></li>
     </ol>
     <div class="callout"><b>Golden rule for two agents:</b> give Codex and Claude separate lanes (different files or different GitHub branches) so they never overwrite each other's work.</div>
+    <p class="fine footnote" id="fn-models">* Any of these models can play any role here. I use Gemini for the talk-it-out step because it saves me tokens on Claude and Codex (ChatGPT), which I keep for the build.</p>
   </div>
 </section>
 

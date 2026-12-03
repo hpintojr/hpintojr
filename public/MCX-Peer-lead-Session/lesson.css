@@ -217,3 +217,4 @@ body.deck .hero.current .hero-in{padding-top:0;padding-bottom:40px}
   .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.fn{font-size:.75em;line-height:0}.fn a{color:var(--brand);text-decoration:none}.footnote{margin-top:14px}
