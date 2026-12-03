@@ -192,10 +192,56 @@
   </div>
 </section>
 
+<!-- 5b. API keys, safely -->
+<section class="slide band" id="keys" data-title="API keys, safely">
+  <div class="wrap">
+    <p class="eyebrow">05 &middot; API keys, safely</p>
+    <h2>Let the AI do the setup. <em>You keep the key.</em></h2>
+    <p class="sub">Most of this stack signs in with one click (OAuth). A few tools ask for an API key instead. Here the AI does the setup work, and the key only moves through your clipboard, never through the chat.</p>
+    <h3 class="mt">Which tools need a key?</h3>
+    <table class="limits keytable">
+      <thead><tr><th>Tool</th><th>How Composio connects</th><th>Where the key lives</th></tr></thead>
+      <tbody>
+        <tr><td><b>Notion</b></td><td>One-click sign in (OAuth)</td><td>No key needed</td></tr>
+        <tr><td><b>GitHub</b></td><td>One-click sign in (OAuth)</td><td>No key needed</td></tr>
+        <tr><td><b>Vercel</b></td><td>One-click sign in, or an access token if Composio asks for one</td><td>vercel.com/account/settings/tokens</td></tr>
+        <tr><td><b>Composio MCP link</b></td><td>Your private link (plus an access key, if one is shown)</td><td>Composio dashboard</td></tr>
+        <tr><td><b>Extra AI apps</b> (optional)</td><td>API key, for example Gemini or OpenAI inside Composio</td><td>aistudio.google.com/apikey, platform.openai.com/api-keys</td></tr>
+      </tbody>
+    </table>
+    <div class="two">
+      <div>
+        <h3>The clipboard handoff</h3>
+        <ol class="keysteps">
+          <li><b>Ask the AI to start the connection</b> with the secure key setup prompt. It replies with a secure Composio connect link and tells you exactly where to create the key.</li>
+          <li><b>Create the key yourself</b> on the provider's site. Give it the smallest access it needs and an expiry date, then click <b>Copy</b>.</li>
+          <li><b>Paste it into Composio's own form</b> from the connect link. Never into the chat.</li>
+          <li><b>Clear your clipboard</b> by copying something harmless, like a single word.</li>
+          <li><b>Tell the AI "done".</b> It checks the connection and carries on. Composio masks saved secrets (it shows only the first 4 characters), so the full key never lands in the conversation.</li>
+        </ol>
+      </div>
+      <div>
+        <article class="prompt">
+          <header><h3>The secure key setup prompt</h3><button class="copy" type="button" data-copy="p-keys">Copy</button></header>
+          <p class="use">Paste into ChatGPT, Codex, Claude or Gemini. Swap in the tool you are connecting.</p>
+<pre id="p-keys">Using Composio, help me connect [Vercel] with an API key.
+Rules: never ask me to paste the key into this chat, and never repeat or print it.
+1. Start the connection and give me the secure Composio connect link.
+2. Tell me exactly where to create the key, which permissions to choose, and to set an expiry date.
+3. Wait until I reply "done". Then confirm the connection is active and run one small read-only test.
+If I paste a key here by mistake, stop and tell me to revoke it and create a new one.</pre>
+        </article>
+        <div class="callout"><b>Pasted a key into a chat by mistake?</b> Treat it as leaked. Revoke it on the provider's site, create a new one, and reconnect it in Composio. It takes two minutes.</div>
+      </div>
+    </div>
+    <p class="fine">This is the point of the exercise: the AI does the clicking, reading and checking, and you hold the one thing that unlocks your account.</p>
+  </div>
+</section>
+
 <!-- 6. Prompts -->
 <section class="slide band" id="prompts" data-title="Copy-paste prompts">
   <div class="wrap">
-    <p class="eyebrow">05 &middot; Copy, paste, ship</p>
+    <p class="eyebrow">06 &middot; Copy, paste, ship</p>
     <h2>Starter prompts and <em>the handoff template.</em></h2>
     <p class="sub">Blank-page syndrome is real. These four get you from "connected" to "built" without guessing what to type.</p>
     <div class="prompts">
@@ -269,7 +315,7 @@ Do not edit files Codex is working on unless the page says you can.</pre>
 <!-- 7. Case study -->
 <section class="slide band alt" id="case-study" data-title="Live case study">
   <div class="wrap">
-    <p class="eyebrow">06 &middot; Live case study</p>
+    <p class="eyebrow">07 &middot; Live case study</p>
     <h2>Raw Notion notes to <em>a live portfolio website.</em></h2>
     <div class="case" data-case-study>
       <div class="case-badge" data-case-status>Coming Monday, December 7, 2026</div>
@@ -294,7 +340,7 @@ Do not edit files Codex is working on unless the page says you can.</pre>
 <!-- 8. Troubleshooting & security -->
 <section class="slide band" id="help" data-title="When it breaks">
   <div class="wrap">
-    <p class="eyebrow">07 &middot; When it breaks</p>
+    <p class="eyebrow">08 &middot; When it breaks</p>
     <h2>Troubleshooting, safety and <em>free-tier limits.</em></h2>
     <div class="two">
       <div>
@@ -334,7 +380,7 @@ Do not edit files Codex is working on unless the page says you can.</pre>
 <!-- 9. Close -->
 <section class="slide band alt close" id="next" data-title="Your first build tonight">
   <div class="wrap">
-    <p class="eyebrow">08 &middot; Your move</p>
+    <p class="eyebrow">09 &middot; Your move</p>
     <h2>Ship your first project <em>tonight.</em></h2>
     <p class="sub">Connect once, write one Notion page, paste one prompt. That is the whole system.</p>
     <div class="cta-row">
