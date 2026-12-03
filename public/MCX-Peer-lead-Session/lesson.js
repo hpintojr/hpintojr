@@ -59,26 +59,29 @@
   if (root && cs.status === "live") {
     root.classList.add("live");
     var set = function (sel, val) { var el = root.querySelector(sel); if (el && val) el.textContent = val; };
-    set("[data-case-status]", "Built live " + (cs.date || ""));
+    set("[data-case-status]", cs.badge || ("Built live " + (cs.date || "")));
     set("[data-case-summary]", cs.summary);
     set('[data-case="peer"]', cs.peerName);
     set('[data-case="input"]', cs.inputSource);
-    set('[data-case="time"]', cs.buildMinutes ? cs.buildMinutes + " minutes" : "");
+    set('[data-case="time"]', cs.timeLabel || (cs.buildMinutes ? cs.buildMinutes + " minutes" : ""));
+    set('[data-case="workflow"]', cs.workflow);
+    set("[data-case-before-cap]", cs.beforeCaption);
+    set("[data-case-after-cap]", cs.afterCaption);
     var link = function (sel, url) {
       var el = root.querySelector(sel); if (!el || !url) return;
       el.textContent = "";
       var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
       a.textContent = url.replace(/^https?:\/\//, ""); el.appendChild(a);
     };
-    link('[data-case="repo"]', cs.repoUrl);
+    if (cs.repoLabel) set('[data-case="repo"]', cs.repoLabel); else link('[data-case="repo"]', cs.repoUrl);
     link('[data-case="live"]', cs.liveUrl);
     var img = function (sel, src, alt) {
       var el = root.querySelector(sel); if (!el || !src) return;
       el.textContent = "";
       var i = document.createElement("img"); i.src = src; i.alt = alt; i.loading = "lazy"; el.appendChild(i);
     };
-    img("[data-case-before]", cs.beforeImage, "Before: the peer's raw Notion notes");
-    img("[data-case-after]", cs.afterImage, "After: the live portfolio website");
+    img("[data-case-before]", cs.beforeImage, cs.beforeCaption || "Before");
+    img("[data-case-after]", cs.afterImage, cs.afterCaption || "After");
     var ul = root.querySelector("[data-case-takeaways]");
     if (ul && cs.takeaways && cs.takeaways.length) {
       cs.takeaways.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });

@@ -145,7 +145,8 @@ h4{margin:8px 0 6px;font-family:Georgia,serif;font-weight:400;font-size:21px;let
 .case-shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .case-shots figure{margin:0}
 .shot{aspect-ratio:16/10;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;color:var(--dim);font-size:14px;background:var(--bg);overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:cover}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.case.live .shot{border-style:solid}
 .case-shots figcaption{font-size:13px;color:var(--dim);margin-top:8px}
 .takeaways{margin:18px 0 0;padding-left:20px}
 
