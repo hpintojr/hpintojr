@@ -10,6 +10,7 @@
 - [UGC and brand partnerships](https://hamiltonpinto.com/ugc): Content services for apparel, fitness, lifestyle, and technology brands.
 - [Contact](https://hamiltonpinto.com/contact): Consulting inquiries, brand partnerships, press, and project inquiries.
 - [MCX AI Labs](https://hamiltonpinto.com/MCX-AI-Labs): Portfolio of Hamilton's MasterClass Executive AI Labs, with recordings, scripts, deliverables and proof-of-work files for each lab.
+- [MCX Peer-Led Study Session](https://hamiltonpinto.com/MCX-Peer-lead-Session): One-hour lesson on the $0 AI + MCP tech stack (Notion, Composio, GitHub, Vercel) with a setup checklist, copy-paste prompts and a printable setup guide.
 
 ## Discovery
 
