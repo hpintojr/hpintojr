@@ -709,7 +709,7 @@
       "number": "07",
       "title": "AI Governance, Safety, and Quality",
       "status": "in-progress",
-      "when": "Presentation live",
+      "when": "Forge evidence published",
       "cardSummary": "CoreWeave Forge lab on duplicate refunds, workspace access, and the evidence needed to release an agent safely.",
       "assetBase": "https://ai-lab-coreweave-governance.vercel.app",
       "hero": {
@@ -720,7 +720,7 @@
       "facts": [
         ["Live lab", "December 3, 2026 · CoreWeave Forge"],
         ["Local result", "Two memberships fell to one after the retry repair"],
-        ["Release decision", "Hold pending a live held-out comparison and cited ARIA verification"]
+        ["Release decision", "Hold. All three versions passed 4 of 4 held-out cases in Forge."]
       ],
       "cta": [
         { "label": "Open the interactive presentation", "href": "https://ai-lab-coreweave-governance.vercel.app/", "primary": true },
@@ -736,7 +736,7 @@
           "group": "Saved evidence",
           "items": [
             { "label": "Workflow diff", "href": "/images/03-workflow-diff.png", "meta": "Local replay · starting procedure, manual fix, and Codex candidate" },
-            { "label": "Report draft", "href": "/report-draft.md", "meta": "Release hold and next test suite · live Forge Report pending" }
+            { "label": "Published Forge Report", "href": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/reports/Pending,-Inc.-%C2%B7-Your-project:-38195c5d--VmlldzoxODQwNjMwOQ==", "meta": "Release hold, cited evidence, and next test suite · Forge sign-in may be required" }
           ]
         }
       ],
