@@ -11,7 +11,7 @@ window.CASE_STUDY = {
   repoLabel: "github.com/hpintojr/hpintojr (private)",
   liveUrl: "https://hamiltonpinto.com",
   timeLabel: "1 hr 41 min: repo created 9:21 AM PT, first production deploy 11:02 AM PT, Oct 12, 2026",
-  workflow: "Notion (notes and specs) → Claude + Codex (build in pull requests) → GitHub → Vercel",
+  workflow: "Notion (notes and specs) → Claude (builds) + Codex (cleanup and review), in pull requests → GitHub → Vercel",
   summary: "Hamilton's own site was built the same way this lesson teaches. His notes lived in Notion, AI agents turned them into pull requests on GitHub, and Vercel put every merge live. It went from an empty repo to a live site the same morning, and it has kept growing ever since.",
   beforeImage: "/MCX-Peer-lead-Session/case-study/before.jpg",
   beforeCaption: "Day one: the first deploy, Oct 12, 2026",

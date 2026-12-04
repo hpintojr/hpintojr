@@ -222,3 +222,5 @@ body.deck .hero.current .hero-in{padding-top:0;padding-bottom:40px}
 .keysteps{margin:0;padding-left:20px}.keysteps li{padding:0 0 12px 4px;color:var(--muted);font-size:14.5px}.keysteps b{color:var(--ink)}
 .keytable{margin-top:10px}.keytable td{overflow-wrap:anywhere}.keytable td:first-child{white-space:nowrap}
 #keys .two{margin-top:20px}#keys .prompt{margin-bottom:16px}
+.tracks{margin:8px 0 22px}.tracks img{width:100%;height:auto;display:block}.tracks figcaption{font-size:13.5px;color:var(--dim);margin-top:8px}
+@media (max-width:720px){.tracks{overflow-x:auto}.tracks img{min-width:720px}}
