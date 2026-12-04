@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070b">
+<title>AI Governance, Safety, and Quality | MCX AI Labs | Hamilton Pinto Jr.</title>
+<meta name="description" content="I used the CoreWeave Forge workshop to examine two support workflows: refunding a duplicate charge and granting workspace access after a timeout. I spec’d the project with Gemini and built it with Codex.">
+<link rel="canonical" href="https://hamiltonpinto.com/MCX-AI-Labs/ai-governance-safety-quality">
+<meta property="og:title" content="AI Governance, Safety, and Quality | MCX AI Labs | Hamilton Pinto Jr.">
+<meta property="og:description" content="I used the CoreWeave Forge workshop to examine two support workflows: refunding a duplicate charge and granting workspace access after a timeout. I spec’d the project with Gemini and built it with Codex.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hamiltonpinto.com/MCX-AI-Labs/ai-governance-safety-quality">
+<meta property="og:image" content="https://hamiltonpinto.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/MCX-AI-Labs/labs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Hamilton Pinto Jr.</a><span class="sep" aria-hidden="true">/</span><a href="/MCX-AI-Labs">MCX AI Labs</a><span class="sep" aria-hidden="true">/</span><span class="here" aria-current="page">Lab 07</span></nav>
+    <a class="chip" href="/MCX-AI-Labs">4 of 12 labs complete</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="mark-bg" src="/MCX-AI-Labs/brand/masterclass-mark-bg.webp" alt="" aria-hidden="true" width="1600" height="900">
+  <div class="wrap hero-in">
+    <div class="logos">
+      <img class="logo-mc" src="/MCX-AI-Labs/brand/masterclass-executive.png" alt="MasterClass Executive" width="440" height="150">
+      <span aria-hidden="true">&times;</span>
+      <img class="logo-booth" src="/MCX-AI-Labs/brand/chicago-booth.png" alt="The University of Chicago Booth School of Business" width="810" height="205">
+    </div>
+    <p class="eyebrow">AI Lab 07 &middot; AI Governance, Safety, and Quality &middot; Presentation live</p>
+    <h1>Pending, Inc.<br><span class="hl">Check the database before calling it done.</span></h1>
+    <p class="lede">I used the CoreWeave Forge workshop to examine two support workflows: refunding a duplicate charge and granting workspace access after a timeout. I spec’d the project with Gemini and built it with Codex.</p>
+    <dl class="facts"><div><dt>Live lab</dt><dd>December 3, 2026 · CoreWeave Forge</dd></div><div><dt>Local result</dt><dd>Two memberships fell to one after the retry repair</dd></div><div><dt>Release decision</dt><dd>Hold pending a live held-out comparison and cited ARIA verification</dd></div></dl>
+    <div class="cta-row">
+      <a class="btn primary" href="https://ai-lab-coreweave-governance.vercel.app/" target="_blank" rel="noopener">Open the interactive presentation</a>
+      <a class="btn ghost" href="https://ai-lab-coreweave-governance.vercel.app/script" target="_blank" rel="noopener">Read the recording script</a>
+    </div>
+  </div>
+  <div class="blocks" aria-hidden="true"></div>
+</section>
+
+<main id="main">
+<section class="band alt" aria-labelledby="app-title">
+  <div class="wrap">
+    <p class="eyebrow">How I approached it</p>
+    <h2 id="app-title">The decisions that shaped the work</h2>
+    <ul class="steps">
+      <li><strong>Observe the write and retry.</strong>In the local simulator, a timeout arrived after the write committed. A retry with a new operation ID added a second membership.</li>
+      <li><strong>Verify the affected record.</strong>The independent grader rejected a partial refund that passed a count-only check.</li>
+      <li><strong>Compare the recovery procedures.</strong>The manual fix reused the operation ID and verified one membership. The Codex candidate checked membership first and skipped the redundant write.</li>
+    </ul>
+  </div>
+</section>
+<section class="band alt" id="proof" aria-labelledby="proof-title">
+  <div class="wrap">
+    <p class="eyebrow">Level 4 &middot; Proof of work</p>
+    <h2 id="proof-title">Scripts, prompts and working files</h2>
+    <p class="sub">The files behind the deliverable, exactly as used. Markdown files open as plain text.</p>
+    <div class="proof">
+      <section><h3>Saved evidence</h3><ul>
+        <li><a href="https://ai-lab-coreweave-governance.vercel.app/images/03-workflow-diff.png" target="_blank" rel="noopener"><span class="pl">Workflow diff</span><span class="pm">Local replay · starting procedure, manual fix, and Codex candidate</span></a></li>
+        <li><a href="https://ai-lab-coreweave-governance.vercel.app/report-draft.md" target="_blank" rel="noopener"><span class="pl">Report draft</span><span class="pm">Release hold and next test suite · live Forge Report pending</span></a></li>
+      </ul></section>
+    </div>
+    <p class="fine" style="margin-top:22px">Source repository: <a href="https://github.com/hpintojr/ai-lab-coreweave-governance" target="_blank" rel="noopener">github.com/hpintojr/ai-lab-coreweave-governance</a>. Files are hosted at <a href="https://ai-lab-coreweave-governance.vercel.app" target="_blank" rel="noopener">ai-lab-coreweave-governance.vercel.app</a>.</p>
+  </div>
+</section>
+<section class="band" aria-label="More labs">
+  <div class="wrap pager">
+    <a href="/MCX-AI-Labs/ai-powered-marketing"><span class="k">&larr; Previous lab</span><span class="t">AI-Powered Marketing: Campaigns, Voice, and Video</span></a>
+    <a class="next" href="/MCX-AI-Labs#labs"><span class="k">All labs &rarr;</span><span class="t">See what's coming next</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="blocks" aria-hidden="true"></div>
+  <div class="wrap">
+    <p><strong>Hamilton Pinto Jr.</strong> &middot; MasterClass Executive AI Labs, Fall 2026 cohort member &middot; <a href="/">hamiltonpinto.com</a></p>
+    <p class="fine">Learner projects completed during the program. Logos identify the educational context; these pages are not an official MasterClass Executive or University of Chicago Booth School of Business publication.</p>
+  </div>
+</footer>
+</body>
+</html>

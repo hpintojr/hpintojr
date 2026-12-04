@@ -708,8 +708,39 @@
       "slug": "ai-governance-safety-quality",
       "number": "07",
       "title": "AI Governance, Safety, and Quality",
-      "status": "upcoming",
-      "when": "Coming soon"
+      "status": "in-progress",
+      "when": "Presentation live",
+      "cardSummary": "CoreWeave Forge lab on duplicate refunds, workspace access, and the evidence needed to release an agent safely.",
+      "assetBase": "https://ai-lab-coreweave-governance.vercel.app",
+      "hero": {
+        "a": "Pending, Inc.",
+        "b": "Check the database before calling it done."
+      },
+      "lede": "I used the CoreWeave Forge workshop to examine two support workflows: refunding a duplicate charge and granting workspace access after a timeout. I spec’d the project with Gemini and built it with Codex.",
+      "facts": [
+        ["Live lab", "December 3, 2026 · CoreWeave Forge"],
+        ["Local result", "Two memberships fell to one after the retry repair"],
+        ["Release decision", "Hold pending a live held-out comparison and cited ARIA verification"]
+      ],
+      "cta": [
+        { "label": "Open the interactive presentation", "href": "https://ai-lab-coreweave-governance.vercel.app/", "primary": true },
+        { "label": "Read the recording script", "href": "https://ai-lab-coreweave-governance.vercel.app/script" }
+      ],
+      "approach": [
+        "<strong>Observe the write and retry.</strong> In the local simulator, a timeout arrived after the write committed. A retry with a new operation ID added a second membership.",
+        "<strong>Verify the affected record.</strong> The independent grader rejected a partial refund that passed a count-only check.",
+        "<strong>Compare the recovery procedures.</strong> The manual fix reused the operation ID and verified one membership. The Codex candidate checked membership first and skipped the redundant write."
+      ],
+      "proof": [
+        {
+          "group": "Saved evidence",
+          "items": [
+            { "label": "Workflow diff", "href": "/images/03-workflow-diff.png", "meta": "Local replay · starting procedure, manual fix, and Codex candidate" },
+            { "label": "Report draft", "href": "/report-draft.md", "meta": "Release hold and next test suite · live Forge Report pending" }
+          ]
+        }
+      ],
+      "repo": { "name": "hpintojr/ai-lab-coreweave-governance", "private": false }
     },
     {
       "slug": "prototype-in-90-minutes",
