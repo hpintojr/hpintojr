@@ -716,7 +716,7 @@
         "a": "Pending, Inc.",
         "b": "Check the database before calling it done."
       },
-      "lede": "I used the CoreWeave Forge workshop to examine two support workflows: refunding a duplicate charge and granting workspace access after a timeout. I spec’d the project with Gemini and built it with Codex.",
+      "lede": "I used the CoreWeave Forge workshop to examine two support workflows: refunding a duplicate charge and granting workspace access after a timeout. I spec’d the project with Gemini and built it with Codex using GPT-6.2 Sol. I edited the video on my production server, Otto3, using Claude Opus 5.5, then used Gemini to reconfirm the final results.",
       "facts": [
         ["Live lab", "December 3, 2026 · CoreWeave Forge"],
         ["Local result", "Two memberships fell to one after the retry repair"],
