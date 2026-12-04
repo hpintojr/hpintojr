@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d">
+  <title id="t">Two-track build workflow</title>
+  <desc id="d">Idea, then a Notion spec, then Composio. Track A: one frontier model, such as Claude or Codex, builds the code and opens a pull request. Track B: a different model reviews and cleans it up. Both ship through GitHub and Vercel. Any model can take any track, and Gemini can stand in for either.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#346459"/></marker>
+    <style>
+      .k{font:700 12px Inter,Arial,sans-serif;letter-spacing:.12em}
+      .h{font:400 22px Georgia,'Times New Roman',serif}
+      .s{font:400 13.5px Inter,Arial,sans-serif}
+      .ln{stroke:#346459;stroke-width:2.2;fill:none}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="438" rx="14" fill="#faf9f6" stroke="#dedfd8"/>
+  <!-- 1 idea -->
+  <rect x="24" y="160" width="190" height="120" rx="10" fill="#172b34"/>
+  <text x="119" y="192" text-anchor="middle" class="k" fill="#9cc5b8">1. IDEA</text>
+  <text x="119" y="224" text-anchor="middle" class="h" fill="#faf9f6">Talk it out</text>
+  <text x="119" y="250" text-anchor="middle" class="s" fill="#cfd8d6">Gemini, ChatGPT or Claude</text>
+  <!-- 2 spec -->
+  <rect x="250" y="160" width="190" height="120" rx="10" fill="#fff" stroke="#172b34" stroke-width="2"/>
+  <text x="345" y="192" text-anchor="middle" class="k" fill="#346459">2. SPEC</text>
+  <text x="345" y="224" text-anchor="middle" class="h" fill="#172b34">Notion</text>
+  <text x="345" y="250" text-anchor="middle" class="s" fill="#5b6b70">Markdown handoff</text>
+  <!-- 3 bridge -->
+  <rect x="476" y="160" width="190" height="120" rx="10" fill="#e7efeb" stroke="#346459" stroke-width="2"/>
+  <text x="571" y="192" text-anchor="middle" class="k" fill="#346459">3. BRIDGE</text>
+  <text x="571" y="224" text-anchor="middle" class="h" fill="#172b34">Composio</text>
+  <text x="571" y="250" text-anchor="middle" class="s" fill="#5b6b70">One MCP link for every AI</text>
+  <!-- track A -->
+  <rect x="726" y="30" width="270" height="124" rx="10" fill="#172b34"/>
+  <text x="861" y="62" text-anchor="middle" class="k" fill="#9cc5b8">4A · BUILD</text>
+  <text x="861" y="94" text-anchor="middle" class="h" fill="#faf9f6">Claude or Codex</text>
+  <text x="861" y="120" text-anchor="middle" class="s" fill="#cfd8d6">Any frontier model writes</text>
+  <text x="861" y="138" text-anchor="middle" class="s" fill="#cfd8d6">the code, opens the PR</text>
+  <!-- track B -->
+  <rect x="726" y="286" width="270" height="124" rx="10" fill="#fff" stroke="#346459" stroke-width="2"/>
+  <text x="861" y="318" text-anchor="middle" class="k" fill="#346459">4B · CLEANUP + REVIEW</text>
+  <text x="861" y="350" text-anchor="middle" class="h" fill="#172b34">Codex or Claude</text>
+  <text x="861" y="376" text-anchor="middle" class="s" fill="#5b6b70">A different model reviews,</text>
+  <text x="861" y="394" text-anchor="middle" class="s" fill="#5b6b70">cleans up, catches AI slop</text>
+  <!-- ship -->
+  <rect x="1032" y="160" width="146" height="120" rx="10" fill="#346459"/>
+  <text x="1105" y="192" text-anchor="middle" class="k" fill="#cfe3dc">5 + 6. SHIP</text>
+  <text x="1105" y="222" text-anchor="middle" class="h" fill="#fff">GitHub</text>
+  <text x="1105" y="246" text-anchor="middle" class="h" fill="#fff">+ Vercel</text>
+  <text x="1105" y="268" text-anchor="middle" class="s" fill="#cfe3dc">Preview and live</text>
+  <!-- arrows -->
+  <path class="ln" d="M214 220H246" marker-end="url(#ar)"/>
+  <path class="ln" d="M440 220H472" marker-end="url(#ar)"/>
+  <path class="ln" d="M666 205H696V92H722" marker-end="url(#ar)"/>
+  <path class="ln" d="M666 235H696V348H722" marker-end="url(#ar)"/>
+  <path class="ln" d="M996 92H1014V205H1028" marker-end="url(#ar)"/>
+  <path class="ln" d="M996 348H1014V235H1028" marker-end="url(#ar)"/>
+  <path class="ln" d="M861 154V282" stroke-dasharray="6 6" marker-end="url(#ar)"/>
+  <rect x="873" y="203" width="118" height="30" rx="15" fill="#faf9f6" stroke="#dedfd8"/>
+  <text x="932" y="223" text-anchor="middle" class="s" fill="#172b34">PR for review</text>
+  <rect x="700" y="203" width="150" height="30" rx="15" fill="#172b34"/>
+  <text x="775" y="223" text-anchor="middle" class="s" fill="#faf9f6">⇅ Any model, swap</text>
+</svg>
