@@ -90,9 +90,9 @@
 
     <h3 class="crew-h">Your AI crew (all plugged into the same hub)</h3>
     <div class="crew">
-      <div class="agent lead"><span class="badge">Lead builder &middot; Track A</span><h4>Anthropic Claude</h4><p>Reads the Notion plan, creates the GitHub repo, writes most of the code and opens the pull request.</p></div>
-      <div class="agent"><span class="badge">Cleanup + review &middot; Track B &middot; class core tool</span><h4>OpenAI: ChatGPT &amp; Codex</h4><p>Reviews what Claude built, tightens the code and copy, and catches AI slop before it ships.</p></div>
-      <div class="agent"><span class="badge">Strategist</span><h4>Google Gemini</h4><p>Talk through the raw idea, pressure-test it, and write the structured plan into Notion.</p></div>
+      <div class="agent lead"><span class="badge">Builder or reviewer &middot; my builder</span><h4>Anthropic Claude</h4><p>Can take either track: read the Notion plan and build the repo, or review and clean up another model's work. I use it to build.</p></div>
+      <div class="agent"><span class="badge">Builder or reviewer &middot; class core tool</span><h4>OpenAI: ChatGPT &amp; Codex</h4><p>Can take either track: build the repo, or review and tighten another model's code and copy. I use it to clean up and catch AI slop.</p></div>
+      <div class="agent"><span class="badge">Strategist, or any track</span><h4>Google Gemini</h4><p>Talk through the raw idea, pressure-test it, and write the plan into Notion. It can also stand in on either track.</p></div>
     </div>
 
     <div class="mcp-box">
@@ -112,12 +112,12 @@
       <li><span class="n">1</span><b>Talk it out</b><span>Voice or chat with any model that can talk with you: ChatGPT, Claude or Gemini. Brainstorm, then narrow down.<sup class="fn"><a href="#fn-models">*</a></sup></span></li>
       <li><span class="n">2</span><b>Markdown spec in Notion</b><span>That same model writes the plan into a Notion page through Composio.</span></li>
       <li><span class="n">3</span><b>Composio MCP hub</b><span>One private link gives every AI the same Notion, GitHub and Vercel access.</span></li>
-      <li><span class="n">4</span><b>Claude builds, Codex cleans up</b><span>Claude writes most of the code. Codex reviews it and cleans it up, so two models check each other. The lanes can swap.<sup class="fn"><a href="#fn-models">*</a></sup></span></li>
+      <li><span class="n">4</span><b>One model builds, another reviews</b><span>Any frontier model writes the code, and a different one reviews and cleans it up. I use Claude to build and Codex to clean up.<sup class="fn"><a href="#fn-models">*</a></sup></span></li>
       <li><span class="n">5</span><b>GitHub repo</b><span>Every change is saved, labeled and reversible.</span></li>
       <li><span class="n">6</span><b>Live Vercel site</b><span>A shareable https link, updated on every push.</span></li>
     </ol>
-    <figure class="tracks"><img src="/MCX-Peer-lead-Session/two-track.svg" alt="Two-track workflow: idea, Notion spec and Composio feed Track A, where Claude builds and opens a pull request, and Track B, where OpenAI Codex reviews and cleans it up. Both ship through GitHub and Vercel. The tracks can swap." loading="lazy"><figcaption>Two tracks, one plan. Claude builds on Track A and OpenAI Codex reviews and cleans up on Track B. Either frontier model can take either track.</figcaption></figure>
-    <div class="callout"><b>Golden rule for two agents:</b> give Claude and Codex separate lanes (different GitHub branches) so they never overwrite each other's work. One builds, the other reviews, and a second set of model eyes is what keeps AI slop out.</div>
+    <figure class="tracks"><img src="/MCX-Peer-lead-Session/two-track.svg" alt="Two-track workflow: idea, Notion spec and Composio feed Track A, where one frontier model builds and opens a pull request, and Track B, where a different model reviews and cleans it up. Both ship through GitHub and Vercel. Any model can take any track." loading="lazy"><figcaption>Two tracks, one plan. Every slot takes any frontier model: Claude, ChatGPT and Codex, or Gemini can build, review or brainstorm. My own setup is Claude on Track A and Codex on Track B, but they swap freely.</figcaption></figure>
+    <div class="callout"><b>Golden rule for two agents:</b> give the builder and the reviewer separate lanes (different GitHub branches) so they never overwrite each other's work. Use two different models: a second set of model eyes is what keeps AI slop out.</div>
     <p class="fine footnote" id="fn-models">* Any of these models can play any role here. I use Gemini for the talk-it-out step because it saves me tokens on Claude and Codex (ChatGPT), which I keep for the build.</p>
   </div>
 </section>
@@ -135,11 +135,11 @@
       </details>
       <details class="tl">
         <summary><span class="t">0:05 to 0:15</span><span class="tt">The $0 stack &amp; MCP in plain English</span><span class="fmt">Visual walkthrough</span></summary>
-        <div class="tl-body"><p>Walk the four cards: Notion (brain), Composio (USB-C hub), GitHub (workshop), Vercel (stage). Explain MCP in 30 seconds. Show the two tracks: Claude builds, OpenAI Codex cleans up.</p><p class="check"><b>Checkpoint:</b> quick Q&amp;A. Can someone explain MCP back in one sentence?</p></div>
+        <div class="tl-body"><p>Walk the four cards: Notion (brain), Composio (USB-C hub), GitHub (workshop), Vercel (stage). Explain MCP in 30 seconds. Show the two tracks and that any model can take any slot (Hamilton's setup: Claude builds, Codex cleans up).</p><p class="check"><b>Checkpoint:</b> quick Q&amp;A. Can someone explain MCP back in one sentence?</p></div>
       </details>
       <details class="tl">
         <summary><span class="t">0:15 to 0:30</span><span class="tt">The multi-agent handoff, live</span><span class="fmt">Screen share</span></summary>
-        <div class="tl-body"><p>Brainstorm with Gemini, save the Markdown handoff to Notion, have Claude read the page and build the repo, hand the pull request to Codex for cleanup, then watch Vercel deploy.</p><p class="check"><b>Checkpoint:</b> a commit lands in GitHub and a live Vercel link opens.</p></div>
+        <div class="tl-body"><p>Brainstorm with Gemini, save the Markdown handoff to Notion, have one model (Claude here) read the page and build the repo, hand the pull request to a second model (Codex here) for cleanup, then watch Vercel deploy.</p><p class="check"><b>Checkpoint:</b> a commit lands in GitHub and a live Vercel link opens.</p></div>
       </details>
       <details class="tl">
         <summary><span class="t">0:30 to 0:45</span><span class="tt">Hands-on setup (follow the PDF)</span><span class="fmt">Follow along</span></summary>
@@ -278,8 +278,8 @@ If I paste a key here by mistake, stop and tell me to revoke it and create a new
 [Paste your notes, bio, links, or text here]
 
 ## 6. Lanes (who does what)
-- Claude (build): create the GitHub repo, build the site, deploy to Vercel
-- Codex (cleanup + review): review Claude's work, tighten code and copy, check mobile layout and accessibility
+- Builder (any model, I use Claude): create the GitHub repo, build the site, deploy to Vercel
+- Reviewer (a different model, I use Codex): review the builder's work, tighten code and copy, check mobile layout and accessibility
 
 ## 7. Done when
 - [ ] Live Vercel link works on a phone
@@ -287,8 +287,8 @@ If I paste a key here by mistake, stop and tell me to revoke it and create a new
 - [ ] No secrets or private links in the repo</pre>
       </article>
       <article class="prompt">
-        <header><h3>3. Claude first-build prompt</h3><button class="copy" type="button" data-copy="p-codex">Copy</button></header>
-        <p class="use">Give this to Claude (or Claude Code) with the Composio connector on. Any model can take this lane.</p>
+        <header><h3>3. First-build prompt (Track A)</h3><button class="copy" type="button" data-copy="p-codex">Copy</button></header>
+        <p class="use">Give this to your builder with the Composio connector on. I use Claude; Codex, ChatGPT or Gemini work too.</p>
 <pre id="p-codex">Using Composio, read my Notion page titled "[Project Handoff page title]".
 Follow it exactly:
 1. Create a new GitHub repository named in the "Repo name" field.
@@ -299,10 +299,10 @@ Follow it exactly:
 Only work in your lane from section 6. Do not invent content that is not in the page.</pre>
       </article>
       <article class="prompt">
-        <header><h3>4. Codex cleanup + review prompt</h3><button class="copy" type="button" data-copy="p-split">Copy</button></header>
-        <p class="use">Give this to Codex (or ChatGPT with the Composio connector on) once Claude has built the site.</p>
+        <header><h3>4. Cleanup + review prompt (Track B)</h3><button class="copy" type="button" data-copy="p-split">Copy</button></header>
+        <p class="use">Give this to a different model than your builder once the site is built. I use Codex; Claude, ChatGPT or Gemini work too.</p>
 <pre id="p-split">Using Composio, read my Notion page titled "[Project Handoff page title]" and the GitHub repo it names.
-Claude built the core site on the main branch. You are the cleanup and review lane:
+Another AI model built the core site on the main branch. You are the cleanup and review lane:
 1. Create a branch named codex-cleanup.
 2. Review the code for bugs, dead or repeated code, and generic filler copy (AI slop). Fix what you find.
 3. Check the layout on a phone-sized screen and fix anything that overflows.
