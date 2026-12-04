@@ -708,8 +708,8 @@
       "slug": "ai-governance-safety-quality",
       "number": "07",
       "title": "AI Governance, Safety, and Quality",
-      "status": "in-progress",
-      "when": "Forge evidence published",
+      "status": "completed",
+      "when": "Completed December 2026",
       "cardSummary": "CoreWeave Forge lab on duplicate refunds, workspace access, and the evidence needed to release an agent safely.",
       "assetBase": "https://ai-lab-coreweave-governance.vercel.app",
       "hero": {
@@ -723,7 +723,8 @@
         ["Release decision", "Hold. All three versions passed 4 of 4 held-out cases in Forge."]
       ],
       "cta": [
-        { "label": "Open the interactive presentation", "href": "https://ai-lab-coreweave-governance.vercel.app/", "primary": true },
+        { "label": "Watch the walkthrough", "href": "#recording", "primary": true },
+        { "label": "Open the interactive presentation", "href": "https://ai-lab-coreweave-governance.vercel.app/" },
         { "label": "Read the recording script", "href": "https://ai-lab-coreweave-governance.vercel.app/script" }
       ],
       "approach": [
@@ -740,6 +741,14 @@
           ]
         }
       ],
+      "video": {
+        "title": "My project walkthrough",
+        "caption": "I walk through the Pending, Inc. refund and workspace access workflows, what went wrong after the retry, and why my release decision is hold.",
+        "src": "/media/lab07-walkthrough.mp4?v=e4fd56f9eb",
+        "poster": "/media/lab07-walkthrough-poster.jpg",
+        "meta": "4:36 · 1080p · Captioned",
+        "script": "/script"
+      },
       "repo": { "name": "hpintojr/ai-lab-coreweave-governance", "private": false }
     },
     {
