@@ -4,12 +4,12 @@ PRODID:-//Hamilton Pinto Jr.//Strategy Session//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:strategy-session-20261207@hamiltonpinto.com
-DTSTAMP:20261124T230000Z
-DTSTART:20261207T230000Z
-DTEND:20261208T010000Z
+UID:strategy-session-20261214@hamiltonpinto.com
+DTSTAMP:20261201T230000Z
+DTSTART:20261214T230000Z
+DTEND:20261215T010000Z
 SUMMARY:Strategy Session with Hamilton Pinto Jr.
-DESCRIPTION:Two hour member-hosted Strategy Session for the MasterClass Executive Fall 2026 cohort.\nHour one: AI Labs study session & Q&A.\nHour two: Open floor: what you're struggling with.\nJoin: https://meet.google.com/pnf-bhve-vek\nDetails: https://hamiltonpinto.com/strategy\nRecorded for Hamilton's private notes only\, never shared or posted. Member-hosted session\, not an official MasterClass Executive or Chicago Booth event.
+DESCRIPTION:Two hour member-hosted Strategy Session for the MasterClass Executive Fall 2026 cohort.\nHour one: Graphite AI Lab study: the new rules of AEO.\nHour two: Open floor: what you're struggling with.\nJoin: https://meet.google.com/pnf-bhve-vek\nDetails: https://hamiltonpinto.com/strategy\nRecorded for Hamilton's private notes only\, never shared or posted. Member-hosted session\, not an official MasterClass Executive or Chicago Booth event.
 LOCATION:https://meet.google.com/pnf-bhve-vek
 URL:https://meet.google.com/pnf-bhve-vek
 STATUS:CONFIRMED
