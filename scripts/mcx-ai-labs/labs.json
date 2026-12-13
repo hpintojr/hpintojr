@@ -740,7 +740,14 @@
           "href": "https://ai-lab-aeo-graphite.vercel.app/#recording"
         }
       ],
-      "video": null,
+      "video": {
+        "title": "My project walkthrough",
+        "caption": "I walk through the Mercury CRM answer engine audit: 150 AI searches, who gets cited, and the five-step AEO playbook I built from it.",
+        "src": "/media/presentation.mp4?v=0b6c2858e8",
+        "poster": "/media/presentation-poster.jpg",
+        "meta": "3:12 · 1080p · Captioned",
+        "script": "/script"
+      },
       "approach": [
         "Build a panel of buyer questions from product context and buyer research.",
         "Capture repeated answers and classify the sources that support each recommendation.",
