@@ -29,7 +29,7 @@ References: [Google sitemap guidance](https://developers.google.com/search/docs/
 
 The Contact, Consulting, and UGC forms share the server action in `src/app/actions/lead.ts`. Configure `CRM_WEBHOOK_URL` and `CRM_WEBHOOK_SECRET` as private Vercel environment variables for production and preview. For local use, put them in the gitignored `.env.local`; never commit their values.
 
-Use the Mercury Call Desk location on crm.sulus.ai and its published **Website Contact Form -> New Lead** workflow. It creates or updates the contact by email/phone, creates a New Lead opportunity in the Mercury Call Desk Sales Pipeline, and saves the inquiry as a contact note. The server signs the exact JSON body using HMAC-SHA256 in `X-Webhook-Signature`.
+Use the Hamilton Pinto sub-account on crm.sulus.ai (moved from the Mercury Call Desk location on 2026-12-13) and its published **Website Contact Form -> New Lead** workflow. It creates or updates the contact by email/phone, creates a New Lead opportunity in the Hamilton Pinto Pipeline, and saves the inquiry as a contact note. The server signs the exact JSON body using HMAC-SHA256 in `X-Webhook-Signature`.
 
 The payload includes first/last name, email, optional phone/company, inquiry topic, full message, source page, timestamp, `tags`, and the workflow-compatible `tagsCsv`. Sources distinguish `hamiltonpinto.com/contact`, `/consulting`, and `/ugc`. No SMS consent or AI callback is implied by a form submission.
 
@@ -40,8 +40,8 @@ Missing CRM configuration, webhook rejection, or a timeout shows an error instea
 Static HTML in `public/card`, served through rewrites in `next.config.ts` (no site header or nav, `noindex`).
 
 - `/card`: swipeable carousel of three QR codes (`public/card/qr-join|book|saved.png/.svg`). `/card#book` and `/card#contact` open on the second and third code.
-- `/card/join`: name, phone, email (required) and address (optional). Posts to the Mercury Call Desk **Hamilton Business Card** form (`z17cy2zekkdt2fxwz1a8e1cd618gc38z`); the **Hamilton Card: Form to Lead** workflow tags `hamilton-card`, creates a New Lead opportunity and alerts Hamilton. Then redirects to `/card/saved?joined=1`.
-- `/card/book`: embeds the MCD **Strategy Session** calendar (`https://crm.sulus.ai/b/strategy-session`, 60 minutes, Mon to Fri 9 to 5 PT, Google Meet). The **Hamilton Card: Strategy Session Booked** workflow tags `strategy-session` and creates a Demo Booked opportunity.
+- `/card/join`: name, phone, email (required) and address (optional). Posts to the Mercury Call Desk **Hamilton Business Card** form (`z179sbpfe3s5n5kq3f2bz9b9bs8m1gtt`); the **Hamilton Card: Form to Lead** workflow tags `hamilton-card`, creates a New Lead opportunity and alerts Hamilton. Then redirects to `/card/saved?joined=1`.
+- `/card/book`: embeds the MCD **Strategy Session** calendar (`https://crm.sulus.ai/b/strategy-session1`, 60 minutes, Mon to Fri 9 to 5 PT, Google Meet). The **Hamilton Card: Strategy Session Booked** workflow tags `strategy-session` and creates a Demo Booked opportunity.
 - `/card/saved`: phone, email, socials, False Idols (code BPCREW) and `public/hamilton.vcf` (with photo).
 
 If a URL changes, regenerate the matching QR code with the same path so printed cards keep working.
@@ -51,7 +51,7 @@ If a URL changes, regenerate the matching QR code with the same path so printed 
 Static HTML in `public/ama`, served through a rewrite in `next.config.ts` (own dark design, `noindex`, not in the sitemap).
 
 - `/ama`: registration page for the Nov 9, 2026 member-hosted live AMA room (3:00 to 4:00 PM PT), with the MasterClass Executive and Chicago Booth context logos, the cohort question carousel and links to the official AMA space and Slido.
-- The form is the Mercury Call Desk **AMA Live Room - Nov 9 Registration** form (`z17dzkev0xvcwjz3kt5zmbpq018hxqec`) embedded from `crm.sulus.ai`; its dark styling lives in the form's theme CSS in the CRM.
+- The form is the Mercury Call Desk **AMA Live Room - Nov 9 Registration** form (`z1767vsapssd27bdzkd5xhya8s8m1rbc`) embedded from `crm.sulus.ai`; its dark styling lives in the form's theme CSS in the CRM.
 - The **AMA Nov 9: Registration to Meet Link (90 seats)** workflow counts seats in the custom value `ama_seat_count`, tags `ama-nov9-registered` and emails the Meet link stored in `ama_meet_link`. Past 90 seats it tags `ama-nov9-waitlist` and sends the waitlist email.
 
 ## MCX AI Labs portfolio (/MCX-AI-Labs)
