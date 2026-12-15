@@ -37,6 +37,20 @@ The payload includes first/last name, email, optional phone/company, inquiry top
 
 Missing CRM configuration, webhook rejection, or a timeout shows an error instead of reporting successful delivery. `LEADS_WEBHOOK_URL` remains a compatibility option for a legacy unsigned intake. A CRM acknowledgement confirms intake acceptance; use the CRM execution log to verify contact, opportunity, and note creation.
 
+## Native booking (/book), staged
+
+`/book` is the native 1:1 Strategy Session booking page for the Hamilton Pinto Jr. CRM sub-account, ported from the getmercurycrm.com booking widget and rebranded. It is off until the sub-account's API key is in Vercel: without `CRM_BOOKING_API_KEY` the page shows the sub-account's hosted calendar (`crm.sulus.ai/b/strategy-session1`) in an iframe, so nothing changes for visitors. `/card/book` (the QR code) is not switched yet.
+
+Vercel environment variables (project `hamiltonpinto`, production + preview, type Sensitive):
+
+- `CRM_BOOKING_API_KEY`: location API key from the **Hamilton Pinto** sub-account (never the Mercury CRM key) with contacts, calendars and conversations scopes. Setting it turns the native widget on.
+- `BOOKING_LINK_SECRET`: optional random string that signs the reschedule/cancel links. Falls back to the API key.
+- `HP_BOOKING_CALENDAR_ID`, `HP_BOOKING_APPOINTMENT_TYPE_ID`: optional overrides for the IDs in `src/lib/booking/config.ts`.
+
+Routes: `/api/booking/slots`, `/api/booking/book`, `/api/booking/manage` (reschedule/cancel), `/api/booking/ics`, `/api/booking/reminders` (sends due reminder emails; needs a scheduler calling it every 10 minutes, not set up yet), and `/book/manage` for guests. Emails go out through the sub-account's conversation email, so their sender is whatever the sub-account's sending domain is.
+
+Before switching `/card/book` to `/book`: turn off the calendar's built-in guest emails in the sub-account (or guests get two), book and cancel one test appointment, and check the confirmation email's sender, Meet link and reschedule/cancel links.
+
 ## Business card QR pages (/card)
 
 Static HTML in `public/card`, served through rewrites in `next.config.ts` (no site header or nav, `noindex`).
