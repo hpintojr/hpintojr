@@ -16,8 +16,8 @@ function field(data: FormData, key: string, max = 2000) {
 }
 
 /**
- * Sends a website lead to Mercury Call Desk through an inbound webhook.
- * CRM_WEBHOOK_URL and CRM_WEBHOOK_SECRET target the signed MCD Sulus workflow.
+ * Sends a website lead to the Hamilton Pinto CRM sub-account through an inbound webhook.
+ * CRM_WEBHOOK_URL and CRM_WEBHOOK_SECRET target its signed Website Contact Form workflow.
  * LEADS_WEBHOOK_URL remains a compatibility option for an unsigned legacy webhook.
  */
 export async function submitLead(
