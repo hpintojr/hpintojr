@@ -237,7 +237,9 @@ function dateTile(s) {
 }
 
 function hero(s, isNext) {
-  const ended = isNext ? '' : `\n      <p class="ended">This session took place on ${esc(s.dateLabel)}. It was a live session with no public replay. <a href="${BASE}">See the next Strategy Session &rarr;</a></p>`;
+  const ended = isNext
+    ? (s.notice ? `\n      <p class="ended">${esc(s.notice)}</p>` : '')
+    : `\n      <p class="ended">This session took place on ${esc(s.dateLabel)}. It was a live session with no public replay. <a href="${BASE}">See the next Strategy Session &rarr;</a></p>`;
   const cta = isNext
     ? `<div class="cd" id="countdown" role="timer" aria-live="off" aria-label="Time until the session starts"><div><b data-u="d">0</b><small>Days</small></div><div><b data-u="h">0</b><small>Hours</small></div><div><b data-u="m">0</b><small>Min</small></div></div>
         <p class="cd-note" id="cd-note" aria-live="polite"></p>
