@@ -95,6 +95,9 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .nav-link[aria-current="page"] { text-decoration: underline; text-underline-offset: 8px; }
 .nav-contact { display: inline-flex; align-items: center; gap: 16px; padding: 13px 19px; border: 1px solid var(--primary); border-radius: 4px; font-size: 13px; font-weight: 600; transition: background .2s, color .2s; }
 .nav-contact:hover { background: var(--primary); color: var(--primary-foreground); }
+.nav-social { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--primary); border-radius: 4px; color: var(--primary); transition: background .2s, color .2s; }
+.nav-social:hover, .mobile-social:hover .nav-social { background: var(--primary); color: var(--primary-foreground); }
+.nav-social-glyph { width: 16px; height: 16px; }
 .menu-toggle { display: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 4px; }
 .mobile-nav { display: none; }
 .home-hero { border-bottom: 1px solid var(--border); }
@@ -164,6 +167,9 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .mobile-nav:not([hidden]) { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; padding: 12px 20px 20px; border-bottom: 1px solid var(--border); background: var(--background); box-shadow: 0 12px 20px #172b3408; }
   .mobile-nav a { display: flex; justify-content: space-between; align-items: center; padding: 16px 8px; font-size: 15px; border-top: 1px solid var(--border); }
   .mobile-nav a[aria-current="page"] { color: var(--brand); }
+  .mobile-nav .mobile-social { min-height: 44px; padding-block: 12px; }
+  .mobile-social .nav-social { width: 28px; height: 28px; }
+  .mobile-social .nav-social-glyph { width: 13px; height: 13px; }
   .hero-topline { padding: 18px 0; flex-wrap: wrap; font-size: 10px; gap: 10px; }
   .hero-grid { grid-template-columns: 1fr; gap: 36px; padding: 40px 0; }
   .hero-tagline { font-size: clamp(52px, 10vw, 72px); max-width: 520px; }
