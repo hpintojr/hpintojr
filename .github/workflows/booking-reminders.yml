@@ -1,0 +1,19 @@
+name: Booking reminder emails
+
+# Calls the site every 10 minutes so due reminder emails go out for 1:1 strategy bookings.
+# The endpoint is idempotent (each reminder is recorded on the CRM contact), so a late or
+# repeated run never double-sends.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Send due reminders
+        run: curl -fsS --max-time 90 https://hamiltonpinto.com/api/booking/reminders

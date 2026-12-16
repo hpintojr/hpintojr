@@ -80,7 +80,7 @@ export default function SlotPicker({
         if (!d.ok) throw new Error(d.error);
         setPages((p) => ({ ...p, [page]: { slots: d.slots as Slot[], last: d.from >= d.lastDay || page >= 3 } }));
       })
-      .catch(() => !cancelled && setError("We couldn't load open times. Please refresh, or email hpinto@xbeton.com."));
+      .catch(() => !cancelled && setError("We couldn't load open times. Please refresh, or reach out at hamiltonpinto.com/contact."));
     return () => {
       cancelled = true;
     };
