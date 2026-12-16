@@ -691,11 +691,51 @@
       }
     },
     {
-      "slug": "agent-workforce",
+      "slug": "ai-governance-safety-quality",
       "number": "05",
-      "title": "Build Your Agent Workforce",
-      "status": "upcoming",
-      "when": "Coming soon"
+      "title": "AI Governance, Safety, and Quality",
+      "status": "completed",
+      "when": "Completed December 2026",
+      "cardSummary": "CoreWeave Forge lab on duplicate refunds, workspace access, and the evidence needed to release an agent safely.",
+      "assetBase": "https://ai-lab-coreweave-governance.vercel.app",
+      "hero": {
+        "a": "Pending, Inc.",
+        "b": "Check the database before calling it done."
+      },
+      "lede": "I used the CoreWeave Forge workshop to examine two support workflows: refunding a duplicate charge and granting workspace access after a timeout. I spec’d the project with Gemini and built it with Codex using GPT-6.2 Sol. I edited the video on my production server, Otto3, using Claude Opus 5.5, then used Gemini to reconfirm the final results.",
+      "facts": [
+        ["Live lab", "December 3, 2026 · CoreWeave Forge"],
+        ["Local result", "Two memberships fell to one after the retry repair"],
+        ["Release decision", "Hold. All three versions passed 4 of 4 held-out cases in Forge."]
+      ],
+      "cta": [
+        { "label": "Watch the walkthrough", "href": "#recording", "primary": true },
+        { "label": "Open the interactive presentation", "href": "https://ai-lab-coreweave-governance.vercel.app/" },
+        { "label": "Read the recording script", "href": "https://ai-lab-coreweave-governance.vercel.app/script" }
+      ],
+      "approach": [
+        "<strong>Observe the write and retry.</strong> In the local simulator, a timeout arrived after the write committed. A retry with a new operation ID added a second membership.",
+        "<strong>Verify the affected record.</strong> The independent grader rejected a partial refund that passed a count-only check.",
+        "<strong>Compare the recovery procedures.</strong> The manual fix reused the operation ID and verified one membership. The Codex candidate checked membership first and skipped the redundant write."
+      ],
+      "proof": [
+        {
+          "group": "Saved evidence",
+          "items": [
+            { "label": "Workflow diff", "href": "/images/03-workflow-diff.png", "meta": "Local replay · starting procedure, manual fix, and Codex candidate" },
+            { "label": "Published Forge Report", "href": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/reports/Pending,-Inc.-%C2%B7-Your-project:-38195c5d--VmlldzoxODQwNjMwOQ==", "meta": "Release hold, cited evidence, and next test suite · Forge sign-in may be required" }
+          ]
+        }
+      ],
+      "video": {
+        "title": "My project walkthrough",
+        "caption": "I walk through the Pending, Inc. refund and workspace access workflows, what went wrong after the retry, and why my release decision is hold.",
+        "src": "/media/lab07-walkthrough.mp4?v=e4fd56f9eb",
+        "poster": "/media/lab07-walkthrough-poster.jpg",
+        "meta": "4:36 · 1080p · Captioned",
+        "script": "/script"
+      },
+      "repo": { "name": "hpintojr/ai-lab-coreweave-governance", "private": false }
     },
     {
       "slug": "answer-engine-optimization",
@@ -810,56 +850,16 @@
       "related": []
     },
     {
-      "slug": "ai-governance-safety-quality",
+      "slug": "agent-workforce",
       "number": "07",
-      "title": "AI Governance, Safety, and Quality",
-      "status": "completed",
-      "when": "Completed December 2026",
-      "cardSummary": "CoreWeave Forge lab on duplicate refunds, workspace access, and the evidence needed to release an agent safely.",
-      "assetBase": "https://ai-lab-coreweave-governance.vercel.app",
-      "hero": {
-        "a": "Pending, Inc.",
-        "b": "Check the database before calling it done."
-      },
-      "lede": "I used the CoreWeave Forge workshop to examine two support workflows: refunding a duplicate charge and granting workspace access after a timeout. I spec’d the project with Gemini and built it with Codex using GPT-6.2 Sol. I edited the video on my production server, Otto3, using Claude Opus 5.5, then used Gemini to reconfirm the final results.",
-      "facts": [
-        ["Live lab", "December 3, 2026 · CoreWeave Forge"],
-        ["Local result", "Two memberships fell to one after the retry repair"],
-        ["Release decision", "Hold. All three versions passed 4 of 4 held-out cases in Forge."]
-      ],
-      "cta": [
-        { "label": "Watch the walkthrough", "href": "#recording", "primary": true },
-        { "label": "Open the interactive presentation", "href": "https://ai-lab-coreweave-governance.vercel.app/" },
-        { "label": "Read the recording script", "href": "https://ai-lab-coreweave-governance.vercel.app/script" }
-      ],
-      "approach": [
-        "<strong>Observe the write and retry.</strong> In the local simulator, a timeout arrived after the write committed. A retry with a new operation ID added a second membership.",
-        "<strong>Verify the affected record.</strong> The independent grader rejected a partial refund that passed a count-only check.",
-        "<strong>Compare the recovery procedures.</strong> The manual fix reused the operation ID and verified one membership. The Codex candidate checked membership first and skipped the redundant write."
-      ],
-      "proof": [
-        {
-          "group": "Saved evidence",
-          "items": [
-            { "label": "Workflow diff", "href": "/images/03-workflow-diff.png", "meta": "Local replay · starting procedure, manual fix, and Codex candidate" },
-            { "label": "Published Forge Report", "href": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/reports/Pending,-Inc.-%C2%B7-Your-project:-38195c5d--VmlldzoxODQwNjMwOQ==", "meta": "Release hold, cited evidence, and next test suite · Forge sign-in may be required" }
-          ]
-        }
-      ],
-      "video": {
-        "title": "My project walkthrough",
-        "caption": "I walk through the Pending, Inc. refund and workspace access workflows, what went wrong after the retry, and why my release decision is hold.",
-        "src": "/media/lab07-walkthrough.mp4?v=e4fd56f9eb",
-        "poster": "/media/lab07-walkthrough-poster.jpg",
-        "meta": "4:36 · 1080p · Captioned",
-        "script": "/script"
-      },
-      "repo": { "name": "hpintojr/ai-lab-coreweave-governance", "private": false }
+      "title": "Build Your Agent Workforce",
+      "status": "upcoming",
+      "when": "Coming December"
     },
     {
-      "slug": "prototype-in-90-minutes",
+      "slug": "data-into-decisions-google-scripts",
       "number": "08",
-      "title": "Build a Working Prototype in 90 Minutes",
+      "title": "Turn Data Into Decisions with Google Scripts",
       "status": "upcoming",
       "when": "Coming soon"
     },
@@ -885,9 +885,9 @@
       "when": "Coming soon"
     },
     {
-      "slug": "data-into-decisions-google-scripts",
+      "slug": "prototype-in-90-minutes",
       "number": "12",
-      "title": "Turn Data Into Decisions with Google Scripts",
+      "title": "Build a Working Prototype in 90 Minutes",
       "status": "upcoming",
       "when": "Coming soon"
     }
