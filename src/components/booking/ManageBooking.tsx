@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Icon from "@/components/booking/Icon";
-const CONTACT_EMAIL = "hpinto@xbeton.com";
+const CONTACT_URL = "/contact";
 import SlotPicker, { detectTz, fmtLong, fmtTime, type Slot } from "./SlotPicker";
 
 type Data = {
@@ -72,7 +72,7 @@ export default function ManageBooking() {
     return (
       <Card>
         <h1 className="text-2xl font-extrabold text-foreground">We couldn&apos;t open this booking</h1>
-        <p className="mt-2 text-muted-foreground">{error} Email <a className="font-semibold text-brand" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we&apos;ll sort it out.</p>
+        <p className="mt-2 text-muted-foreground">{error} <a className="font-semibold text-brand" href={CONTACT_URL}>Send a message</a> and we&apos;ll sort it out.</p>
       </Card>
     );
   }
