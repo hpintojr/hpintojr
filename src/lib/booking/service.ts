@@ -171,8 +171,8 @@ export async function sendDueReminders(now = Date.now()) {
       if (a.status === "cancelled" || a.status === "no_show" || a.status === "completed") continue;
       const startMs = new Date(a.startTime).getTime();
       if (startMs <= now) continue;
-      // Only bookings made on the website carry the guest time zone line
-      if (!a.notes?.includes(TZ_LINE)) continue;
+      // Every booking on the calendar gets the site's branded reminders (the calendar's own
+      // reminder emails are turned off). Bookings made outside the site fall back to the calendar time zone.
       const createdMs = (a as { createdAt?: string }).createdAt ? new Date((a as { createdAt?: string }).createdAt!).getTime() : 0;
       // The tightest reminder that is due now, and that wasn't already due when the call was booked
       const due = [...cal.reminders]
