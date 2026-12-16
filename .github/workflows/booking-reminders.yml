@@ -1,11 +1,11 @@
 name: Booking reminder emails
 
-# Calls the site every 10 minutes so due reminder emails go out for 1:1 strategy bookings.
+# Calls the site every 10 minutes (offset from :00 to avoid GitHub's busy top-of-hour slots) so due reminder emails go out for 1:1 strategy bookings.
 # The endpoint is idempotent (each reminder is recorded on the CRM contact), so a late or
 # repeated run never double-sends.
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch: {}
 
 permissions: {}
