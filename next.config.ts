@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/card", destination: "/card/index.html" },
-      { source: "/card/:page(join|book|saved)", destination: "/card/:page/index.html" },
+      { source: "/card/:page(join|saved)", destination: "/card/:page/index.html" },
       // Event landing pages are static HTML too (own dark design, noindex).
       { source: "/ama", destination: "/ama/index.html" },
       { source: "/ama/confirmed", destination: "/ama/confirmed/index.html" },
@@ -25,6 +25,12 @@ const nextConfig: NextConfig = {
         source: "/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot",
         destination: "/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot/index.html",
       },
+    ];
+  },
+  async redirects() {
+    return [
+      // QR card "Book" goes to the native booking page, which sends the branded emails.
+      { source: "/card/book", destination: "/book?utm_source=card&utm_medium=qr", permanent: false },
     ];
   },
   async headers() {
