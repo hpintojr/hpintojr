@@ -47,8 +47,8 @@ function text(subject: string) {
 
 async function send(c: crm.Contact, mail: emails.StrategyEmail) {
   const name = esc(c.firstName?.trim() || "friend");
-  await crm.sendContactEmail({
-    contactId: c.id,
+  // Direct send: conversation emails wait in the CRM's background queue, which can stall
+  await crm.sendEmail({
     to: c.email!,
     subject: mail.subject,
     html: mail.html.split("{{contact.firstName}}").join(name),
