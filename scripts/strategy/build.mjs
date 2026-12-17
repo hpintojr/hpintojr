@@ -523,6 +523,7 @@ ${s.resource ? `  <p class="guide"><a href="${esc(s.resource.href)}" target="_bl
 ` : ''}  <p class="fine">Using Outlook at work (Microsoft 365)? Tap Apple instead; the .ics file opens in any calendar app. Recorded for Hamilton's private notes only, never shared or posted. Member-hosted session, not an official MasterClass Executive or Chicago Booth event.</p>
 </main>
 <p class="back"><a href="${BASE}">&larr; Back to the event page</a></p>
+<script>fetch("/api/strategy/send",{keepalive:true}).catch(function(){})</script>
 </body>
 </html>
 `;
