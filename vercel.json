@@ -1,1 +1,19 @@
-{"headers":[{"headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow, noarchive, nosnippet"}],"source":"/ama/:path*"}]}
+{
+  "headers": [
+    {
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        }
+      ],
+      "source": "/ama/:path*"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/booking/reminders",
+      "schedule": "*/10 * * * *"
+    }
+  ]
+}

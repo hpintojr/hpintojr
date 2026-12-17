@@ -3,9 +3,9 @@ name: Booking reminder emails
 # Calls the site every 10 minutes (offset from :00 to avoid GitHub's busy top-of-hour slots) so due reminder emails go out for 1:1 strategy bookings.
 # The endpoint is idempotent (each reminder is recorded on the CRM contact), so a late or
 # repeated run never double-sends.
+# The 10-minute schedule now runs as a Vercel Cron (vercel.json), because GitHub's scheduler
+# skipped most runs. This workflow stays for manual runs only.
 on:
-  schedule:
-    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch: {}
 
 permissions: {}
