@@ -1,8 +1,10 @@
 /**
- * Strategy Session (Dec 21) registration emails, sent by the site because the CRM's workflow
- * "Send Email" step drops the subject line. The CRM form and its tags stay the source of truth.
+ * Strategy Session (Dec 21) registrations, handled by the site: tags, confirmation email, host
+ * alert and reminders. The CRM workflow can't do it reliably: its form trigger stops firing and its
+ * "Send Email" step drops the subject line. The CRM form and contacts stay the source of truth.
  *
- * Who: Hamilton Pinto account contacts tagged strategy-dec21-registered.
+ * Who: everyone who submitted the form, plus contacts tagged strategy-dec21-registered, in the
+ * Hamilton Pinto account.
  * Each send is recorded as a tag first, so nothing goes out twice.
  * Contacts also tagged strategy-dec21-mercury get their reminders from Mercury CRM, so only the
  * confirmation is sent to them from here.
@@ -10,7 +12,12 @@
 import * as crm from "@/lib/booking/crm-api";
 import * as emails from "./dec21-emails";
 
+const FORM_ID = "z17ev98f5f6a3w3rrya63dxrkn8m0g73";
+/** The form was reused from earlier sessions: only submissions after this count for Dec 21 */
+const FORM_SINCE = Date.parse("2026-12-17T19:24:50Z");
+const HOST_EMAIL = "hpintojr@gmail.com";
 const REGISTERED = "strategy-dec21-registered";
+const COHORT = "strategy-session-registered";
 const VIA_MERCURY = "strategy-dec21-mercury";
 const CONFIRMED = "strategy-dec21-sent-confirm";
 const SESSION_START = Date.parse("2026-12-21T15:00:00-08:00");
@@ -61,6 +68,28 @@ async function sendOnce(c: crm.Contact, mail: emails.StrategyEmail, tags: string
   }
 }
 
+async function alertHost(c: crm.Contact) {
+  const name = [c.firstName, c.lastName].filter(Boolean).join(" ") || "Someone";
+  const line = `${name} (${c.email}) registered for the Dec 21 Strategy Session.`;
+  await crm.sendEmail({ to: HOST_EMAIL, subject: `New Dec 21 registration: ${name}`, html: `<p>${esc(line)}</p>`, text: line });
+}
+
+/** Tagged registrants, plus anyone who submitted the form and isn't tagged yet */
+async function registrants() {
+  const list = await crm.listContactsByTag(REGISTERED);
+  const seen = new Set(list.map((c) => c.id));
+  for (const id of await crm.listFormContactIds(FORM_ID, FORM_SINCE)) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const c = await crm.getContact(id).catch((err) => {
+      if (err instanceof crm.CrmError && err.status === 404) return null; // deleted contact
+      throw err;
+    });
+    if (c) list.push(c);
+  }
+  return list;
+}
+
 async function run(now: number) {
   const report = { confirmed: 0, reminded: 0, failed: 0 };
   if (now >= SESSION_END) return report;
@@ -71,7 +100,7 @@ async function run(now: number) {
     if (due && !t.includes(due.tag) && !t.includes(VIA_MERCURY)) return "remind";
     return null;
   };
-  for (const row of await crm.listContactsByTag(REGISTERED)) {
+  for (const row of await registrants()) {
     if (!row.email || !needs(row)) continue;
     try {
       // Fresh copy, so an overlapping run can't double-send
@@ -80,8 +109,9 @@ async function run(now: number) {
       if (need === "confirm") {
         // A reminder that is already due, or due within 30 minutes, would repeat the confirmation
         const covered = reminders.filter((r) => r.at <= now + 30 * MIN).map((r) => r.tag);
-        await sendOnce(c, emails.confirm, [CONFIRMED, ...covered]);
+        await sendOnce(c, emails.confirm, [REGISTERED, COHORT, CONFIRMED, ...covered]);
         report.confirmed++;
+        await alertHost(c).catch((err) => console.error("[strategy] host alert failed", c.id, String(err)));
       } else if (need === "remind" && due) {
         await sendOnce(c, due.mail, [due.tag]);
         report.reminded++;

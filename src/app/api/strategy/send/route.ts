@@ -6,7 +6,7 @@ export const maxDuration = 60;
 
 /**
  * GET /api/strategy/send: sends Strategy Session confirmations and reminders that are due.
- * Called by the CRM registration workflow right after a signup, and by a Vercel Cron (vercel.json).
+ * Called by the /strategy/confirmed page right after a signup, and by a Vercel Cron (vercel.json).
  * Repeat calls are harmless: every send is recorded on the contact.
  */
 export async function GET() {
