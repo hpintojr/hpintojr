@@ -159,6 +159,31 @@ export async function listContactsByTag(tag: string): Promise<Contact[]> {
   return Array.isArray(data) ? data : [];
 }
 
+/** Contacts that submitted a form since a moment (newest 100 submissions) */
+export async function listFormContactIds(formId: string, since: number): Promise<string[]> {
+  type Sub = { contactId?: string | null; submittedAt: string | number };
+  try {
+    const data = await call<Sub[]>("formSubmissions", [
+      { method: "GET", path: `/forms/${formId}/submissions${q({ limit: 100 })}` },
+      { method: "GET", path: `/form-submissions${q({ formId, limit: 100 })}` },
+    ]);
+    if (!Array.isArray(data)) return [];
+    return data.filter((s) => s.contactId && new Date(s.submittedAt).getTime() >= since).map((s) => s.contactId!);
+  } catch (err) {
+    // Key without the forms scope: fall back to contacts the form created
+    console.warn("[crm] form submissions unavailable, using contacts by source form:", String(err));
+    const data = await call<(Contact & { sourceFormId?: string | null })[]>("formContacts", [
+      { method: "GET", path: `/contacts${q({ createdAfter: since, limit: 100 })}` },
+    ]);
+    return Array.isArray(data) ? data.filter((c) => c.sourceFormId === formId).map((c) => c.id) : [];
+  }
+}
+
+/** Plain transactional email, not tied to a contact */
+export async function sendEmail(o: { to: string; subject: string; html: string; text: string }) {
+  await call("sendEmail", [{ method: "POST", path: `/emails/send`, body: { to: [o.to], subject: o.subject, bodyHtml: o.html, bodyText: o.text } }]);
+}
+
 export async function getContact(id: string): Promise<Contact> {
   return call<Contact>("getContact", [{ method: "GET", path: `/contacts/${id}` }]);
 }
