@@ -1,9 +1,8 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { crmConfigured } from "@/lib/booking/crm-api";
 import { sendStrategyEmails } from "@/lib/strategy/send";
 
 export const maxDuration = 60;
-export const dynamic = "force-dynamic";
 
 /**
  * GET /api/strategy/send: sends Strategy Session confirmations and reminders that are due.
@@ -11,6 +10,7 @@ export const dynamic = "force-dynamic";
  * Repeat calls are harmless: every send is recorded on the contact.
  */
 export async function GET() {
+  await connection(); // always run on request, never at build time
   if (!crmConfigured()) return NextResponse.json({ ok: false, error: "Not configured" }, { status: 503 });
   try {
     const report = await sendStrategyEmails();
