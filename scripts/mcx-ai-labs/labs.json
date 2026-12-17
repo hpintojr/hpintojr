@@ -425,7 +425,7 @@
       ],
       "video": {
         "src": "/media/presentation.mp4",
-        "poster": "/media/mercury-cx-discovery-poster.jpg",
+        "poster": "/media/mercury-cx-discovery-poster-face.jpg",
         "title": "My presentation",
         "meta": "4 min 15 s &middot; recorded in my own voice",
         "caption": "An executive walkthrough of the Mercury CRM persona discovery, 40-buyer usability test, CRO split test, and GTM shift."
@@ -730,8 +730,8 @@
       "video": {
         "title": "My project walkthrough",
         "caption": "I walk through the Pending, Inc. refund and workspace access workflows, what went wrong after the retry, and why my release decision is hold.",
-        "src": "/media/lab07-walkthrough.mp4?v=e4fd56f9eb",
-        "poster": "/media/lab07-walkthrough-poster.jpg",
+        "src": "/media/lab05-walkthrough.mp4?v=c787301c12",
+        "poster": "/media/lab05-walkthrough-poster.jpg?v=c19a23a61b",
         "meta": "4:36 · 1080p · Captioned",
         "script": "/script"
       },
