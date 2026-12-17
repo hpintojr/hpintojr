@@ -152,6 +152,17 @@ export async function cancelAppointment(id: string, reason: string) {
   ]);
 }
 
+export type Contact = { id: string; email?: string | null; firstName?: string | null; lastName?: string | null; tags?: string[] };
+
+export async function listContactsByTag(tag: string): Promise<Contact[]> {
+  const data = await call<Contact[]>("listContacts", [{ method: "GET", path: `/contacts${q({ tags: tag, limit: 100 })}` }]);
+  return Array.isArray(data) ? data : [];
+}
+
+export async function getContact(id: string): Promise<Contact> {
+  return call<Contact>("getContact", [{ method: "GET", path: `/contacts/${id}` }]);
+}
+
 export async function updateContact(id: string, body: Record<string, unknown>) {
   return call("updateContact", [
     { method: "PATCH", path: `/contacts/${id}`, body },
