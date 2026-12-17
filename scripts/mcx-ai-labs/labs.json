@@ -45,7 +45,7 @@
       ],
       "video": {
         "src": "/media/presentation.mp4",
-        "poster": "/media/presentation-poster.jpg",
+        "poster": "/media/presentation-poster.jpg?v=45bcef70fe",
         "title": "My walkthrough",
         "meta": "3 min 50 s &middot; recorded in my own voice",
         "caption": "Submitted to MasterClass as my lab deliverable. Recorded in my own voice with the finished decks on screen."
@@ -278,7 +278,7 @@
       ],
       "video": {
         "src": "/media/button-bear-project-presentation.mp4",
-        "poster": "/media/button-bear-project-poster.jpg",
+        "poster": "/media/button-bear-project-poster.jpg?v=6f2bdd2066",
         "title": "My presentation",
         "meta": "4 min 22 s &middot; recorded in my own voice",
         "caption": "An executive walkthrough of the decision, the verified findings and the recommendation, recorded over the finished dashboard."
@@ -425,7 +425,7 @@
       ],
       "video": {
         "src": "/media/presentation.mp4",
-        "poster": "/media/mercury-cx-discovery-poster-face.jpg",
+        "poster": "/media/mercury-cx-discovery-poster.jpg?v=907271bfe0",
         "title": "My presentation",
         "meta": "4 min 15 s &middot; recorded in my own voice",
         "caption": "An executive walkthrough of the Mercury CRM persona discovery, 40-buyer usability test, CRO split test, and GTM shift."
@@ -685,7 +685,7 @@
         "title": "My project walkthrough",
         "caption": "I explain the thesis podcast, how I made the Mercury CRM campaign, and what the finished work is meant to do.",
         "src": "/media/lab04-walkthrough.mp4?v=0878a31573",
-        "poster": "/media/lab04-walkthrough-poster.jpg",
+        "poster": "/media/lab04-walkthrough-poster.jpg?v=f00e594b62",
         "meta": "4:15 · 1080p · Captioned",
         "script": "/script/"
       }
@@ -731,7 +731,7 @@
         "title": "My project walkthrough",
         "caption": "I walk through the Pending, Inc. refund and workspace access workflows, what went wrong after the retry, and why my release decision is hold.",
         "src": "/media/lab05-walkthrough.mp4?v=c787301c12",
-        "poster": "/media/lab05-walkthrough-poster.jpg?v=c19a23a61b",
+        "poster": "/media/lab05-walkthrough-poster.jpg?v=c4cbd44a88",
         "meta": "4:36 · 1080p · Captioned",
         "script": "/script"
       },
@@ -784,7 +784,7 @@
         "title": "My project walkthrough",
         "caption": "I walk through the Mercury CRM answer engine audit: 150 AI searches, who gets cited, and the five-step AEO playbook I built from it.",
         "src": "/media/presentation.mp4?v=0b6c2858e8",
-        "poster": "/media/presentation-poster.jpg",
+        "poster": "/media/presentation-poster.jpg?v=61908123f0",
         "meta": "3:12 · 1080p · Captioned",
         "script": "/script"
       },
