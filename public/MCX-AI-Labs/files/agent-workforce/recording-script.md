@@ -16,13 +16,13 @@ I asked @Sites to turn that copy into a private preview for HamiltonPinto.com. I
 
 I checked the page on a phone-sized screen and opened every link. I wanted to see how easily someone could find my work and book a conversation.
 
-I asked for 1 change. Move the booking button right under the headline so owners can find it without scrolling.
+I asked for 1 change. Move the missed-call example below the headline so business owners can see the work right away.
 
-Here’s my finished design for HamiltonPinto.com. I help businesses turn everyday tasks into reliable automation. Right under the headline, you can book 1 hour with me. Below that, I show how a voice agent, a CRM and a person work together when a customer calls and nobody can pick up.
+Here’s my design for HamiltonPinto.com. I help business owners connect websites, voice agents and CRM systems. The example below the headline shows who collects the caller’s details, who drafts the reply and when someone needs to step in. I kept the invitation to book a session at the end.
 
-Here’s a simulated missed call in Mercury CRM. Watch the routing, intake, calendar check and approval trigger. The line is busy. The voice agent asks about the job, urgency and budget. It checks availability and saves the details for the team.
+Here’s the simulation with fictional records. The line is busy. The voice agent asks about the job, urgency and budget. It checks availability and saves the details for the team.
 
-The next step goes through Swyft Cadence in this example. The agent suggests a time and drafts a text. A routine confirmation could go out under an existing approval. This caller wants a custom price for several units, so the message stays on hold.
+The agent suggests a time and drafts a text. A routine confirmation could go out under an existing approval. This caller wants a custom price for several units, so the message stays on hold.
 
 A custom quote, dispute or final negotiation needs a person. The owner sees the request, the proposed reply and why it stopped. This illustrates the handoff. To measure response time or booking rates, I’d need actual CRM logs.
 

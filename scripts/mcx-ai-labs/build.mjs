@@ -27,7 +27,7 @@ const pages = labs.filter((l) => l.status === 'completed' || l.status === 'in-pr
 const statusClass = (l) => (l.status === 'completed' ? 'done' : /next/i.test(l.when) ? 'next' : 'soon');
 const statusText = (l) => (l.status === 'completed' ? 'Completed' : l.when);
 
-function head({ title, description, path, stylesheet = BASE + "/labs.css" }) {
+function head({ title, description, path, stylesheet = BASE + "/labs.css", image = "/og-image.jpg" }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -41,7 +41,7 @@ function head({ title, description, path, stylesheet = BASE + "/labs.css" }) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/og-image.jpg">
+<meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${stylesheet}">
@@ -105,7 +105,7 @@ function hub() {
         <div class="foot-row"><span class="status ${statusClass(l)}">${esc(statusText(l))}</span>${pages.includes(l) ? '<span class="go">Open lab &rarr;</span>' : ''}</div>`;
     return pages.includes(l)
       ? `      <a class="lab done${l.slug === 'agent-workforce' ? ' workforce-card' : ''}" href="${BASE}/${l.slug}">${inner}\n      </a>`
-      : `      <article class="lab upcoming">${inner}\n      </article>`;
+      : `      <article class="lab upcoming"${l.number === "08" ? ' id="lab-08"' : ""}>${inner}\n      </article>`;
   }).join('\n');
   return `${head({ title: 'MCX AI Labs | Hamilton Pinto Jr.', description: `My ${data.program} portfolio: ${labs.length} hands-on AI labs, each with the recording, script, deliverables and proof-of-work files.`, path: BASE })}
 ${topbar([{ label: 'MCX AI Labs' }])}
@@ -157,7 +157,7 @@ ${footer}`;
 }
 
 function labPage(lab) {
-  const i = pages.indexOf(lab);
+  const i = pages.findIndex(page => page.slug === lab.slug);
   const prev = pages[i - 1];
   const next = pages[i + 1];
   const facts = lab.facts.map(([dt, dd]) => `<div><dt>${esc(dt)}</dt><dd>${dd}</dd></div>`).join('');
@@ -194,9 +194,9 @@ function labPage(lab) {
 </section>` : '';
 
   const approach = `
-<section class="band alt" aria-labelledby="app-title">
+<section class="band alt"${lab.presentation ? ' id="synopsis"' : ''} aria-labelledby="app-title">
   <div class="wrap">
-    <p class="eyebrow">How I approached it</p>
+    <p class="eyebrow">${lab.presentation ? "Level 1 · Synopsis" : "How I approached it"}</p>
     <h2 id="app-title">The decisions that shaped the work</h2>
     <ul class="steps">
       ${lab.approach.map((a) => `<li>${a.replace(/^<strong>(.*?)<\/strong>\s*/, '<strong>$1</strong>')}</li>`).join('\n      ')}
@@ -274,22 +274,22 @@ function labPage(lab) {
 <section class="band" aria-label="More labs">
   <div class="wrap pager">
     ${prev ? `<a href="${BASE}/${prev.slug}"><span class="k">&larr; Previous lab</span><span class="t">${esc(prev.title)}</span></a>` : `<a href="${BASE}"><span class="k">&larr; Back</span><span class="t">All ${labs.length} labs</span></a>`}
-    ${next ? `<a class="next" href="${BASE}/${next.slug}"><span class="k">Next lab &rarr;</span><span class="t">${esc(next.title)}</span></a>` : `<a class="next" href="${BASE}#labs"><span class="k">All labs &rarr;</span><span class="t">See what's coming next</span></a>`}
+    ${lab.nextCard || (next ? `<a class="next" href="${BASE}/${next.slug}"><span class="k">Next lab &rarr;</span><span class="t">${esc(next.title)}</span></a>` : `<a class="next" href="${BASE}#labs"><span class="k">All labs &rarr;</span><span class="t">See what's coming next</span></a>`)}
   </div>
 </section>`;
 
-  return `${head({ title: `${lab.title} | MCX AI Labs | Hamilton Pinto Jr.`, description: txt(lab.lede).slice(0, 300), path: `${BASE}/${lab.slug}` })}
+  return `${head({ title: `${lab.title} | MCX AI Labs | Hamilton Pinto Jr.`, description: txt(lab.lede).slice(0, 300), path: `${BASE}/${lab.slug}`, ...lab.theme })}
 ${topbar([{ label: 'MCX AI Labs', href: BASE }, { label: `Lab ${lab.number}` }])}
 ${heroOpen}
     <p class="eyebrow">AI Lab ${lab.number} &middot; ${esc(lab.title)} &middot; ${esc(lab.when)}</p>
-    <h1>${esc(lab.hero.a)}<br><span class="hl">${esc(lab.hero.b)}</span></h1>
+    ${lab.hero.poster ? `<div class="intro-grid"><img src="${lab.hero.poster}" alt="Lab 07 · AI-Built Personal Site" width="640" height="640"><div>` : ''}<h1>${esc(lab.hero.a)}<br><span class="hl">${esc(lab.hero.b)}</span></h1>
     <p class="lede">${lab.lede}</p>
-    <dl class="facts">${facts}</dl>
+    ${lab.hero.poster ? '</div></div>' : ''}<dl class="facts">${facts}</dl>
     <div class="cta-row">
       ${cta}
     </div>${heroClose}
 
-<main id="main">${recording}${audio}${approach}${work}${proof}${pager}
+<main id="main">${lab.presentation ? approach + lab.presentation : recording + audio + approach}${lab.deliverable || work}${proof}${pager}
 </main>
 ${footer}`;
 }
@@ -305,7 +305,7 @@ writeFileSync(join(OUT, 'index.html'), hub());
 for (const lab of pages) {
   mkdirSync(join(OUT, lab.slug), { recursive: true });
   if (lab.slug === 'agent-workforce') {
-    buildWorkforce({ lab, head, BASE, esc, root, OUT });
+    buildWorkforce({ lab, labPage, head, topbar, footer, BASE, esc, root, OUT });
   } else {
     writeFileSync(join(OUT, lab.slug, 'index.html'), labPage(lab));
   }

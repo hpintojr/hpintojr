@@ -17,6 +17,6 @@ function toggle(button, className, initial, active) {
     event.currentTarget.textContent = on ? active : initial;
   };
 }
-toggle('#theme', 'dark-reader', 'Dark mode', 'Light mode');
+toggle('#theme', 'light-reader', 'Light mode', 'Dark mode');
 toggle('#cues', 'hide-cues', 'Hide cues', 'Show cues');
 toolbar.hidden = false;

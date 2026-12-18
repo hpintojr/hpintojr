@@ -20,10 +20,10 @@
   {
     "time": "0:43–0:58",
     "title": "Why a personal site?",
-    "go": "MCX AI Labs → portfolio grid",
+    "go": "All labs → Lab 07 → Level 1",
     "target": "hub",
-    "show": "Move from the range of labs to Lab 07. Hold on the project title.",
-    "capture": "Portfolio overview with Lab 07 visible.",
+    "show": "Click the Lab 07 card. Hold on the title, then show the problem and decisions.",
+    "capture": "The no-face intro card and Level 1 synopsis.",
     "say": "Following up with a customer sounds simple. But who answers the call, who drafts the reply, and who approves the price? I wanted HamiltonPinto.com to answer those questions with a real example."
   },
   {
@@ -75,43 +75,43 @@
     "time": "2:13–2:23",
     "title": "1 edit",
     "go": "ChatGPT → targeted change → revised preview",
-    "show": "Compare the booking button before and after moving it under the headline.",
+    "show": "Compare the position of the fictional example before and after the edit.",
     "capture": "Before and after at the same width.",
     "target": "prompts",
-    "say": "I asked for 1 change. Move the booking button right under the headline so owners can find it without scrolling."
+    "say": "I asked for 1 change. Move the missed-call example below the headline so business owners can see the work right away."
   },
   {
     "time": "2:23–2:53",
     "title": "The result",
     "go": "Final @Sites preview → HamiltonPinto.com",
-    "show": "Hold on the headline and booking button, then scroll to the missed-call example.",
-    "capture": "Final headline, booking link and example.",
+    "show": "Hold on the headline and example. Show the contact option at the end.",
+    "capture": "Final personal page and closing invitation.",
     "target": "site",
-    "say": "Here’s my finished design for HamiltonPinto.com. I help businesses turn everyday tasks into reliable automation. Right under the headline, you can book 1 hour with me. Below that, I show how a voice agent, a CRM and a person work together when a customer calls and nobody can pick up."
+    "say": "Here’s my design for HamiltonPinto.com. I help business owners connect websites, voice agents and CRM systems. The example below the headline shows who collects the caller’s details, who drafts the reply and when someone needs to step in. I kept the invitation to book a session at the end."
   },
   {
     "title": "Intake",
     "target": "demo#intake",
-    "go": "Lab 07 → Demo → Intake",
-    "show": "Optional 60-second demo. Skip directly to supporting work if running late. Show the busy line, sample intake and calendar check.",
+    "go": "Lab 07 → Level 3 → Open the demo",
+    "show": "Click Open the demo. Keep the fictional-records label visible and pause on intake and the calendar check.",
     "capture": "Sample intake, calendar check and CRM record.",
-    "say": "Here’s a simulated missed call in Mercury CRM. Watch the routing, intake, calendar check and approval trigger. The line is busy. The voice agent asks about the job, urgency and budget. It checks availability and saves the details for the team.",
+    "say": "Here’s the simulation with fictional records. The line is busy. The voice agent asks about the job, urgency and budget. It checks availability and saves the details for the team.",
     "time": "2:53–3:13"
   },
   {
     "title": "Draft follow-up",
     "target": "demo#draft",
     "go": "Lab 07 → Demo → Draft follow-up",
-    "show": "Select Draft. Point to the suggested slot and unsent message. Pause on the quote exception.",
+    "show": "Click Next · Draft. Pause on the suggested slot, held message and custom quote exception.",
     "capture": "Proposed appointment and message marked unsent.",
-    "say": "The next step goes through Swyft Cadence in this example. The agent suggests a time and drafts a text. A routine confirmation could go out under an existing approval. This caller wants a custom price for several units, so the message stays on hold.",
+    "say": "The agent suggests a time and drafts a text. A routine confirmation could go out under an existing approval. This caller wants a custom price for several units, so the message stays on hold.",
     "time": "3:13–3:33"
   },
   {
     "title": "Owner review",
     "target": "demo#review",
     "go": "Lab 07 → Demo → Owner review",
-    "show": "Select Owner review. Point to the reason for escalation and the timestamped handoff.",
+    "show": "Click Next · Owner review. Hold on the stop conditions, then click Close and Supporting work.",
     "capture": "Review reason and timeline. Do not send a message.",
     "say": "A custom quote, dispute or final negotiation needs a person. The owner sees the request, the proposed reply and why it stopped. This illustrates the handoff. To measure response time or booking rates, I’d need actual CRM logs.",
     "time": "3:33–3:53"

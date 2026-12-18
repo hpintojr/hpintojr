@@ -1,4 +1,4 @@
-# Mercury CRM · Missed-call simulation
+# HamiltonPinto.com · Fictional missed-call simulation
 
 Fictional example. No live account activity or performance measurements.
 

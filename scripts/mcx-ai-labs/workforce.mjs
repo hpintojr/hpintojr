@@ -9,7 +9,7 @@ function publicUrl(value) {
 }
 
 
-export function buildWorkforce({ lab, head, BASE, esc, root, OUT }) {
+export function buildWorkforce({ lab, labPage, head, topbar, footer, BASE, esc, root, OUT }) {
   const meta = JSON.parse(readFileSync(join(root, 'portfolio_sync/lab_agent_workforce.json'), 'utf8'));
   const site = esc(publicUrl(meta.site_url));
   const video = esc(publicUrl(meta.video_url));
@@ -18,7 +18,49 @@ export function buildWorkforce({ lab, head, BASE, esc, root, OUT }) {
   const dir = join(OUT, 'files', lab.slug);
   const read = name => readFileSync(join(dir, name), 'utf8').replaceAll('\r', '').trim();
   const scenes = JSON.parse(readFileSync(new URL('./workforce-scenes.json', import.meta.url), 'utf8'));
-  const steps = ['Research', 'Interview', 'Approve', '@Sites build', 'Mobile & link check', 'One change'];
+  const poster = BASE + '/brand/labs/07.jpg';
+  const theme = { stylesheet:files+'/project.css', image:poster };
+  const presentation = `<section class="band" id="recording">
+    <div class="wrap">
+      <p class="eyebrow">Level 2 · Recording</p>
+      <h2>My project walkthrough</h2>
+      ${video ? `<div class="player"><video controls playsinline preload="metadata" poster="${poster}" src="${video}" aria-label="Lab 07 walkthrough"></video></div>`
+        : `<div class="recording-slot"><img src="${poster}" alt="" width="640" height="640">
+          <div><h3>Recording in production</h3><p>Hamilton Pinto Jr. · AI Lab 07</p></div></div>`}
+      <div class="cta-row"><a class="btn primary" href="${base}/script" target="_blank" rel="noopener">Open teleprompter ↗</a>
+        <a class="btn ghost" href="${files}/recording-script.txt">Read the script</a></div>
+    </div>
+  </section>`;
+  const deliverable = `<section class="band alt" id="work"><div class="wrap">
+    <p class="eyebrow">Level 3 · Deliverable</p><h2>The personal site and demo</h2>
+    <div class="cards deliverables">
+      <article class="card"><p class="tag">HamiltonPinto.com</p><h3>@Sites preview</h3>
+        <p>A personal introduction for business owners, from a missed call to a human decision.</p>
+        ${site ? `<a href="${site}">Open the @Sites preview ↗</a>` : '<span class="pending">Preview not published</span>'}</article>
+      <article class="card"><p class="tag">Fictional records · 60 seconds</p><h3>Missed-call simulation</h3>
+        <p>Follow a caller from intake to a proposed reply and see where the owner takes over.</p>
+        <a href="${base}/demo">Open the demo →</a></article>
+    </div>
+  </div></section>`;
+  const showcase = labPage({
+    ...lab, presentation, deliverable, theme, assetBase:base,
+    hero:{a:'Build Your Agent Workforce', b:'AI-Built Personal Site',poster},
+    lede:'How can business owners see what I build in under a minute? I chose 1 missed call to show how voice automation, a CRM and a person work together.',
+    facts:[['Project','HamiltonPinto.com'],['Tools','ChatGPT Work mode · @Sites'],['Presenter','Hamilton Pinto Jr.']],
+    cta:[{href:'#recording',label:'My project walkthrough',primary:true},{href:'#work',label:'See the deliverable ↓'}],
+    approach:[
+      '<strong>The problem</strong>My projects span websites, CRM systems and voice agents. Visitors need a quick way to see which services could help them.',
+      '<strong>My decision</strong>Lead with a familiar situation. Show how a caller’s details reach the team and why a custom quote needs a person.',
+      '<strong>Research, interview and approval</strong>Check the sources, answer 1 question at a time and approve the wording before building the @Sites preview.',
+      '<strong>Test and refine</strong>Check the links on desktop and mobile. Move the missed-call example below the headline, keeping booking at the close.',
+    ],
+    proof:[
+      {group:'Build materials',items:[{href:'/prompts',label:'Prompts and interview',meta:'5 prompts + worksheet'},{href:'/project-files',label:'Project files',meta:'Breakfast Story, evidence and credits'}]},
+      {group:'Presentation',items:[{href:'/script',label:'Recording script',meta:'Continuous text and screen cues'},{href:'/downloads',label:'Downloads',meta:'Scripts, files and media'}]},
+    ],
+    nextCard:`<a class="next" href="${BASE}#lab-08"><span class="k">Next lab →</span><span class="t">Lab 08 · Turn Data Into Decisions with Google Scripts</span><span class="dim">Coming soon</span></a>`,
+  });
+  writeFileSync(join(OUT,lab.slug,'index.html'),showcase);
   const prompts = read('prompts.md').split('\n## ').slice(1).map((block, i) => {
     const [heading, text, note] = block.trim().split('\n\n');
     if (!text || !heading.startsWith((i+1) + '. ')) throw Error('Invalid prompt heading');
@@ -54,12 +96,12 @@ export function buildWorkforce({ lab, head, BASE, esc, root, OUT }) {
   const demo = [
     ['intake','Intake','09:00:00','The line is busy. A caller needs service for several units.',
       [['Service','Commercial HVAC maintenance'],['Urgency','This week'],['Property','Six units · ZIP 92618'],['Budget','Custom quote requested'],['Calendar check','Thursday at 10 AM available'],['CRM record','Demo 007 · intake saved']]],
-    ['draft','Draft','09:00:20','Swyft Cadence prepares the follow-up.',
+    ['draft','Draft','09:00:20','A follow-up is ready for review.',
       [['Proposed text','“Thursday at 10 AM is available. Our team will review the six-unit quote before we confirm.”'],['Exception','Multi-unit contract · custom pricing'],['Message status','Held for review · nothing sent'],['Calendar','Suggested slot only · no booking']]],
     ['review','Owner review','09:00:40','The owner decides whether to quote, revise or take over.',
       [['Scope or price','Custom bids and multi-unit contracts'],['Risk or trust','Disputes, cancellations and regulated disclosures'],['Relationship','Final negotiations with key accounts'],['Decision','Owner review pending · customer has not been contacted']]],
   ];
-  save('handoff.md', '# Mercury CRM · Missed-call simulation\n\nFictional example. No live account activity or performance measurements.\n\n' +
+  save('handoff.md', '# HamiltonPinto.com · Fictional missed-call simulation\n\nFictional example. No live account activity or performance measurements.\n\n' +
     handoff.map(row=>'- '+row.join(' · ')).join('\n')+'\n\n'+demo.map(([,name,time,,rows])=>'## '+time+' · '+name+'\n\n'+rows.map(row=>'- '+row.join(' — ')).join('\n')).join('\n\n'));
   const groups = [
     ['Presentation', [['recording-script.md','Full script'],['recording-script.txt','Plain text script'],['shot-list.md','Shot list'],['handoff.md','Missed-call handoff'],['checklist.md','Recording checklist']]],
@@ -68,60 +110,25 @@ export function buildWorkforce({ lab, head, BASE, esc, root, OUT }) {
     ['Portfolio screenshots', evidence],
   ];
   const download = (file, label, style='ghost') => `<a class="btn small ${style}" download href="${files}/${file}">${esc(label)} ↓ ${file.split('.').pop().toUpperCase()}</a>`;
-  const pages = {'':'Dashboard', prompts:'Prompts', script:'Recording Script', demo:'Demo', 'project-files':'Project files', downloads:'Downloads'};
+  const pages = {prompts:'Prompts', demo:'Demo', 'project-files':'Project files', script:'Recording script', downloads:'Downloads'};
   function page(key, body, js='') {
-    const nav = Object.entries(pages).map(([slug,name]) =>
-      `<a href="${base}${slug ? '/' + slug : ''}"${slug===key?' aria-current="page"':''}>${name}</a>`).join('');
-    const path = base + (key ? '/' + key : '');
-    const title = (key ? pages[key] + ' | Lab 07' : lab.title) + ' | Hamilton Pinto Jr.';
-    const html = `${head({title, description:lab.cardSummary, path, stylesheet:files+'/project.css'})}
-<div class="bb-page">
-<header class="bb-project-nav">
-  <strong><a href="https://hamiltonpinto.com/">HamiltonPinto.com</a><span>AI Lab 07 · Intermediate</span></strong>
-  <nav class="wf-nav" aria-label="Lab 07">${nav}</nav>
-</header>
-<main id="main">${body}</main>
-<footer>Hamilton Pinto Jr. · MasterClass Executive AI Lab 07 · <a href="${BASE}">All AI labs</a></footer>
-</div>
+    const path = base + '/' + key;
+    const title = pages[key] + ' | HamiltonPinto.com · AI Lab 07';
+    const html = `${head({title, description:lab.cardSummary, path, ...theme})}
+${topbar([{label:'MCX AI Labs',href:BASE},{label:'Lab 07',href:base},{label:pages[key]}])}
+<main id="main" class="wrap inner-page">
+  ${body}
+</main>
 ${js ? '<script src="' + files + '/' + js + '"></script>' : ''}
-</body></html>\n`;
+${footer}`;
     mkdirSync(join(OUT, lab.slug, key), { recursive:true });
     writeFileSync(join(OUT, lab.slug, key, 'index.html'), html.replace(/[ \t]+$/gm, ''));
   }
-  const section = (title, intro, body) => `<div class="content">
-    <p class="kicker">HamiltonPinto.com · AI Lab 07</p>
+  const section = (title, intro, body, label = 'HamiltonPinto.com · AI Lab 07') => `<div class="content">
+    <p class="eyebrow">${label}</p>
     <h1>${title}</h1><p class="sub">${intro}</p>
     ${body}
   </div>`;
-
-  page('', `<section class="bb-cohort-hero">
-    <div class="bb-hero-main">
-      <div class="brandline"><img src="${BASE}/brand/masterclass-executive.png" alt="MasterClass Executive"><span>×</span><b>HamiltonPinto.com</b></div>
-      <p class="bb-hero-eyebrow">AI Lab 07 · AI-built personal site</p>
-      <h1>Build Your<br><span>Agent Workforce</span></h1>
-      <p class="bb-hero-description">I help business owners connect websites, voice agents and CRMs. A missed call shows how the pieces fit together and when a person takes over.</p>
-      <p class="bb-hero-author">Hamilton Pinto Jr. · December 2026</p>
-      <div class="bb-hero-actions">
-        <a href="${site || base+'/demo'}">${site ? 'View the personal site' : 'Explore the missed call'} →</a>
-        <a class="ghost" href="${base}/script">Recording script</a>
-      </div>
-    </div>
-    <aside class="bb-hero-aside">
-      <p class="bb-hero-eyebrow">The question</p>
-      <h2>What happens after a missed call?</h2>
-      <p>See the handoff from intake to a draft reply in Mercury CRM and Swyft Cadence. The owner decides whether to approve a custom quote.</p>
-      <a href="https://hamiltonpinto.com/book">Book a 1-hour session ↗</a>
-    </aside>
-    <img class="bb-hero-blocks" src="${files}/hero-blocks.svg" alt="">
-  </section>
-  <section class="wf-panel"><p class="kicker">The process</p><h2>From a portfolio to a personal site</h2>
-    <ol class="wf-steps">${steps.map(step=>`<li>${step}</li>`).join('')}</ol>
-    <p>My work spans several projects. The goal for <a href="${esc(publicUrl(meta.lead_project_url))}">HamiltonPinto.com</a> is to show business owners what I do through 1 example they recognize.</p>
-    <p>ChatGPT checks the sources and interviews me. I approve the copy before @Sites creates a preview. The edit moves the booking button directly below the headline.</p>
-    ${site ? '' : '<p class="sub">The separate @Sites preview is awaiting a public link.</p>'}
-  </section>
-  <div class="wf-library">${Object.entries(pages).slice(1).map(([slug,name],i)=>`
-    <a href="${base}/${slug}"><strong>${name} ↗</strong>${['5 prompts and an interview worksheet','Full text and screen cues','60-second missed-call simulation','Breakfast, credits and supporting work','Save scripts, prompts and screenshots'][i]}</a>`).join('')}</div>`);
 
   page('prompts', section('Prompts and interview', 'Start in ChatGPT Work mode. Copy one prompt at a time and review each response before continuing.', `
     <div class="cta-row">${download('prompts.md','All five prompts','primary')} ${download('interview.md','Interview worksheet')}</div>
@@ -149,36 +156,40 @@ ${js ? '<script src="' + files + '/' + js + '"></script>' : ''}
   }).join('\n');
 
   page('script', `<div class="reader">
-    <p class="kicker">Recording script · Hamilton Pinto Jr.</p>
+    <p class="eyebrow">Recording script · Hamilton Pinto Jr.</p>
     <h1>How I built my personal site with AI</h1>
-    ${video ? `<video controls playsinline preload="metadata" src="${video}" aria-label="Hamilton Pinto Jr. presents Lab 07"></video>` : ''}
     <p>4:56 draft · Read the large text. Follow the blue cues silently. Keep the full Breakfast Story. Skip the 60-second simulation if you need more time.</p>
     <div class="toolbar" hidden>
       <button id="smaller" aria-label="Decrease text size">A−</button><output id="size">22 px</output>
       <button id="larger" aria-label="Increase text size">A+</button>
-      <button id="theme" aria-pressed="false">Dark mode</button>
+      <button id="theme" aria-pressed="false">Light mode</button>
       <button id="cues" aria-pressed="false">Hide cues</button>
     </div>
     <div id="script">${transcript}</div>
     <div class="cta-row">${download('recording-script.txt','Full script')} ${download('shot-list.md','Shot list')}</div>
   </div>`, 'reader.js');
 
-  page('demo', section('1 missed call', '60-second simulation · Mercury CRM with Swyft Cadence. All records, times and calendar results are fictional. No customer messages or appointments are created.', `
-    <table class="wf-table"><thead><tr><th>Stage</th><th>Actor</th><th>Output</th></tr></thead>
-      <tbody>${handoff.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')}</tbody></table>
-    <div class="cta-row">${download('handoff.md','Handoff summary')} <a class="btn ghost small" href="#closing">Closing shot ↓</a></div>
-    ${demo.map(([id,name,time,summary,rows],i)=>`<section id="${id}" class="wf-panel">
+  page('demo', section('HamiltonPinto.com', '<strong>Missed-call simulation · fictional records</strong><br>Mercury CRM stores the sample intake. Swyft Cadence stages a reply. No messages or bookings are sent.', `
+    <details class="wf-summary"><summary>View the 3-step handoff table</summary><table class="wf-table"><thead><tr><th>Stage</th><th>Actor</th><th>Output</th></tr></thead>
+      <tbody>${handoff.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')}</tbody></table></details>
+    <nav class="demo-steps" aria-label="Demo steps">
+      ${demo.map(([id,name],i)=>`<a href="#${id}">${i+1} · ${name}</a>`).join('')}
+      <a href="#closing">4 · Close</a>
+    </nav>
+    ${demo.map(([id,name,time,summary,rows],i)=>`<section id="${id}" class="wf-panel demo-frame">
       <p class="eyebrow">Simulation · ${time} · 0${i+1} / 03</p><h2>${name}</h2><p>${esc(summary)}</p>
       <dl>${rows.map(([k,v])=>`<div class="wf-file"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-      <a href="#${demo[i+1]?.[0] || 'closing'}">Next · ${demo[i+1]?.[1] || 'Closing invitation'} ↓</a>
+      <div class="cta-row">
+        ${i ? `<a href="#${demo[i-1][0]}">← Back</a>` : ''}
+        <a class="btn primary" href="#${demo[i+1]?.[0] || 'closing'}">Next · ${demo[i+1]?.[1] || 'Closing invitation'} →</a></div>
     </section>`).join('')}
-    <p class="sub">Measuring changes in response time or booking rates requires live CRM records and a baseline.</p>
-    <section id="closing" class="wf-panel">
-      <p class="eyebrow">Mercury CRM · Live walkthrough</p><h2>What happens when your team misses a call?</h2>
+    <section id="closing" class="wf-panel demo-frame">
+      <p class="eyebrow">HamiltonPinto.com · Closing invitation</p><h2>What happens when your team misses a call?</h2>
       <p>Bring one active number. In 1 hour together, we’ll review intake fields, calendar availability and the exceptions your staff needs to approve.</p>
       <div class="cta-row"><a class="btn primary" href="https://hamiltonpinto.com/book">Book a 1-hour session ↗</a>
-      <a href="${BASE}">Browse the AI labs</a></div>
-    </section>`));
+      <a href="${base}/project-files#proof">Supporting work →</a></div>
+    </section>
+    <div class="cta-row">${download('handoff.md','Handoff summary')}</div>`, 'Lab 07 · Level 3 deliverable'), 'demo.js');
 
   page('project-files', section('Project files', 'Watch the full Breakfast Story, check your shot list and see the projects behind HamiltonPinto.com.', `
     <div class="cta-row">${download('checklist.md','Checklist','primary')} ${download('shot-list.md','Shot list')} <a class="btn ghost small" href="${base}/downloads">All downloads →</a></div>

@@ -14,9 +14,9 @@
 
 ## 0:43–0:58 · Why a personal site?
 
-- Go to MCX AI Labs → portfolio grid
-- Show — Move from the range of labs to Lab 07. Hold on the project title.
-- Capture — Portfolio overview with Lab 07 visible.
+- Go to All labs → Lab 07 → Level 1
+- Show — Click the Lab 07 card. Hold on the title, then show the problem and decisions.
+- Capture — The no-face intro card and Level 1 synopsis.
 
 ## 0:58–1:18 · Source research
 
@@ -51,31 +51,31 @@
 ## 2:13–2:23 · 1 edit
 
 - Go to ChatGPT → targeted change → revised preview
-- Show — Compare the booking button before and after moving it under the headline.
+- Show — Compare the position of the fictional example before and after the edit.
 - Capture — Before and after at the same width.
 
 ## 2:23–2:53 · The result
 
 - Go to Final @Sites preview → HamiltonPinto.com
-- Show — Hold on the headline and booking button, then scroll to the missed-call example.
-- Capture — Final headline, booking link and example.
+- Show — Hold on the headline and example. Show the contact option at the end.
+- Capture — Final personal page and closing invitation.
 
 ## 2:53–3:13 · Intake
 
-- Go to Lab 07 → Demo → Intake
-- Show — Optional 60-second demo. Skip directly to supporting work if running late. Show the busy line, sample intake and calendar check.
+- Go to Lab 07 → Level 3 → Open the demo
+- Show — Click Open the demo. Keep the fictional-records label visible and pause on intake and the calendar check.
 - Capture — Sample intake, calendar check and CRM record.
 
 ## 3:13–3:33 · Draft follow-up
 
 - Go to Lab 07 → Demo → Draft follow-up
-- Show — Select Draft. Point to the suggested slot and unsent message. Pause on the quote exception.
+- Show — Click Next · Draft. Pause on the suggested slot, held message and custom quote exception.
 - Capture — Proposed appointment and message marked unsent.
 
 ## 3:33–3:53 · Owner review
 
 - Go to Lab 07 → Demo → Owner review
-- Show — Select Owner review. Point to the reason for escalation and the timestamped handoff.
+- Show — Click Next · Owner review. Hold on the stop conditions, then click Close and Supporting work.
 - Capture — Review reason and timeline. Do not send a message.
 
 ## 3:53–4:09 · Workforce and proof
