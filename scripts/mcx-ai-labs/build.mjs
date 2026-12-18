@@ -1,3 +1,4 @@
+import { renderPoster } from './cards.mjs';
 import { buildWorkforce } from './workforce.mjs';
 // Builds the static MCX AI Labs portfolio into public/MCX-AI-Labs from labs.json.
 // Run: node scripts/mcx-ai-labs/build.mjs   (no dependencies)
@@ -97,8 +98,10 @@ function hub() {
   const pct = Math.round((done.length / labs.length) * 100);
   const next = labs.find((l) => l.status !== 'completed');
   const cards = labs.map((l) => {
+    const poster = l.number === '07' ? '07.jpg' : l.number + '.svg';
+    if (l.number !== '07') writeFileSync(join(OUT, 'brand', 'labs', poster), renderPoster(l, esc));
     const inner = `
-        <img class="tile" src="${BASE}/brand/labs/${l.number}.jpg" alt="" width="640" height="640" loading="lazy">
+        <img class="tile" src="${BASE}/brand/labs/${poster}" alt="" width="960" height="960" loading="lazy">
         <span class="num">LAB ${l.number}</span>
         <h3>${esc(l.title)}</h3>
         ${l.cardSummary ? `<p>${l.cardSummary}</p>` : ''}
