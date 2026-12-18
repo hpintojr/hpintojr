@@ -8,7 +8,7 @@
 - [ ] Read the entire draft and record your approval.
 
 ## Demonstrate
-- [ ] Build the approved copy in a private @Sites preview.
+- [ ] Codex builds the approved copy from the Gemini spec.
 - [ ] Review desktop and mobile layouts for readability and overflow.
 - [ ] Test every link, including HamiltonPinto.com, the supporting labs and the 1-hour booking page.
 - [ ] Record one change and compare the before and after views.
@@ -17,5 +17,5 @@
 ## Submit
 - [ ] Show the result and next step in your own voice.
 - [ ] Export a 3–5 minute MP4 or MOV under 500 MB.
-- [ ] Review for private information. Keep referral material off the graded cut.
+- [ ] Review for private information. Keep the closing plain, exactly as scripted.
 - [ ] Verify playback, portfolio links and downloads before submission.
