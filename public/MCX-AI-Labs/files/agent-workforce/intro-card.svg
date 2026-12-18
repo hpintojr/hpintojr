@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960" role="img" aria-label="Lab 07 · Build Your Agent Workforce · HamiltonPinto.com">
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#05070b"/><stop offset=".55" stop-color="#101726"/><stop offset="1" stop-color="#391420"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#ffdf50"/><stop offset="1" stop-color="#ff9100"/></linearGradient>
+<pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="#eef1f6" opacity=".2"/></pattern>
+</defs>
+<rect width="960" height="960" fill="url(#bg)"/>
+<rect x="470" width="490" height="410" fill="url(#dots)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<text x="66" y="96" fill="#ffcd00" font-size="34" letter-spacing="5">AI LAB</text>
+<text x="46" y="356" font-size="312" letter-spacing="-20" fill="url(#gold)">07</text>
+<g fill="none" stroke="#f5c400" stroke-width="7"><path d="M551 265H685Q720 265 720 230V160Q720 120 761 120H823M720 220V320Q720 361 761 361H823"/></g>
+<rect x="491" y="205" width="120" height="120" rx="26" fill="#448dc8"/>
+<path d="M518 251H582V285H553L536 299V285H518Z" fill="#fff"/>
+<rect x="772" y="62" width="116" height="116" rx="24" fill="#f5c400"/>
+<path d="M802 102H857M802 121H857M802 140H838" stroke="#171d29" stroke-width="8"/>
+<rect x="772" y="303" width="116" height="116" rx="58" fill="#85dbbd"/>
+<path d="M801 360L823 381L859 340" stroke="#142634" stroke-width="11" fill="none"/>
+<text x="65" y="506" font-size="78" fill="#fff" letter-spacing="-3">Build Your</text>
+<text x="62" y="609" font-size="88" fill="#fff" letter-spacing="-4">Agent Workforce</text>
+<text x="66" y="699" font-size="50" fill="#ffcd00">AI-Built Personal Site</text>
+<path d="M66 767H894" stroke="#ffffff" opacity=".32" stroke-width="2"/>
+<text x="66" y="855" font-size="45" fill="#eef1f6">HamiltonPinto.com</text>
+</g>
+<path fill="#429fdb" d="M0 915H165V960H0Z"/><path fill="#f5c400" d="M165 915H335V960H165Z"/><path fill="#c3dfc2" d="M335 915H510V960H335Z"/><path fill="#35458c" d="M510 915H790V960H510Z"/><path fill="#ff7900" d="M790 915H960V960H790Z"/>
+</svg>

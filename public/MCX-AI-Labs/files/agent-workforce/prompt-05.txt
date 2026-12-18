@@ -1,1 +1,1 @@
-Move the existing “Book a 1-hour session” button directly below the headline. Keep the rest of the page unchanged.
+Move the missed-call example directly below the headline. Keep the booking button in the closing section and leave everything else unchanged.
