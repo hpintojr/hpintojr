@@ -75,8 +75,8 @@ export function buildWorkforce({ lab, labPage, head, topbar, footer, BASE, esc, 
     ['11-live-card-mobile.png','Portfolio card · phone'],
     ['08-merged-pr.png','GitHub merge · PR #71'],
   ];
-  const draft = 'Hamilton Pinto Jr. · Lab 07 · Presentation draft · Confirm the footage and claims before recording.';
-  const script = scenes.map(s => s.target === 'breakfast' ? '[Play Breakfast Episode 33 Story · 27 seconds · no narration]' : s.say).join('\n\n');
+  const draft = 'Hamilton Pinto Jr. · Lab 07 · Re-record script (Codex build) · 30 blocks · Read each numbered block as its own take, twice.';
+  const script = scenes.map(s => s.target === 'breakfast' ? '[Breakfast Episode 33 story plays in full. Slow fade in, very slight delay gap before Hamilton starts speaking in the story. No hard cut. No placement/project card in intro.]' : s.time.split(' ')[1] + '. ' + s.say).join('\n\n');
   const shots = scenes.map(s => '## ' + s.time + ' · ' + s.title + '\n\n- Go to ' + s.go + '\n- Show — ' + s.show + '\n- Capture — ' + s.capture).join('\n\n');
   const save = (name, text) => writeFileSync(join(dir, name), text + '\n');
   save('recording-script.md', '# ' + draft + '\n\n' + script);
@@ -158,7 +158,7 @@ ${footer}`;
   page('script', `<div class="reader">
     <p class="eyebrow">Recording script · Hamilton Pinto Jr.</p>
     <h1>How I built my personal site with AI</h1>
-    <p>4:56 draft · Read the large text. Follow the blue cues silently. Keep the full Breakfast Story. Skip the 60-second simulation if you need more time.</p>
+    <p>Re-record script · 30 blocks · Read each numbered block as its own take, twice, natural pace, slight pause between blocks. Follow the blue cues silently. No placement/project card in intro. Existing fade to black at the end, no outro card.</p>
     <div class="toolbar" hidden>
       <button id="smaller" aria-label="Decrease text size">A−</button><output id="size">22 px</output>
       <button id="larger" aria-label="Increase text size">A+</button>
