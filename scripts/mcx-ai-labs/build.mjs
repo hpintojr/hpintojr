@@ -281,13 +281,15 @@ function labPage(lab) {
   </div>
 </section>`;
 
+  // Every lab page shows its hub poster card beside the hero title (Lab 07 passes a JPG).
+  const heroPoster = lab.hero.poster || `${BASE}/brand/labs/${lab.number}.svg`;
   return `${head({ title: `${lab.title} | MCX AI Labs | Hamilton Pinto Jr.`, description: txt(lab.lede).slice(0, 300), path: `${BASE}/${lab.slug}`, ...lab.theme })}
 ${topbar([{ label: 'MCX AI Labs', href: BASE }, { label: `Lab ${lab.number}` }])}
 ${heroOpen}
     <p class="eyebrow">AI Lab ${lab.number} &middot; ${esc(lab.title)} &middot; ${esc(lab.when)}</p>
-    ${lab.hero.poster ? `<div class="intro-grid"><img src="${lab.hero.poster}" alt="Lab 07 · AI-Built Personal Site" width="640" height="640"><div>` : ''}<h1>${esc(lab.hero.a)}<br><span class="hl">${esc(lab.hero.b)}</span></h1>
+    ${heroPoster ? `<div class="intro-grid"><img src="${heroPoster}" alt="AI Lab ${lab.number} · ${esc(lab.title)}" width="640" height="640"><div>` : ''}<h1>${esc(lab.hero.a)}<br><span class="hl">${esc(lab.hero.b)}</span></h1>
     <p class="lede">${lab.lede}</p>
-    ${lab.hero.poster ? '</div></div>' : ''}<dl class="facts">${facts}</dl>
+    ${heroPoster ? '</div></div>' : ''}<dl class="facts">${facts}</dl>
     <div class="cta-row">
       ${cta}
     </div>${heroClose}
