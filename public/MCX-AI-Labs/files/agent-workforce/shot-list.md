@@ -45,20 +45,20 @@
 ## 1:58–2:13 · Mobile and links
 
 - Go to @Sites → mobile preview and link checks
-- Show — Switch to phone width. Show the product, project and contact destinations. Stop before submitting a form.
+- Show — Switch to phone width. Check the project links and booking page without submitting anything.
 - Capture — Phone layout and successful link checks.
 
 ## 2:13–2:23 · 1 edit
 
 - Go to ChatGPT → targeted change → revised preview
-- Show — Show the single change request. Compare the original with the revised position of SulusAssist.
+- Show — Compare the booking button before and after moving it under the headline.
 - Capture — Before and after at the same width.
 
 ## 2:23–2:53 · The result
 
-- Go to Final @Sites page → hero and SulusAssist
-- Show — Start at the headline, scroll to SulusAssist and pause on Try it. Use the actual personal site.
-- Capture — Final hero and product section.
+- Go to Final @Sites preview → HamiltonPinto.com
+- Show — Hold on the headline and booking button, then scroll to the missed-call example.
+- Capture — Final headline, booking link and example.
 
 ## 2:53–3:13 · Intake
 
@@ -78,13 +78,19 @@
 - Show — Select Owner review. Point to the reason for escalation and the timestamped handoff.
 - Capture — Review reason and timeline. Do not send a message.
 
-## 3:53–4:23 · Workforce and proof
+## 3:53–4:09 · Workforce and proof
 
-- Go to Lab 07 → Project files → Supporting work
-- Show — Open CX Discovery first, then AEO. Show the governance lab briefly. Return to the personal site for the close.
+- Go to Project files → Supporting work
+- Show — Show CX Discovery, AEO and CoreWeave together, then scroll to the production credits.
 - Capture — Intake research, structured answers and review boundaries.
 
-## 4:23–4:48 · Close
+## 4:09–4:35 · Production credits
+
+- Go to Project files → Production credits
+- Show — Use a short screen recording of the brief, review and continuous script. Show the credits. Keep Duo prompts and private sessions off screen.
+- Capture — Credits with Bobby and Scout. Use only cropped footage from the recorded sessions.
+
+## 4:35–4:56 · Close
 
 - Go to Final @Sites page → 1-hour booking invitation
 - Show — Return to the finished personal site. Show the booking button in the phone layout. Stop before the calendar opens. Use the Demo closing invitation only for rehearsal.

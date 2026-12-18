@@ -10,7 +10,7 @@
 ## Demonstrate
 - [ ] Build the approved copy in a private @Sites preview.
 - [ ] Review desktop and mobile layouts for readability and overflow.
-- [ ] Test every link, including SulusAssist, supporting work and contact.
+- [ ] Test every link, including HamiltonPinto.com, the supporting labs and the 1-hour booking page.
 - [ ] Record one change and compare the before and after views.
 - [ ] Repeat the checks. Save the final URL after permission to publish.
 

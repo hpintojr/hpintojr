@@ -1,1 +1,1 @@
-Move the SulusAssist section to the first thing below the hero and add a "Try it" button linking to https://assist.sulus.ai/.
+Move the existing “Book a 1-hour session” button directly below the headline. Keep the rest of the page unchanged.
