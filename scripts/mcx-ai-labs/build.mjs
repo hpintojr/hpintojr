@@ -27,7 +27,7 @@ const pages = labs.filter((l) => l.status === 'completed' || l.status === 'in-pr
 const statusClass = (l) => (l.status === 'completed' ? 'done' : /next/i.test(l.when) ? 'next' : 'soon');
 const statusText = (l) => (l.status === 'completed' ? 'Completed' : l.when);
 
-function head({ title, description, path }) {
+function head({ title, description, path, stylesheet = BASE + "/labs.css" }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -44,7 +44,7 @@ function head({ title, description, path }) {
 <meta property="og:image" content="${SITE}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${BASE}/labs.css">
+<link rel="stylesheet" href="${stylesheet}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>`;
@@ -305,7 +305,7 @@ writeFileSync(join(OUT, 'index.html'), hub());
 for (const lab of pages) {
   mkdirSync(join(OUT, lab.slug), { recursive: true });
   if (lab.slug === 'agent-workforce') {
-    buildWorkforce({ lab, head, topbar, footer, BASE, esc, root, OUT });
+    buildWorkforce({ lab, head, BASE, esc, root, OUT });
   } else {
     writeFileSync(join(OUT, lab.slug, 'index.html'), labPage(lab));
   }
