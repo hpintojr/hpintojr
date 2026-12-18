@@ -161,4 +161,13 @@ a.lab{transition:border-color .15s,transform .15s}
   .pager .next{text-align:left}
   .chip{display:none}
 }
+/* Hero poster card beside the lab title (all lab pages) */
+.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) 30%;align-items:center;gap:34px;margin-bottom:24px}
+.intro-grid>img{grid-area:1/2;width:100%;height:auto;border-radius:18px}
+.intro-grid .lede{margin:0}
+.intro-grid h1{font-size:clamp(33px,4.2vw,54px)}
+@media (max-width:760px){
+  .intro-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .intro-grid>img{grid-area:auto;width:min(100%,210px)}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.lab{transition:none}}
