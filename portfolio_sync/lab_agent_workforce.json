@@ -1,0 +1,36 @@
+{
+  "slug": "build-your-agent-workforce",
+  "title": "Build Your Agent Workforce — AI-Built Personal Site",
+  "cohort": "MasterClass Executive AI Lab",
+  "level": "Intermediate",
+  "live_session": "2026-12-17T14:30:00-08:00",
+  "office_hours": "2027-01-05T15:00:00-08:00",
+  "tools": [
+    "ChatGPT Work mode",
+    "ChatGPT @Sites"
+  ],
+  "process": [
+    "research",
+    "interview",
+    "approve",
+    "build",
+    "mobile_and_link_check",
+    "one_targeted_change"
+  ],
+  "site_url": "TBD",
+  "lead_project_url": "https://assist.sulus.ai/",
+  "portfolio_url": "https://hamiltonpinto.com/MCX-AI-Labs",
+  "template_repo": "hpintojr/-AI-Lab-CX-Discovery",
+  "submission_format": {
+    "video_duration_minutes": [
+      3,
+      5
+    ],
+    "formats": [
+      "MP4",
+      "MOV"
+    ],
+    "max_size_mb": 500
+  },
+  "video_url": null
+}

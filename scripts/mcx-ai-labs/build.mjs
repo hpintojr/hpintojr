@@ -1,3 +1,4 @@
+import { workforcePage } from './workforce.mjs';
 // Builds the static MCX AI Labs portfolio into public/MCX-AI-Labs from labs.json.
 // Run: node scripts/mcx-ai-labs/build.mjs   (no dependencies)
 // Hub:  /MCX-AI-Labs            -> public/MCX-AI-Labs/index.html
@@ -103,7 +104,7 @@ function hub() {
         ${l.cardSummary ? `<p>${l.cardSummary}</p>` : ''}
         <div class="foot-row"><span class="status ${statusClass(l)}">${esc(statusText(l))}</span>${pages.includes(l) ? '<span class="go">Open lab &rarr;</span>' : ''}</div>`;
     return pages.includes(l)
-      ? `      <a class="lab done" href="${BASE}/${l.slug}">${inner}\n      </a>`
+      ? `      <a class="lab done${l.slug === 'agent-workforce' ? ' workforce-card' : ''}" href="${BASE}/${l.slug}">${inner}\n      </a>`
       : `      <article class="lab upcoming">${inner}\n      </article>`;
   }).join('\n');
   return `${head({ title: 'MCX AI Labs | Hamilton Pinto Jr.', description: `My ${data.program} portfolio: ${labs.length} hands-on AI labs, each with the recording, script, deliverables and proof-of-work files.`, path: BASE })}
@@ -294,7 +295,7 @@ ${footer}`;
 }
 
 // Clean previously generated lab folders (keep brand/, files/ and labs.css).
-if (existsSync(OUT)) {
+if (!process.argv.includes('--incremental') && existsSync(OUT)) {
   for (const entry of readdirSync(OUT, { withFileTypes: true })) {
     if (entry.isDirectory() && !['brand', 'files'].includes(entry.name)) rmSync(join(OUT, entry.name), { recursive: true });
   }
@@ -303,6 +304,8 @@ mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, 'index.html'), hub());
 for (const lab of pages) {
   mkdirSync(join(OUT, lab.slug), { recursive: true });
-  writeFileSync(join(OUT, lab.slug, 'index.html'), labPage(lab));
+  writeFileSync(join(OUT, lab.slug, 'index.html'), lab.slug === 'agent-workforce'
+    ? workforcePage({ lab, head, topbar, footer, BASE, esc, root })
+    : labPage(lab));
 }
 console.log(`MCX AI Labs: hub + ${pages.length} lab pages written to public${BASE}/`);

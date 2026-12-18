@@ -168,3 +168,35 @@ a.lab{transition:border-color .15s,transform .15s}
   .chip{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.lab{transition:none}}
+
+/* Lab 07 */
+.lab.workforce-card{background:linear-gradient(145deg,#173945,#0a161e);border-color:var(--sky)}
+.lab.workforce-card::before{background:var(--sky);width:38%}
+.workforce-card .num,.workforce-card .go,.workforce h1 span,.wf-steps span,.wf-reader h3,.wf-columns a{color:var(--sky)}
+.workforce section{scroll-margin-top:80px}
+.wf-cover{background:radial-gradient(ellipse at right top,#163b45,transparent 68%);padding:clamp(36px,6vw,85px) 0}
+.wf-grid,.wf-columns,.wf-steps{display:grid;gap:32px}
+.wf-grid{grid-template-columns:1.4fr 1fr;align-items:center}
+.wf-grid img,.wf-grid video{width:100%;border-radius:22px}
+.workforce h1{font-size:clamp(36px,4.2vw,58px)}
+.workforce .lede{font-size:clamp(17px,2vw,20px)}
+.wf-columns{grid-template-columns:repeat(3,1fr)}
+.wf-columns p,.wf-slot{color:var(--muted)}
+.wf-steps{list-style:none;padding:0;grid-template-columns:repeat(6,1fr);gap:12px;margin:32px 0 48px}
+.wf-steps li{border-top:2px solid var(--sky);font-weight:650;padding-top:10px}
+.wf-steps span{display:block;font:14px monospace;margin-bottom:8px}
+.wf-edit,.wf-reader,.wf-slot{padding:clamp(16px,3vw,32px);background:var(--ink);border:1px solid #304559;border-radius:18px}
+.wf-edit strong{color:var(--gold);display:block;margin-bottom:6px}
+.wf-slot{display:grid;place-items:center;aspect-ratio:16/9;text-align:center}
+.wf-controls:not([hidden]){display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0}
+.wf-controls input{accent-color:var(--gold);vertical-align:middle}
+.wf-controls button{cursor:pointer;background-color:var(--ink)}
+.wf-controls .primary{background:var(--gold);min-width:155px}
+.wf-reader{height:min(60vh,550px);overflow:auto;font-size:clamp(22px,2.4vw,32px);text-wrap:pretty}
+.wf-reader p{max-width:50ch;margin:12px 0 38px}
+@media(max-width:800px){
+  .wf-grid,.wf-columns{grid-template-columns:1fr;gap:18px}
+  .wf-grid img{max-width:380px;justify-self:center}
+  .wf-steps{grid-template-columns:repeat(2,1fr)}
+  .wf-controls label{order:3;width:100%}
+}

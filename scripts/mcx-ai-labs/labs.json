@@ -852,9 +852,10 @@
     {
       "slug": "agent-workforce",
       "number": "07",
-      "title": "Build Your Agent Workforce",
-      "status": "upcoming",
-      "when": "Coming December"
+      "title": "Build Your Agent Workforce — AI-Built Personal Site",
+      "status": "in-progress",
+      "when": "In progress",
+      "cardSummary": "A one-page introduction for business owners, with SulusAssist as the lead project. Explore the interview prompts and recording script."
     },
     {
       "slug": "data-into-decisions-google-scripts",
