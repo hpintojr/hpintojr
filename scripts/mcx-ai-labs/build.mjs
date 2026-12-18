@@ -1,4 +1,4 @@
-import { workforcePage } from './workforce.mjs';
+import { buildWorkforce } from './workforce.mjs';
 // Builds the static MCX AI Labs portfolio into public/MCX-AI-Labs from labs.json.
 // Run: node scripts/mcx-ai-labs/build.mjs   (no dependencies)
 // Hub:  /MCX-AI-Labs            -> public/MCX-AI-Labs/index.html
@@ -304,8 +304,10 @@ mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, 'index.html'), hub());
 for (const lab of pages) {
   mkdirSync(join(OUT, lab.slug), { recursive: true });
-  writeFileSync(join(OUT, lab.slug, 'index.html'), lab.slug === 'agent-workforce'
-    ? workforcePage({ lab, head, topbar, footer, BASE, esc, root })
-    : labPage(lab));
+  if (lab.slug === 'agent-workforce') {
+    buildWorkforce({ lab, head, topbar, footer, BASE, esc, root, OUT });
+  } else {
+    writeFileSync(join(OUT, lab.slug, 'index.html'), labPage(lab));
+  }
 }
 console.log(`MCX AI Labs: hub + ${pages.length} lab pages written to public${BASE}/`);
