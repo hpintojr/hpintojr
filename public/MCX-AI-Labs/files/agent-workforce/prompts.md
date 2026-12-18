@@ -1,6 +1,6 @@
 # HamiltonPinto.com · Lab 07 prompt pack
 
-Use ChatGPT Work mode. Run 1 prompt at a time. Keep an original preview for the comparison.
+Actual stack: Gemini wrote the spec, Codex ran the interview and build, Muse ran quality review. Run 1 prompt at a time.
 
 ## 1. Research
 
@@ -16,9 +16,9 @@ Answer in your own words. Correct any unsupported claims before continuing.
 
 Show me the complete page copy for HamiltonPinto.com. Explain how an agent takes intake details, drafts a follow-up and routes a custom quote to a person. Label the example as a simulation. Use plain language and wait for my approval before building.
 
-## 4. Build a private preview
+## 4. Build with Codex
 
-@Sites Create a mobile-first personal site for Hamilton Pinto Jr. under the HamiltonPinto.com brand. Use only approved copy. Include a clear headline, the business problem, a clearly labeled missed-call simulation, agent roles and human approval, supporting labs and how I work. End with a “Book a 1-hour session” button linking to https://hamiltonpinto.com/book. Show me a private preview.
+Codex, create a mobile-first personal site for Hamilton Pinto Jr. under the HamiltonPinto.com brand. Use only approved copy. Include a clear headline, the business problem, a clearly labeled missed-call simulation, agent roles and human approval, supporting labs and how I work. End with a “Book a 1-hour session” button linking to https://hamiltonpinto.com/book. Show me a preview before publishing.
 
 Check every link on desktop and phone. Record the current button location.
 

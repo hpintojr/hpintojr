@@ -183,5 +183,5 @@
 ## Block 30 of 30 · Closing
 
 - Go to Closing
-- Show — Existing fade to black. No outro card, no referral link, no MasterClass join pitch in this cut.
+- Show — Existing fade to black.
 - Capture — Read this block as its own take, twice, natural pace, slight pause between blocks.
