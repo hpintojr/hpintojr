@@ -201,7 +201,7 @@ const footer = `
 <footer class="foot">
   <div class="blocks" aria-hidden="true"></div>
   <div class="wrap">
-    <p><strong>Hamilton Pinto Jr.</strong> &middot; Pod 3 Leader &middot; Unofficial &middot; MasterClass Executive AI Labs, Fall 2026 cohort 2 &middot; Member-Led &middot; <a href="/">hamiltonpinto.com</a></p>
+    <p><strong>Hamilton Pinto Jr.</strong> &middot; Pod 3 Leader &middot; MasterClass Executive AI Labs, Fall 2026 cohort 2 &middot; Member-Led &middot; <a href="/">hamiltonpinto.com</a></p>
     <p class="fine">This is a member-hosted session. This page is not an official MasterClass Executive or University of Chicago Booth School of Business publication or event.</p>
   </div>
 </footer>`;
@@ -521,7 +521,7 @@ a:focus-visible{outline:2px solid #346459;outline-offset:2px}
   </div>
 ${s.resource ? `  <p class="guide"><a href="${esc(s.resource.href)}" target="_blank" rel="noopener">Download the ${esc(s.resource.title)} (PDF)</a></p>
 ` : ''}  <p class="fine">Using Outlook at work (Microsoft 365)? Tap Apple instead; the .ics file opens in any calendar app. Recorded for Hamilton's private notes only, never shared or posted. Member-hosted session, not an official MasterClass Executive or Chicago Booth event.</p>
-  <p class="fine">Hamilton Pinto Jr. &middot; Pod 3 Leader &middot; Unofficial &middot; MasterClass Executive AI Labs, Fall 2026 cohort 2 &middot; Member-Led</p>
+  <p class="fine">Hamilton Pinto Jr. &middot; Pod 3 Leader &middot; MasterClass Executive AI Labs, Fall 2026 cohort 2 &middot; Member-Led</p>
 </main>
 <p class="back"><a href="${BASE}">&larr; Back to the event page</a></p>
 <script>fetch("/api/strategy/send",{keepalive:true}).catch(function(){})</script>
