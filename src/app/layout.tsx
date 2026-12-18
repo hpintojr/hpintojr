@@ -103,6 +103,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </nav>
             </div>
           </Container>
+          <Container className="pb-8">
+            <p className="text-xs text-muted-foreground">
+              {site.name} &middot; Pod 3 Leader &middot; Unofficial &middot;
+              MasterClass Executive AI Labs, Fall 2026 cohort 2 &middot;
+              Member-Led
+            </p>
+          </Container>
         </footer>
       </body>
     </html>
