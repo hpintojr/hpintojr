@@ -1,0 +1,137 @@
+[
+  {
+    "time": "0:00–0:16",
+    "title": "The problem",
+    "go": "Opening → Hamilton on camera",
+    "show": "Open on camera. Introduce the work before cutting to the Breakfast clip.",
+    "capture": "Clean talking-head introduction.",
+    "target": "",
+    "say": "Hi, I’m Hamilton Pinto Jr. I build websites, CRMs and voice automations. I also teach people how to give agents the right tools and safeguards. Here’s how I explain that in my Breakfast series."
+  },
+  {
+    "time": "0:16–0:43",
+    "title": "Breakfast · Episode 33 Story",
+    "go": "Lab 07 → Project files → Breakfast",
+    "target": "breakfast",
+    "show": "Play the entire vertical Story with its own audio. Pause narration through the fade to black. Do not use the Post edit.",
+    "capture": "Use the full Story master directly. Keep the portrait frame and original captions.",
+    "say": "[Clip audio only] Before you spend another $1 on AI, do this. Write down 3 things you do every single day that take up most of your time. Maybe it’s answering emails, following up with customers or organizing information. Those are the 1st things you should look at automating. If you don’t know how, send me a message. I will help you figure it out. Find your happy place. I found mine. Let me help you find yours. Have a blessed day."
+  },
+  {
+    "time": "0:43–0:58",
+    "title": "Why a personal site?",
+    "go": "MCX AI Labs → portfolio grid",
+    "target": "hub",
+    "show": "Move from the range of labs to Lab 07. Hold on the project title.",
+    "capture": "Portfolio overview with Lab 07 visible.",
+    "say": "Customer follow-up is a good example. I do that kind of work across a lot of projects. How can a business owner see what I do in 1 place?"
+  },
+  {
+    "time": "0:58–1:18",
+    "title": "Source research",
+    "go": "ChatGPT Work mode → research response",
+    "show": "Show the portfolio URL, 1 supporting source and a claim you checked. Hide the sidebar.",
+    "capture": "Research response with readable source links.",
+    "target": "prompts",
+    "say": "I started by giving ChatGPT a link to my portfolio and asking it to research me. It pulled together who I am and what I build, and it flagged what it wasn't sure about."
+  },
+  {
+    "time": "1:18–1:38",
+    "title": "Interview",
+    "go": "ChatGPT → interview thread",
+    "show": "Pause on 2–3 real question-and-answer turns. Include your specific contribution.",
+    "capture": "Questions and your answers, with personal details cropped.",
+    "target": "interview",
+    "say": "Then I had it interview me, 1 question at a time. Who’s my audience? What problem do I solve? What’s my lead project? That made me get specific."
+  },
+  {
+    "time": "1:38–1:48",
+    "title": "Copy approval",
+    "go": "ChatGPT → full copy draft",
+    "show": "Show the headline and lead project. Scroll to your actual approval after reviewing the draft.",
+    "capture": "Approved copy and approval turn.",
+    "target": "prompts",
+    "say": "Before it built anything, I read the full draft and approved it."
+  },
+  {
+    "time": "1:48–1:58",
+    "title": "Private preview",
+    "go": "ChatGPT → @Sites → private preview",
+    "show": "Show the original desktop layout before making the change. Keep preview controls visible.",
+    "capture": "Initial desktop preview.",
+    "target": "prompts",
+    "say": "Then @Sites built the page. I saved the initial preview so I could compare it with the next version."
+  },
+  {
+    "time": "1:58–2:13",
+    "title": "Mobile and links",
+    "go": "@Sites → mobile preview and link checks",
+    "show": "Switch to phone width. Show the product, project and contact destinations. Stop before submitting a form.",
+    "capture": "Phone layout and successful link checks.",
+    "target": "prompts",
+    "say": "I checked the layout at phone width and opened each link. I wanted to know if a visitor could get from the introduction to the product and reach me."
+  },
+  {
+    "time": "2:13–2:23",
+    "title": "1 edit",
+    "go": "ChatGPT → targeted change → revised preview",
+    "show": "Show the single change request. Compare the original with the revised position of SulusAssist.",
+    "capture": "Before and after at the same width.",
+    "target": "prompts",
+    "say": "I asked for 1 change. Put SulusAssist right under the headline with a ‘Try it’ button."
+  },
+  {
+    "time": "2:23–2:53",
+    "title": "The result",
+    "go": "Final @Sites page → hero and SulusAssist",
+    "show": "Start at the headline, scroll to SulusAssist and pause on Try it. Use the actual personal site.",
+    "capture": "Final hero and product section.",
+    "target": "site",
+    "say": "Here’s the finished page. Right below the headline is SulusAssist. You can teach an agent a task, save the steps as a skill and let it work on a schedule. Agents on a team can share notes. Each has a clear job and 1 place to ask a human for approval."
+  },
+  {
+    "title": "Intake",
+    "target": "demo#intake",
+    "go": "Lab 07 → Demo → Intake",
+    "show": "Optional 60-second demo. Skip directly to supporting work if running late. Show the busy line, sample intake and calendar check.",
+    "capture": "Sample intake, calendar check and CRM record.",
+    "say": "Here’s a simulated missed call in Mercury CRM. Watch the routing, intake, calendar check and approval trigger. The line is busy. The voice agent asks about the job, urgency and budget. It checks availability and saves the details for the team.",
+    "time": "2:53–3:13"
+  },
+  {
+    "title": "Draft follow-up",
+    "target": "demo#draft",
+    "go": "Lab 07 → Demo → Draft follow-up",
+    "show": "Select Draft. Point to the suggested slot and unsent message. Pause on the quote exception.",
+    "capture": "Proposed appointment and message marked unsent.",
+    "say": "The next step goes through Swyft Cadence in this example. The agent suggests a time and drafts a text. A routine confirmation could go out under an existing approval. This caller wants a custom price for several units, so the message stays on hold.",
+    "time": "3:13–3:33"
+  },
+  {
+    "title": "Owner review",
+    "target": "demo#review",
+    "go": "Lab 07 → Demo → Owner review",
+    "show": "Select Owner review. Point to the reason for escalation and the timestamped handoff.",
+    "capture": "Review reason and timeline. Do not send a message.",
+    "say": "A custom quote, dispute or final negotiation needs a person. The owner sees the request, the proposed reply and why it stopped. This illustrates the handoff. To measure response time or booking rates, I’d need actual CRM logs.",
+    "time": "3:33–3:53"
+  },
+  {
+    "time": "3:53–4:23",
+    "title": "Workforce and proof",
+    "go": "Lab 07 → Project files → Supporting work",
+    "show": "Open CX Discovery first, then AEO. Show the governance lab briefly. Return to the personal site for the close.",
+    "capture": "Intake research, structured answers and review boundaries.",
+    "target": "proof",
+    "say": "3 earlier labs explain those decisions. CX Discovery helps me identify what a caller actually needs. Answer Engine Optimization shows how I structure consistent answers. The CoreWeave governance lab helps me decide when an agent has to stop and ask a person. Each agent has a job, and a human owns the decision."
+  },
+  {
+    "time": "4:23–4:48",
+    "title": "Close",
+    "go": "Final @Sites page → 1-hour booking invitation",
+    "show": "Return to the finished personal site. Show the booking button in the phone layout. Stop before the calendar opens. Use the Demo closing invitation only for rehearsal.",
+    "capture": "Closing invitation with 1 booking button. Hold 3 seconds.",
+    "target": "site",
+    "say": "If your team misses calls, book 1 hour with me. We’ll walk through 1 active number in Mercury CRM, check which intake fields and calendar slots appear, and decide when your staff should step in. You can explore my other labs afterward. Thanks for watching."
+  }
+]

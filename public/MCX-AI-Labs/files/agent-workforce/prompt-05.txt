@@ -1,0 +1,1 @@
+Move the SulusAssist section to the first thing below the hero and add a "Try it" button linking to https://assist.sulus.ai/.
