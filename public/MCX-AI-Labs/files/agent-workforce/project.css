@@ -72,3 +72,5 @@ html{scroll-padding-top:82px}
 }
 @media print{.toolbar,.top,.foot,.cta-row{display:none}.spoken{font-size:14pt}.cue-pill{break-after:avoid}}
 .demo-frame .btn:hover{transform:none}
+
+.player{margin:24px 0;background:#000;border:1px solid var(--line);border-radius:18px;overflow:hidden}.player video{display:block;width:100%;aspect-ratio:16/9}.player-meta{margin:0 0 24px}
