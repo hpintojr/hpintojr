@@ -52,10 +52,18 @@
     a { color: var(--accent); text-underline-offset: .22em; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .wrap { max-width: 1120px; padding: 0 22px; margin: auto; }
-    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 16px; }
+    .masthead { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 16px; }
     .signature { display: block; width: min(196px, 51vw); height: auto; filter: var(--signature-filter); }
-    .nav { display: flex; gap: 14px; font-size: .875rem; white-space: nowrap; }
+    .nav { display: flex; align-items: center; gap: 14px; font-size: .875rem; white-space: nowrap; }
     .nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    .nav-social { justify-content: center; width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); transition: background .2s, color .2s; }
+    .nav-social svg { width: 16px; height: 16px; }
+    .nav-contact { gap: 12px; padding: 0 19px; border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+    .nav-social:hover, .nav-contact:hover { background: var(--ink); color: var(--background); }
+    .menu-toggle { display: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 1px solid var(--rule); border-radius: 4px; background: none; color: var(--ink); cursor: pointer; }
+    .menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+    .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+    .mobile-nav { display: none; }
     .label { margin: 0 0 12px; color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     h1, h2 { margin: 0; font-family: Georgia, serif; line-height: 1.08; letter-spacing: -.035em; font-weight: 400; text-wrap: balance; }
     h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
@@ -130,6 +138,15 @@
       .program { grid-template-columns: 1fr; }
       .program .cta-row { justify-content: flex-start; }
     }
+    @media (max-width: 767px) {
+      .nav .desk { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .mobile-nav:not([hidden]) { display: flex; flex-direction: column; position: absolute; top: 100%; left: -22px; right: -22px; z-index: 10; padding: 12px 20px 20px; border-bottom: 1px solid var(--rule); background: var(--background); box-shadow: 0 12px 20px #172b3414; }
+      .mobile-nav a { display: flex; justify-content: space-between; align-items: center; padding: 16px 8px; font-size: 15px; color: var(--ink); text-decoration: none; border-top: 1px solid var(--rule); }
+      .mobile-nav .mobile-social { min-height: 44px; padding-block: 12px; }
+      .mobile-nav .mobile-social .nav-social { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 4px; }
+      .mobile-nav .mobile-social .nav-social svg { width: 13px; height: 13px; }
+    }
     @media (max-width: 700px) {
       .entry { grid-template-columns: 1fr; }
       .entry img { height: auto; }
@@ -146,18 +163,185 @@
       .logos { flex-wrap: nowrap; gap: 12px; }
       .logos .logo-mc { width: 96px; }
       .logos .logo-booth { width: 150px; }
-      .signature { width: 150px; }
+      .signature { width: 120px; }
     }
   </style>
+<script type="application/ld+json" id="aeo-schema">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://hamiltonpinto.com/masterclass",
+      "url": "https://hamiltonpinto.com/masterclass",
+      "name": "MasterClass Executive Portfolio | Hamilton Pinto Jr.",
+      "description": "Hamilton Pinto Jr.’s MasterClass Executive portfolio: completed AI Labs, a thesis on running AI operations, and a follow-up on board-style decisions. Fall 2026 Founding Cohort.",
+      "mainEntity": {
+        "@id": "https://hamiltonpinto.com/#person"
+      },
+      "about": {
+        "@id": "https://hamiltonpinto.com/MCX-AI-Labs#program"
+      },
+      "hasPart": [
+        {
+          "@id": "https://hamiltonpinto.com/MCX-AI-Labs"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://hamiltonpinto.com/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot",
+          "url": "https://hamiltonpinto.com/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot",
+          "headline": "The 18% problem: running AI like a company, not a chatbot",
+          "datePublished": "2026-11-20",
+          "author": {
+            "@id": "https://hamiltonpinto.com/#person"
+          }
+        },
+        {
+          "@type": "Article",
+          "@id": "https://hamiltonpinto.com/masterclass/the-rubiks-board-nine-seats-one-face",
+          "url": "https://hamiltonpinto.com/masterclass/the-rubiks-board-nine-seats-one-face",
+          "headline": "The Rubik's Board: How I Make Decisions With Nine Seats",
+          "datePublished": "2026-11-26",
+          "author": {
+            "@id": "https://hamiltonpinto.com/#person"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "MasterClass Executive AI Labs by Hamilton Pinto Jr.",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://hamiltonpinto.com/MCX-AI-Labs/storytelling-slide-decks",
+          "name": "Lab 01: Storytelling & Slide Decks with AI"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://hamiltonpinto.com/MCX-AI-Labs/data-financial-analysis",
+          "name": "Lab 02: Data & Financial Analysis & Dashboards with AI"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://hamiltonpinto.com/MCX-AI-Labs/synthetic-research-cx-discovery",
+          "name": "Lab 03: Synthetic Research and CX Discovery"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://hamiltonpinto.com/MCX-AI-Labs/ai-powered-marketing",
+          "name": "Lab 04: AI-Powered Marketing: Campaigns, Voice, and Video"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://hamiltonpinto.com/MCX-AI-Labs/ai-governance-safety-quality",
+          "name": "Lab 05: AI Governance, Safety, and Quality"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://hamiltonpinto.com/MCX-AI-Labs/answer-engine-optimization",
+          "name": "Lab 06: Answer Engine Optimization"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://hamiltonpinto.com/MCX-AI-Labs/agent-workforce",
+          "name": "Lab 07: Build Your Agent Workforce — AI-Built Personal Site"
+        }
+      ],
+      "@id": "https://hamiltonpinto.com/masterclass#labs"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://hamiltonpinto.com/#person",
+      "name": "Hamilton Pinto Jr.",
+      "url": "https://hamiltonpinto.com",
+      "jobTitle": "Consultant",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Riverside",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/hamilton-pinto-jr",
+        "https://x.com/hpintojr",
+        "https://www.instagram.com/hpintojr",
+        "https://github.com/hpintojr"
+      ],
+      "alumniOf": {
+        "@id": "https://hamiltonpinto.com/MCX-AI-Labs#program"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalProgram",
+      "@id": "https://hamiltonpinto.com/MCX-AI-Labs#program",
+      "name": "MasterClass Executive AI Labs",
+      "description": "Hands-on applied AI labs in the MasterClass Executive program, Fall 2026 Founding Cohort.",
+      "provider": [
+        {
+          "@type": "Organization",
+          "name": "MasterClass Executive",
+          "url": "https://www.masterclass.com/executive"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "The University of Chicago Booth School of Business",
+          "url": "https://www.chicagobooth.edu"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hamiltonpinto.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MasterClass Executive Portfolio",
+          "item": "https://hamiltonpinto.com/masterclass"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <div class="wrap">
     <header class="masthead">
       <a href="/" aria-label="Hamilton Pinto Jr., home"><img class="signature" src="/hamilton-signature-black.svg" width="1793" height="625" alt="Hamilton Pinto Jr., Consultant" /></a>
-      <nav class="nav" aria-label="Page">
-        <a href="#labs">AI Labs</a>
-        <a href="#writing">Writing</a>
-        <a href="/">Home</a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-text desk" href="#labs">AI Labs</a>
+        <a class="nav-text desk" href="#writing">Writing</a>
+        <a class="nav-social desk" href="https://www.linkedin.com/in/hamilton-pinto-jr" target="_blank" rel="noopener noreferrer me" aria-label="Hamilton Pinto Jr. on LinkedIn">
+          <svg viewBox="3 3 18 18" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zM7.119 20.452H3.555V9h3.564v11.452z"/></svg>
+        </a>
+        <a class="nav-contact desk" href="/contact">Let&rsquo;s talk <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open menu">
+          <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div id="mobile-navigation" class="mobile-nav" hidden>
+          <a href="#labs">AI Labs <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a href="#writing">Writing <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a href="/about">About <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a href="/consulting">Consulting <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a href="/ugc">UGC &amp; partnerships <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="mobile-social" href="https://www.linkedin.com/in/hamilton-pinto-jr" target="_blank" rel="noopener noreferrer me" aria-label="Hamilton Pinto Jr. on LinkedIn"><span aria-hidden="true">LinkedIn</span><span class="nav-social" aria-hidden="true"><svg viewBox="3 3 18 18" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zM7.119 20.452H3.555V9h3.564v11.452z"/></svg></span></a>
+          <a href="/contact">Let&rsquo;s talk <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
       </nav>
     </header>
   </div>
@@ -298,5 +482,19 @@
       <p>Learner projects completed during the program. These pages are not an official MasterClass Executive or University of Chicago Booth School of Business publication.</p>
     </footer>
   </div>
+  <script>
+    (function () {
+      var toggle = document.querySelector('.menu-toggle');
+      var menu = document.getElementById('mobile-navigation');
+      function setOpen(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menu.hidden = !open;
+      }
+      toggle.addEventListener('click', function () { setOpen(menu.hidden); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
+    })();
+  </script>
 </body>
 </html>
