@@ -118,9 +118,6 @@
     .entry { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--rule); }
     .entry + .entry { margin-top: 24px; }
     .entry img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .entry-media { position: relative; }
-    .entry-media img:first-child { height: 100%; }
-    .entry .entry-signature { position: absolute; right: max(14px, 3%); bottom: max(14px, 3%); width: clamp(72px, 22%, 170px); height: auto; object-fit: contain; }
     .entry-copy { align-self: center; padding: clamp(20px, 4vw, 44px); }
     .entry h2 { font-size: clamp(1.35rem, 2.1vw, 1.8rem); line-height: 1.15; }
     .entry h2 a { color: inherit; text-decoration-color: var(--accent); }
@@ -471,10 +468,7 @@
         </div>
       </div>
       <article class="entry">
-        <div class="entry-media">
-          <img src="/masterclass/hero.jpg" width="1920" height="1280" alt="" />
-          <img class="entry-signature" src="/hamilton-signature-black.svg" width="1793" height="625" alt="" />
-        </div>
+        <img src="/masterclass/hero-signed.jpg" width="1920" height="1280" alt="An operator at a desk facing five linked ledger blocks and icons for AI agent roles, with the Hamilton Pinto Jr., Consultant signature bottom right." />
         <div class="entry-copy">
           <p class="label">Thesis &middot; <time datetime="2026-11-20">November 20, 2026</time></p>
           <h2><a href="/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot">The 18% problem: running AI like a company, not a chatbot</a></h2>
