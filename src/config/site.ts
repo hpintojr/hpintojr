@@ -18,6 +18,10 @@ export type Venture = {
   linkLabel?: string;
   instagram?: string;
   disclosure?: string;
+  /** Card is left off the home page grid. */
+  hideOnHome?: boolean;
+  /** Card shows only on the home page grid. */
+  homeOnly?: boolean;
 };
 
 export const site = {
@@ -105,6 +109,18 @@ export const site = {
       instagram: "https://www.instagram.com/bpcrew.falseidols/",
       disclosure:
         "I'm a False Idols brand ambassador. This link applies my discount code.",
+      hideOnHome: true,
+    },
+    {
+      name: "MasterClass Executive AI Labs",
+      url: "/masterclass",
+      role: "Cohort 2 · Pod 3 Leader",
+      category: "Executive Education",
+      image: "/ventures/masterclass-executive.jpg",
+      blurb:
+        "My MasterClass Executive portfolio with Chicago Booth: hands-on AI Labs built on my own businesses, plus my thesis on running AI like a company.",
+      linkLabel: "View my portfolio",
+      homeOnly: true,
     },
   ] as Venture[],
 } as const;

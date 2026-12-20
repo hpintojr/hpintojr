@@ -12,7 +12,6 @@ const linkedInLabel = "Hamilton Pinto Jr. on LinkedIn";
 const links = [
   { href: "/about", label: "About" },
   { href: "/consulting", label: "Consulting" },
-  { href: "/ugc", label: "UGC & partnerships" },
   { href: "/masterclass", label: "MasterClass" },
 ];
 

@@ -17,7 +17,7 @@ const ventures = [
   <Mark key="bp" label="B&P" />,
   <Mark key="mcd" label="MCD" />,
   <Mark key="aff" label="AFF" />,
-  <Mark key="fi" label="FI" />,
+  <Mark key="mcx" label="MCX" />,
 ];
 
 const disciplines = [

@@ -95,7 +95,7 @@ export default function About() {
             Ventures
           </h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            {site.ventures.map((v) => (
+            {site.ventures.filter((v) => !v.homeOnly).map((v) => (
               <VentureCard key={v.name} venture={v} />
             ))}
           </div>

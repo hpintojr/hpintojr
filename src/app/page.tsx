@@ -96,7 +96,7 @@ export default function Home() {
             <div><Eyebrow>Ventures &amp; collaborations</Eyebrow><h2 id="ventures">Built on real work.</h2></div>
             <p>Companies I lead, advise, market, and create for. Different industries, connected by technology, marketing, and brand.</p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{site.ventures.map((venture) => <VentureCard key={venture.name} venture={venture} />)}</div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{site.ventures.filter((venture) => !venture.hideOnHome).map((venture) => <VentureCard key={venture.name} venture={venture} />)}</div>
         </Container>
       </section>
       <PressSection className="pt-20" />
