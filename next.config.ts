@@ -33,6 +33,10 @@ const nextConfig: NextConfig = {
         source: "/masterclass/the-rubiks-board-nine-seats-one-face",
         destination: "/masterclass/the-rubiks-board-nine-seats-one-face/index.html",
       },
+      {
+        source: "/masterclass/the-continuance-what-the-labs-taught-me",
+        destination: "/masterclass/the-continuance-what-the-labs-taught-me/index.html",
+      },
     ];
   },
   async redirects() {

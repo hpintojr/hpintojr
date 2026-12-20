@@ -139,6 +139,7 @@ if (existsSync(mc)) {
   const articles = [
     ['the-18-percent-problem-running-ai-like-a-company-not-a-chatbot', 'The 18% problem: running AI like a company, not a chatbot', '2026-11-20'],
     ['the-rubiks-board-nine-seats-one-face', "The Rubik's Board: How I Make Decisions With Nine Seats", '2026-11-26'],
+    ['the-continuance-what-the-labs-taught-me', 'The Continuance: What the Labs Taught Me About Running AI Like a Company', '2026-12-19'],
   ];
   written.push(inject(mc, [
     {
