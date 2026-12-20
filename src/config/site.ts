@@ -18,6 +18,12 @@ export type Venture = {
   linkLabel?: string;
   instagram?: string;
   disclosure?: string;
+  /** Card is left off the home page grid. */
+  hideOnHome?: boolean;
+  /** Card shows only on the home page grid. */
+  homeOnly?: boolean;
+  /** Card shows only on the UGC & partnerships page. */
+  ugcOnly?: boolean;
 };
 
 export const site = {
@@ -94,6 +100,19 @@ export const site = {
         "Marketing for a debt resolution firm, backed by lead-capture, compliance, and sales-performance systems.",
     },
     {
+      name: "MasterClass Executive",
+      url: "https://mstr.cl/Pinto",
+      role: "Referral partner",
+      category: "Executive Education",
+      image: "/ventures/masterclass-executive.jpg",
+      blurb:
+        "Executive education with Chicago Booth. I'm in the Fall 2026 cohort, and my AI Labs portfolio shows the hands-on work the program involves.",
+      linkLabel: "Join with my referral link",
+      disclosure:
+        "MasterClass Executive gave me this referral link. Signing up through it may credit my account.",
+      ugcOnly: true,
+    },
+    {
       name: "False Idols",
       url: "https://www.falseidols.us/discount/bpcrew",
       role: "Brand Ambassador",
@@ -105,6 +124,18 @@ export const site = {
       instagram: "https://www.instagram.com/bpcrew.falseidols/",
       disclosure:
         "I'm a False Idols brand ambassador. This link applies my discount code.",
+      hideOnHome: true,
+    },
+    {
+      name: "MasterClass Executive AI Labs",
+      url: "/masterclass",
+      role: "Cohort 2 · Pod 3 Leader",
+      category: "Executive Education",
+      image: "/ventures/masterclass-executive.jpg",
+      blurb:
+        "My MasterClass Executive portfolio with Chicago Booth: hands-on AI Labs built on my own businesses, plus my thesis on running AI like a company.",
+      linkLabel: "View my portfolio",
+      homeOnly: true,
     },
   ] as Venture[],
 } as const;

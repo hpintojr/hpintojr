@@ -7,9 +7,23 @@
 - [Home](https://hamiltonpinto.com): Overview of Hamilton's work and ventures.
 - [About](https://hamiltonpinto.com/about): Biography, education, roles, ventures, and social profiles.
 - [Consulting](https://hamiltonpinto.com/consulting): Technology advisory, marketing and growth, brand and creative direction, and CRM and AI phone systems.
-- [UGC and brand partnerships](https://hamiltonpinto.com/ugc): Content services for apparel, fitness, lifestyle, and technology brands.
+- [UGC and brand partnerships](https://hamiltonpinto.com/ugc): Content services for apparel, fitness, lifestyle, and technology brands, plus the brands and programs Hamilton represents.
 - [Contact](https://hamiltonpinto.com/contact): Consulting inquiries, brand partnerships, press, and project inquiries.
+- [MasterClass Executive Portfolio](https://hamiltonpinto.com/masterclass): Hamilton's MasterClass Executive (Fall 2026, Cohort 2) portfolio: completed AI Labs, his thesis and two follow-ups.
+- [Thesis: The 18% problem](https://hamiltonpinto.com/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot): Running AI like a company, not a chatbot: named agents, roles, access tokens and an auditable record. Includes a podcast version.
+- [Follow-up: The Rubik's Board](https://hamiltonpinto.com/masterclass/the-rubiks-board-nine-seats-one-face): How Hamilton makes decisions with a nine-seat AI board, weighted lead seats and a human chairman.
+- [The Continuance](https://hamiltonpinto.com/masterclass/the-continuance-what-the-labs-taught-me): What seven MasterClass Executive AI Labs taught Hamilton about running AI like a company: evidence, discoverability, governance and correction. Includes a podcast version.
 - [MCX AI Labs](https://hamiltonpinto.com/MCX-AI-Labs): Portfolio of Hamilton's MasterClass Executive AI Labs, with recordings, scripts, deliverables and proof-of-work files for each lab.
+
+## MasterClass Executive AI Labs
+
+- [Lab 01: Storytelling & Slide Decks with AI](https://hamiltonpinto.com/MCX-AI-Labs/storytelling-slide-decks): Three audience-specific XBeton decks (homeowners, builders, specifiers) with a recorded walkthrough and 32 prompts.
+- [Lab 02: Data & Financial Analysis & Dashboards](https://hamiltonpinto.com/MCX-AI-Labs/data-financial-analysis): A Q4 decision dashboard for a fictional DTC brand: 10,800 orders reconciled and nine scenarios modeled.
+- [Lab 03: Synthetic Research and CX Discovery](https://hamiltonpinto.com/MCX-AI-Labs/synthetic-research-cx-discovery): B2B personas and a 40-buyer synthetic usability test that led Mercury CRM to a diagnosis-first offer.
+- [Lab 04: AI-Powered Marketing](https://hamiltonpinto.com/MCX-AI-Labs/ai-powered-marketing): A two-voice thesis podcast and a 49-second Mercury CRM commercial in three social formats.
+- [Lab 05: AI Governance, Safety, and Quality](https://hamiltonpinto.com/MCX-AI-Labs/ai-governance-safety-quality): CoreWeave Forge evaluation of a support agent's refunds and access grants, ending in an evidence-based release decision.
+- [Lab 06: Answer Engine Optimization](https://hamiltonpinto.com/MCX-AI-Labs/answer-engine-optimization): A five-step AEO playbook for Mercury CRM with 15 buyer prompts and a citation audit workbook.
+- [Lab 07: Build Your Agent Workforce](https://hamiltonpinto.com/MCX-AI-Labs/agent-workforce): HamiltonPinto.com as an AI-built personal site, tied together through a missed-call example.
 - [MCX Peer-Led Study Session](https://hamiltonpinto.com/MCX-Peer-lead-Session): One-hour lesson on the $0 AI + MCP tech stack (Notion, Composio, GitHub, Vercel) with a setup checklist, copy-paste prompts and a printable setup guide.
 
 ## Discovery

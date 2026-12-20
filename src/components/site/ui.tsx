@@ -68,8 +68,8 @@ export function ExternalLink({
   return (
     <a
       href={href}
-      target="_blank"
-      rel={cn("noopener noreferrer", rel)}
+      target={href.startsWith("/") ? undefined : "_blank"}
+      rel={href.startsWith("/") ? rel : cn("noopener noreferrer", rel)}
       className="group inline-flex items-center gap-1 text-sm font-semibold text-foreground underline-offset-4 hover:underline"
     >
       {children}

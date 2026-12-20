@@ -124,7 +124,7 @@ export default function Ugc() {
         >
           <Container>
             <h2 id="brands" className="text-3xl font-bold tracking-tight">
-              Brands I represent
+              Brands and programs I represent
             </h2>
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {ambassadorships.map((v) => (

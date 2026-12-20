@@ -39,6 +39,7 @@ const nav = [
   { href: "/about", label: "About" },
   { href: "/consulting", label: "Consulting" },
   { href: "/ugc", label: "UGC" },
+  { href: "/masterclass", label: "MasterClass" },
   { href: "/contact", label: "Contact" },
 ];
 
