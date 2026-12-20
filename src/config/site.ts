@@ -104,7 +104,7 @@ export const site = {
       category: "Executive Education",
       image: "/ventures/masterclass-executive.jpg",
       blurb:
-        "Executive education with Chicago Booth. I'm in the Fall 2026 cohort, and my AI Labs portfolio shows the hands-on work the program involves.",
+        "Executive education with Chicago Booth. I'm in the Fall 2026 Cohort 2, and my AI Labs portfolio shows the hands-on work the program involves.",
       linkLabel: "Join with my referral link",
       disclosure:
         "MasterClass Executive gave me this referral link. Signing up through it may credit my account.",
