@@ -18,6 +18,8 @@ export type Venture = {
   linkLabel?: string;
   instagram?: string;
   disclosure?: string;
+  /** Extra link shown on its own line under the main link. */
+  secondaryLink?: { href: string; label: string };
   /** Card is left off the Home and About grids (still on UGC if it has a disclosure). */
   hideOnHome?: boolean;
   /** Card shows only on the UGC & partnerships page. */
@@ -106,6 +108,7 @@ export const site = {
       blurb:
         "Executive education with Chicago Booth. I'm in the Fall 2026 Cohort 2, and my AI Labs portfolio shows the hands-on work the program involves.",
       linkLabel: "Join with my referral link",
+      secondaryLink: { href: "/masterclass", label: "View my portfolio" },
       disclosure:
         "MasterClass Executive gave me this referral link. Signing up through it may credit my account.",
       ugcOnly: true,
