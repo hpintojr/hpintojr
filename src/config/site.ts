@@ -18,10 +18,8 @@ export type Venture = {
   linkLabel?: string;
   instagram?: string;
   disclosure?: string;
-  /** Card is left off the home page grid. */
+  /** Card is left off the Home and About grids (still on UGC if it has a disclosure). */
   hideOnHome?: boolean;
-  /** Card shows only on the home page grid. */
-  homeOnly?: boolean;
   /** Card shows only on the UGC & partnerships page. */
   ugcOnly?: boolean;
 };
@@ -135,7 +133,6 @@ export const site = {
       blurb:
         "My MasterClass Executive portfolio with Chicago Booth: hands-on AI Labs built on my own businesses, plus my thesis on running AI like a company.",
       linkLabel: "View my portfolio",
-      homeOnly: true,
     },
   ] as Venture[],
 } as const;
