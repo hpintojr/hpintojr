@@ -12,7 +12,7 @@ import headshot from "../../public/hamilton-pinto-jr.jpg";
 const services = [
   { number: "01", title: "Technology advisory", body: "Make confident platform and software decisions. Connect architecture, integrations, and execution to the way your business works.", detail: "Architecture · Platforms · Go-to-market", Visual: WebVisual },
   { number: "02", title: "Brand & creative direction", body: "Give your business a clear identity and a consistent voice, from positioning and design to the marketing systems behind them.", detail: "Positioning · Identity · Marketing", Visual: BrandVisual },
-  { number: "03", title: "CRM & AI phone systems", body: "Connect the customer journey with systems that answer, route, book, and follow up, built through Mercury Call Desk.", detail: "CRM · Automation · AI assistants", Visual: PhoneVisual },
+  { number: "03", title: "CRM & AI phone systems", body: "Connect the customer journey with systems that answer, route, book, and follow up, built through Mercury CRM.", detail: "CRM · Automation · AI assistants", Visual: PhoneVisual },
 ];
 const clients: { name: string; logo?: string; width: number; height: number }[] = [
   { name: "Johnson & Johnson", logo: "/clients/johnson-and-johnson.svg", width: 143, height: 26 },

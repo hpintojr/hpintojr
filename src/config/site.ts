@@ -18,10 +18,8 @@ export type Venture = {
   linkLabel?: string;
   instagram?: string;
   disclosure?: string;
-  /** Card is left off the home page grid. */
+  /** Card is left off the Home and About grids (still on UGC if it has a disclosure). */
   hideOnHome?: boolean;
-  /** Card shows only on the home page grid. */
-  homeOnly?: boolean;
   /** Card shows only on the UGC & partnerships page. */
   ugcOnly?: boolean;
 };
@@ -41,7 +39,7 @@ export const site = {
   location: "Riverside, California",
   birthDate: "1983",
   birthDateDisplay: "1983",
-  // Mercury Call Desk booking page for discovery calls. Until it is set, the
+  // Mercury CRM booking page for discovery calls. Until it is set, the
   // "Book a call" buttons fall back to the contact form.
   bookingUrl: null as string | null,
   // Articles and features. The Press section appears once this has entries.
@@ -64,8 +62,8 @@ export const site = {
         "Technology company (formerly Pinto Design Group): software architecture, branding, design, and marketing for enterprise and regional clients.",
     },
     {
-      name: "Mercury Call Desk",
-      url: "https://mercurycalldesk.com",
+      name: "Mercury CRM",
+      url: "https://getmercurycrm.com",
       role: "Founder",
       category: "Communications",
       image: "/ventures/mercury-call-desk.jpg",
@@ -135,7 +133,6 @@ export const site = {
       blurb:
         "My MasterClass Executive portfolio with Chicago Booth: hands-on AI Labs built on my own businesses, plus my thesis on running AI like a company.",
       linkLabel: "View my portfolio",
-      homeOnly: true,
     },
   ] as Venture[],
 } as const;

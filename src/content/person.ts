@@ -2,7 +2,7 @@ import { site } from "@/config/site";
 
 /** Canonical bio. Used verbatim across the site and in structured data. */
 export const bio =
-  "Hamilton Pinto Jr. is a Southern California-based technology advisor, marketing strategist, and creative director. He serves as a technology advisor to American Colonial Capital and X-Beton, and is Founder, CEO and Developer of Benny & Penny, a technology company (formerly Pinto Design Group) that has delivered marketing, branding, and technical solutions to enterprise clients including Johnson & Johnson, Nestle, Anchor Blue, Bimbo Bakeries, Lancome, and MTV, alongside Southern California local businesses. He is also the founder of Mercury Call Desk, a CRM and AI phone system for local businesses.";
+  "Hamilton Pinto Jr. is a Southern California-based technology advisor, marketing strategist, and creative director. He serves as a technology advisor to American Colonial Capital and X-Beton, and is Founder, CEO and Developer of Benny & Penny, a technology company (formerly Pinto Design Group) that has delivered marketing, branding, and technical solutions to enterprise clients including Johnson & Johnson, Nestle, Anchor Blue, Bimbo Bakeries, Lancome, and MTV, alongside Southern California local businesses. He is also the founder of Mercury CRM, a CRM and AI phone system for local businesses.";
 
 export const education =
   "Westwood College, Bachelor of Arts in Visual Communications; UC Berkeley Haas School of Business, Undergraduate Certificate in Cryptography and Blockchain Technologies; executive leadership programs, Chicago Booth.";
@@ -10,7 +10,7 @@ export const education =
 export const bioParagraphs = [
   "Hamilton Pinto Jr. is a Southern California-based technology advisor, marketing strategist, and creative director.",
   "He serves as a technology advisor to American Colonial Capital and X-Beton, and is Founder, CEO and Developer of Benny & Penny, a technology company (formerly Pinto Design Group) that has delivered marketing, branding, and technical solutions to enterprise clients including Johnson & Johnson, Nestle, Anchor Blue, Bimbo Bakeries, Lancome, and MTV, alongside Southern California local businesses.",
-  "He is also the founder of Mercury Call Desk, a CRM and AI phone system for local businesses.",
+  "He is also the founder of Mercury CRM, a CRM and AI phone system for local businesses.",
 ];
 
 /**
@@ -55,8 +55,8 @@ export function personJsonLd() {
       },
       {
         "@type": "Organization",
-        name: "Mercury Call Desk",
-        url: "https://mercurycalldesk.com",
+        name: "Mercury CRM",
+        url: "https://getmercurycrm.com",
         sameAs: ["https://www.crunchbase.com/organization/mercury-call-desk"],
       },
       {
@@ -90,7 +90,7 @@ export function personJsonLd() {
       site.social.x,
       "https://www.crunchbase.com/person/hamilton-pinto-jr",
       "https://www.bennyandpenny.com",
-      "https://mercurycalldesk.com",
+      "https://getmercurycrm.com",
     ],
   };
 }
