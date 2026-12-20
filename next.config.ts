@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
         source: "/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot",
         destination: "/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot/index.html",
       },
+      {
+        source: "/masterclass/the-rubiks-board-nine-seats-one-face",
+        destination: "/masterclass/the-rubiks-board-nine-seats-one-face/index.html",
+      },
     ];
   },
   async redirects() {

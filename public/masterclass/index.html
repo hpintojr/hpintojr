@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <title>MasterClass Executive Portfolio | Hamilton Pinto Jr.</title>
-  <meta name="description" content="Hamilton Pinto Jr.’s thesis and applied AI work from the MasterClass Executive Fall 2026 Founding Cohort." />
+  <meta name="description" content="Hamilton Pinto Jr.’s MasterClass Executive portfolio: completed AI Labs, a thesis on running AI operations, and a follow-up on board-style decisions. Fall 2026 Founding Cohort." />
   <link rel="canonical" href="https://hamiltonpinto.com/masterclass" />
   <link rel="icon" href="data:," />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="MasterClass Executive Portfolio | Hamilton Pinto Jr." />
-  <meta property="og:description" content="A thesis on running AI operations and applied work from the MasterClass Executive Fall 2026 Founding Cohort." />
+  <meta property="og:description" content="Completed AI Labs, a thesis and a follow-up from the MasterClass Executive Fall 2026 Founding Cohort." />
   <meta property="og:url" content="https://hamiltonpinto.com/masterclass" />
   <meta property="og:image" content="https://hamiltonpinto.com/masterclass/hero.jpg" />
   <meta property="og:image:alt" content="An operator at a desk facing five linked ledger blocks and icons for AI agent roles." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --background: #faf9f6;
@@ -27,6 +27,13 @@
       --accent: #346459;
       --rule: #d7dad1;
       --signature-filter: none;
+      /* Dark feature band, matching the /MCX-AI-Labs theme so the white logos read. */
+      --band: #05070b;
+      --band-2: #0f141e;
+      --band-line: #1f2736;
+      --band-text: #eef1f6;
+      --band-muted: #a3adbd;
+      --gold: #f5c400;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -41,18 +48,65 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
+    img { max-width: 100%; height: auto; }
     a { color: var(--accent); text-underline-offset: .22em; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .wrap { max-width: 1120px; padding: 0 22px; margin: auto; }
-    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 16px; border-bottom: 1px solid var(--rule); }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 16px; }
     .signature { display: block; width: min(196px, 51vw); height: auto; filter: var(--signature-filter); }
-    .masthead > a:last-child { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
-    .intro { padding: clamp(36px, 7vw, 78px) 0 32px; }
+    .nav { display: flex; gap: 14px; font-size: .875rem; white-space: nowrap; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; }
     .label { margin: 0 0 12px; color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     h1, h2 { margin: 0; font-family: Georgia, serif; line-height: 1.08; letter-spacing: -.035em; font-weight: 400; text-wrap: balance; }
     h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
     h2 { font-size: clamp(1.6rem, calc(3.4vw - .25rem), 2.5rem); }
-    .intro p:last-child { color: var(--muted); margin: 14px 0 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
+    .section-head p { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+
+    /* Hero: dark band with the program logos */
+    .hero { background:
+      radial-gradient(55% 70% at 90% 10%, rgba(128,0,0,.40), transparent 62%),
+      linear-gradient(180deg, #000 0%, var(--band) 45%, #0c1018 100%);
+      color: var(--band-text); }
+    .hero .wrap { padding-top: clamp(36px, 6vw, 64px); padding-bottom: clamp(40px, 6vw, 72px); }
+    .logos { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-bottom: 30px; }
+    .logos .logo-mc { width: 150px; }
+    .logos .logo-booth { width: 214px; }
+    .logos span { color: var(--gold); font-size: 24px; line-height: 1; }
+    .hero .label { color: var(--gold); }
+    .hero h1 { max-width: 16ch; }
+    .hero .lede { max-width: 62ch; margin: 18px 0 28px; color: #d3d9e3; font-size: clamp(1rem, 1.6vw, 1.15rem); }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 820px; margin: 0 0 30px; border: 1px solid #ffffff1f; border-radius: 14px; background: #ffffff08; }
+    .facts > div { padding: 16px 18px; border-left: 1px solid #ffffff1f; }
+    .facts > div:first-child { border-left: 0; }
+    .facts dt { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--band-muted); }
+    .facts dd { margin: 4px 0 0; font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+    .facts dd small { display: block; font-size: .8rem; font-weight: 400; color: var(--band-muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: .95rem; text-decoration: none; border: 1px solid transparent; }
+    .btn.primary { background: var(--gold); color: var(--band); }
+    .btn.primary:hover { background: #ffd633; }
+    .btn.ghost { border-color: #ffffff38; color: var(--band-text); }
+    .btn.ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .host { margin: 22px 0 0; font-size: .8rem; color: var(--band-muted); }
+
+    /* Featured: AI Labs */
+    .labs-band { padding: clamp(48px, 7vw, 84px) 0; border-bottom: 1px solid var(--rule); }
+    .labs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .lab { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; transition: transform .15s, border-color .15s; }
+    .lab:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .lab img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .lab-copy { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+    .lab .num { font-size: .7rem; font-weight: 700; letter-spacing: .12em; color: var(--accent); }
+    .lab h3 { margin: 4px 0 8px; font-size: 1.05rem; line-height: 1.3; }
+    .lab p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .lab .go { margin-top: auto; padding-top: 14px; font-weight: 600; font-size: .9rem; color: var(--accent); }
+    .all-labs { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+    .next { margin: 22px 0 0; color: var(--muted); font-size: .9rem; }
+
+    /* Writing */
+    .writing { padding: clamp(48px, 7vw, 84px) 0 0; }
     .entry { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--rule); }
     .entry + .entry { margin-top: 24px; }
     .entry img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -60,12 +114,39 @@
     .entry h2 a { color: inherit; text-decoration-color: var(--accent); }
     .entry h2 a:hover { color: var(--accent); }
     .summary { color: var(--muted); margin: 16px 0 0; max-width: 40ch; }
-    .related { margin: 26px 0 0; }
-    .related a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-    .site-footer { margin: 30px 0 0; padding: 16px 0 36px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
+    .entry .more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-weight: 600; }
+
+    /* Program CTA */
+    .program { margin: clamp(48px, 7vw, 84px) 0 0; padding: clamp(28px, 5vw, 48px); background: var(--band-2); color: var(--band-text); border-radius: 18px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
+    .program h2 { color: var(--band-text); }
+    .program p { margin: 12px 0 0; color: var(--band-muted); }
+    .program .cta-row { justify-content: flex-end; }
+
+    .site-footer { margin: 40px 0 0; padding: 16px 0 36px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
+    .site-footer p { margin: 0 0 6px; }
+
+    @media (max-width: 900px) {
+      .labs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .program { grid-template-columns: 1fr; }
+      .program .cta-row { justify-content: flex-start; }
+    }
     @media (max-width: 700px) {
       .entry { grid-template-columns: 1fr; }
       .entry img { height: auto; }
+      .facts dd { font-size: 1.25rem; }
+      .facts > div { padding: 12px; }
+    }
+    @media (max-width: 520px) {
+      .labs { grid-template-columns: 1fr; gap: 14px; }
+      .lab { flex-direction: row; }
+      .lab img { width: 112px; height: 112px; flex: none; align-self: center; margin-left: 8px; border-radius: 8px; }
+      .lab-copy { padding: 12px 14px; }
+      .lab p { display: none; }
+      .lab .go { padding-top: 6px; }
+      .logos { flex-wrap: nowrap; gap: 12px; }
+      .logos .logo-mc { width: 96px; }
+      .logos .logo-booth { width: 150px; }
+      .signature { width: 150px; }
     }
   </style>
 </head>
@@ -73,20 +154,121 @@
   <div class="wrap">
     <header class="masthead">
       <a href="/" aria-label="Hamilton Pinto Jr., home"><img class="signature" src="/hamilton-signature-black.svg" width="1793" height="625" alt="Hamilton Pinto Jr., Consultant" /></a>
-      <a href="/">Home</a>
+      <nav class="nav" aria-label="Page">
+        <a href="#labs">AI Labs</a>
+        <a href="#writing">Writing</a>
+        <a href="/">Home</a>
+      </nav>
     </header>
-    <main>
-      <header class="intro">
-        <p class="label">Fall 2026 &middot; Founding Cohort</p>
-        <h1>MasterClass Executive Portfolio</h1>
-        <p>Thesis and applied AI work by Hamilton Pinto Jr.</p>
-      </header>
+  </div>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="logos">
+        <img class="logo-mc" src="/MCX-AI-Labs/brand/masterclass-executive.png" alt="MasterClass Executive" width="440" height="150" />
+        <span aria-hidden="true">&times;</span>
+        <img class="logo-booth" src="/MCX-AI-Labs/brand/chicago-booth.png" alt="The University of Chicago Booth School of Business" width="810" height="205" />
+      </div>
+      <p class="label">Fall 2026 &middot; Founding Cohort &middot; Pod 3 Leader</p>
+      <h1 id="page-title">MasterClass Executive Portfolio</h1>
+      <p class="lede">The applied AI work I completed in the program: hands-on AI Labs built on my own businesses, each with a recorded walkthrough and the working files, plus a thesis and a follow-up on how I run AI like a company.</p>
+      <dl class="facts">
+        <div><dt>AI Labs complete</dt><dd>6 of 12<small>Lab 07 in progress</small></dd></div>
+        <div><dt>Written work</dt><dd>2<small>Thesis and follow-up</small></dd></div>
+        <div><dt>Every lab includes</dt><dd>Proof<small>Recording, deliverable, files</small></dd></div>
+      </dl>
+      <div class="cta-row">
+        <a class="btn primary" href="#labs">See my AI Labs</a>
+        <a class="btn ghost" href="#writing">Read the thesis</a>
+        <a class="btn ghost" href="https://mstr.cl/Pinto" rel="noopener" target="_blank">About the program</a>
+      </div>
+      <p class="host">Learner projects by Hamilton Pinto Jr. Logos identify the educational context. Not an official MasterClass Executive or Chicago Booth publication.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="labs-band" id="labs" aria-labelledby="labs-title">
+      <div class="section-head">
+        <div>
+          <p class="label">Featured &middot; AI Labs portfolio</p>
+          <h2 id="labs-title">The work behind each lab</h2>
+          <p>Each completed lab has its own page with my presentation, the script, the finished deliverable and proof-of-work files.</p>
+        </div>
+        <a class="all-labs" href="/MCX-AI-Labs">View all 12 labs &rarr;</a>
+      </div>
+      <div class="labs">
+        <a class="lab" href="/MCX-AI-Labs/storytelling-slide-decks">
+          <img src="/MCX-AI-Labs/brand/labs/01.svg" alt="" width="960" height="960" loading="lazy" />
+          <div class="lab-copy">
+            <span class="num">LAB 01</span>
+            <h3>Storytelling &amp; Slide Decks with AI</h3>
+            <p>One XBeton story told three ways: ten-card decks for homeowners, builders and specifiers, with a walkthrough in my own voice.</p>
+            <span class="go">Open lab &rarr;</span>
+          </div>
+        </a>
+        <a class="lab" href="/MCX-AI-Labs/data-financial-analysis">
+          <img src="/MCX-AI-Labs/brand/labs/02.svg" alt="" width="960" height="960" loading="lazy" />
+          <div class="lab-copy">
+            <span class="num">LAB 02</span>
+            <h3>Data &amp; Financial Analysis &amp; Dashboards</h3>
+            <p>A Q4 decision dashboard: 10,800 orders reconciled, nine scenarios, and a recommendation I changed when the numbers pushed back.</p>
+            <span class="go">Open lab &rarr;</span>
+          </div>
+        </a>
+        <a class="lab" href="/MCX-AI-Labs/synthetic-research-cx-discovery">
+          <img src="/MCX-AI-Labs/brand/labs/03.svg" alt="" width="960" height="960" loading="lazy" />
+          <div class="lab-copy">
+            <span class="num">LAB 03</span>
+            <h3>Synthetic Research and CX Discovery</h3>
+            <p>Evidence-linked B2B personas, a 40-buyer synthetic usability test, and a diagnosis-first offer pivot for Mercury CRM.</p>
+            <span class="go">Open lab &rarr;</span>
+          </div>
+        </a>
+        <a class="lab" href="/MCX-AI-Labs/ai-powered-marketing">
+          <img src="/MCX-AI-Labs/brand/labs/04.svg" alt="" width="960" height="960" loading="lazy" />
+          <div class="lab-copy">
+            <span class="num">LAB 04</span>
+            <h3>AI-Powered Marketing: Campaigns, Voice, and Video</h3>
+            <p>A two-voice thesis podcast and a 49-second Mercury CRM film with kinetic captions and three social formats.</p>
+            <span class="go">Open lab &rarr;</span>
+          </div>
+        </a>
+        <a class="lab" href="/MCX-AI-Labs/ai-governance-safety-quality">
+          <img src="/MCX-AI-Labs/brand/labs/05.svg" alt="" width="960" height="960" loading="lazy" />
+          <div class="lab-copy">
+            <span class="num">LAB 05</span>
+            <h3>AI Governance, Safety, and Quality</h3>
+            <p>A CoreWeave Forge lab on duplicate refunds, workspace access, and the evidence needed to release an agent safely.</p>
+            <span class="go">Open lab &rarr;</span>
+          </div>
+        </a>
+        <a class="lab" href="/MCX-AI-Labs/answer-engine-optimization">
+          <img src="/MCX-AI-Labs/brand/labs/06.svg" alt="" width="960" height="960" loading="lazy" />
+          <div class="lab-copy">
+            <span class="num">LAB 06</span>
+            <h3>Answer Engine Optimization</h3>
+            <p>A five-step AEO playbook for Mercury CRM, with 15 buyer prompts, a citation audit workbook and a repeatable agency offer.</p>
+            <span class="go">Open lab &rarr;</span>
+          </div>
+        </a>
+      </div>
+      <p class="next">In progress: <a href="/MCX-AI-Labs/agent-workforce">Lab 07, Build Your Agent Workforce</a>. Labs 08 to 12 are added as they ship.</p>
+    </section>
+
+    <section class="writing" id="writing" aria-labelledby="writing-title">
+      <div class="section-head">
+        <div>
+          <p class="label">Writing</p>
+          <h2 id="writing-title">Thesis and follow-up</h2>
+        </div>
+      </div>
       <article class="entry">
         <img src="/masterclass/hero.jpg" width="1920" height="1280" alt="" />
         <div class="entry-copy">
           <p class="label">Thesis &middot; <time datetime="2026-11-20">November 20, 2026</time></p>
           <h2><a href="/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot">The 18% problem: running AI like a company, not a chatbot</a></h2>
           <p class="summary">What I learned building an AI operation where every agent has a name, a role, a token, and an auditable record.</p>
+          <a class="more" href="/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot#podcast">Listen to the podcast version &rarr;</a>
         </div>
       </article>
       <article class="entry">
@@ -97,9 +279,24 @@
           <p class="summary">Nine seats, one vote each, a 1.5x weight for the two lead seats in a vertical, and a human chairman when it ties.</p>
         </div>
       </article>
-      <p class="related"><a href="/MCX-AI-Labs">Explore the MasterClass Executive AI Labs</a></p>
-    </main>
-    <footer class="site-footer">Hamilton Pinto Jr. &middot; Pod 3 Leader &middot; MasterClass Executive AI Labs, Fall 2026 cohort 2 &middot; Member-Led &middot; Riverside, California</footer>
+    </section>
+
+    <section class="program" aria-labelledby="program-title">
+      <div>
+        <h2 id="program-title">Considering MasterClass Executive?</h2>
+        <p>I joined the Fall 2026 Founding Cohort. If you want to see the program for yourself, my link takes you to the enrollment page.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://mstr.cl/Pinto" rel="noopener" target="_blank">Explore MasterClass Executive</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer class="site-footer">
+      <p>Hamilton Pinto Jr. &middot; Pod 3 Leader &middot; MasterClass Executive AI Labs, Fall 2026 cohort 2 &middot; Member-Led &middot; Riverside, California</p>
+      <p>Learner projects completed during the program. These pages are not an official MasterClass Executive or University of Chicago Booth School of Business publication.</p>
+    </footer>
   </div>
 </body>
 </html>
