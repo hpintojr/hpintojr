@@ -41,6 +41,13 @@ export function VentureCard({ venture: v }: { venture: Venture }) {
             </ExternalLink>
           ) : null}
         </div>
+        {v.secondaryLink ? (
+          <div className="mt-2">
+            <ExternalLink href={v.secondaryLink.href}>
+              {v.secondaryLink.label}
+            </ExternalLink>
+          </div>
+        ) : null}
         {v.disclosure ? (
           <p className="mt-3 text-xs text-muted-foreground">{v.disclosure}</p>
         ) : null}
