@@ -66,7 +66,7 @@ export const site = {
       url: "https://getmercurycrm.com",
       role: "Founder",
       category: "Communications",
-      image: "/ventures/mercury-call-desk.jpg",
+      image: "/ventures/mercury-crm.webp",
       blurb:
         "CRM, dialer, and AI phone assistants that answer, call, book, and follow up for local businesses, 24/7.",
     },
