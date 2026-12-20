@@ -39,7 +39,7 @@ export const site = {
   location: "Riverside, California",
   birthDate: "1983",
   birthDateDisplay: "1983",
-  // Mercury Call Desk booking page for discovery calls. Until it is set, the
+  // Mercury CRM booking page for discovery calls. Until it is set, the
   // "Book a call" buttons fall back to the contact form.
   bookingUrl: null as string | null,
   // Articles and features. The Press section appears once this has entries.
@@ -62,8 +62,8 @@ export const site = {
         "Technology company (formerly Pinto Design Group): software architecture, branding, design, and marketing for enterprise and regional clients.",
     },
     {
-      name: "Mercury Call Desk",
-      url: "https://mercurycalldesk.com",
+      name: "Mercury CRM",
+      url: "https://getmercurycrm.com",
       role: "Founder",
       category: "Communications",
       image: "/ventures/mercury-call-desk.jpg",

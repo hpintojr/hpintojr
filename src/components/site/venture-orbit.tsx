@@ -15,7 +15,7 @@ const ventures = [
   <Mark key="acc" label="ACC" />,
   <Mark key="xb" label="XB" />,
   <Mark key="bp" label="B&P" />,
-  <Mark key="mcd" label="MCD" />,
+  <Mark key="mcrm" label="MCRM" />,
   <Mark key="aff" label="AFF" />,
   <Mark key="mcx" label="MCX" />,
 ];

@@ -49,7 +49,7 @@ const services = [
   {
     Icon: PhoneCall,
     title: "CRM and AI phone systems",
-    body: "Pipelines, automations, and AI assistants that answer, book, and follow up, built on Mercury Call Desk.",
+    body: "Pipelines, automations, and AI assistants that answer, book, and follow up, built on Mercury CRM.",
   },
 ];
 
