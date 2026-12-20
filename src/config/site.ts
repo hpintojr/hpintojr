@@ -22,6 +22,8 @@ export type Venture = {
   hideOnHome?: boolean;
   /** Card shows only on the home page grid. */
   homeOnly?: boolean;
+  /** Card shows only on the UGC & partnerships page. */
+  ugcOnly?: boolean;
 };
 
 export const site = {
@@ -96,6 +98,19 @@ export const site = {
       image: "/ventures/advantage-first-financial.jpg",
       blurb:
         "Marketing for a debt resolution firm, backed by lead-capture, compliance, and sales-performance systems.",
+    },
+    {
+      name: "MasterClass Executive",
+      url: "https://mstr.cl/Pinto",
+      role: "Referral partner",
+      category: "Executive Education",
+      image: "/ventures/masterclass-executive.jpg",
+      blurb:
+        "Executive education with Chicago Booth. I'm in the Fall 2026 cohort, and my AI Labs portfolio shows the hands-on work the program involves.",
+      linkLabel: "Join with my referral link",
+      disclosure:
+        "MasterClass Executive gave me this referral link. Signing up through it may credit my account.",
+      ugcOnly: true,
     },
     {
       name: "False Idols",

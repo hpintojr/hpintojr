@@ -7,6 +7,7 @@
 - [Home](https://hamiltonpinto.com): Overview of Hamilton's work and ventures.
 - [About](https://hamiltonpinto.com/about): Biography, education, roles, ventures, and social profiles.
 - [Consulting](https://hamiltonpinto.com/consulting): Technology advisory, marketing and growth, brand and creative direction, and CRM and AI phone systems.
+- [UGC and brand partnerships](https://hamiltonpinto.com/ugc): Content services for apparel, fitness, lifestyle, and technology brands, plus the brands and programs Hamilton represents.
 - [Contact](https://hamiltonpinto.com/contact): Consulting inquiries, brand partnerships, press, and project inquiries.
 - [MasterClass Executive Portfolio](https://hamiltonpinto.com/masterclass): Hamilton's MasterClass Executive (Fall 2026, Cohort 2) portfolio: completed AI Labs, his thesis and a follow-up.
 - [Thesis: The 18% problem](https://hamiltonpinto.com/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot): Running AI like a company, not a chatbot: named agents, roles, access tokens and an auditable record. Includes a podcast version.

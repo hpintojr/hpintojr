@@ -6,7 +6,7 @@ import { SocialIcon, socialLinks } from "@/components/site/social-icons";
 
 export const metadata: Metadata = {
   title: `Contact ${site.name}`,
-  description: `Contact ${site.name} for consulting, press, or project work.`,
+  description: `Contact ${site.name} for consulting, UGC and brand partnerships, press, or project work.`,
   alternates: {
     canonical: `${site.url}/contact`,
   },
@@ -31,7 +31,7 @@ export default function Contact() {
           Let&apos;s talk
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-          Consulting, press, or a project you
+          Consulting, UGC and brand partnerships, press, or a project you
           want a second opinion on. Send a note and I&apos;ll get back to you
           directly.
         </p>
