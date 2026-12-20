@@ -39,7 +39,7 @@ const program = {
   '@type': 'EducationalOccupationalProgram',
   '@id': PROGRAM_ID,
   name: 'MasterClass Executive AI Labs',
-  description: 'Hands-on applied AI labs in the MasterClass Executive program, Fall 2026 Founding Cohort.',
+  description: 'Hands-on applied AI labs in the MasterClass Executive program, Fall 2026, Cohort 2.',
   provider: [
     { '@type': 'Organization', name: 'MasterClass Executive', url: 'https://www.masterclass.com/executive' },
     { '@type': 'CollegeOrUniversity', name: 'The University of Chicago Booth School of Business', url: 'https://www.chicagobooth.edu' },

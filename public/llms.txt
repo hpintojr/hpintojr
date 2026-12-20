@@ -9,7 +9,7 @@
 - [Consulting](https://hamiltonpinto.com/consulting): Technology advisory, marketing and growth, brand and creative direction, and CRM and AI phone systems.
 - [UGC and brand partnerships](https://hamiltonpinto.com/ugc): Content services for apparel, fitness, lifestyle, and technology brands.
 - [Contact](https://hamiltonpinto.com/contact): Consulting inquiries, brand partnerships, press, and project inquiries.
-- [MasterClass Executive Portfolio](https://hamiltonpinto.com/masterclass): Hamilton's MasterClass Executive (Fall 2026 Founding Cohort) portfolio: completed AI Labs, his thesis and a follow-up.
+- [MasterClass Executive Portfolio](https://hamiltonpinto.com/masterclass): Hamilton's MasterClass Executive (Fall 2026, Cohort 2) portfolio: completed AI Labs, his thesis and a follow-up.
 - [Thesis: The 18% problem](https://hamiltonpinto.com/masterclass/the-18-percent-problem-running-ai-like-a-company-not-a-chatbot): Running AI like a company, not a chatbot: named agents, roles, access tokens and an auditable record. Includes a podcast version.
 - [Follow-up: The Rubik's Board](https://hamiltonpinto.com/masterclass/the-rubiks-board-nine-seats-one-face): How Hamilton makes decisions with a nine-seat AI board, weighted lead seats and a human chairman.
 - [MCX AI Labs](https://hamiltonpinto.com/MCX-AI-Labs): Portfolio of Hamilton's MasterClass Executive AI Labs, with recordings, scripts, deliverables and proof-of-work files for each lab.
