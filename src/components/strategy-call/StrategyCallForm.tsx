@@ -168,7 +168,7 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
     return (
       <div ref={boxRef} className="scroll-mt-24">
         <div className="rounded-xl border border-brand/30 bg-brand/5 p-5 sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">You&apos;re a fit</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">You&apos;re all set</p>
           <h2 className="mt-2 text-2xl font-bold">Pick a time that works for you.</h2>
           <p className="mt-2 text-muted-foreground">
             Thanks, {prefill.firstName}. Your answers are saved, so we&apos;ll start the call on your bottleneck, not on introductions.
@@ -187,27 +187,26 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
   }
 
   if (result) {
-    const copy: Record<Exclude<Result, "qualified">, { eyebrow: string; title: string; body: string }> = {
+    // Every applicant is thanked the same way. Nobody is told they don't qualify (Hamilton, Dec 21 2026);
+    // the result only changes which next step is offered first.
+    const copy: Record<Exclude<Result, "qualified">, { title: string; body: string }> = {
       mercury: {
-        eyebrow: "Thanks for applying",
-        title: "Mercury CRM is the faster fix for this.",
-        body: "From your answers, the quickest win is an AI front desk that answers, books and follows up, not a consulting engagement. That's exactly what Mercury CRM does, with no setup fee on standard plans.",
+        title: "Your answers are in.",
+        body: "Hamilton reads every application personally and will be in touch by email. Since missed calls and follow-up came up, take a look at Mercury CRM, the AI front desk he built to answer, book and follow up for you.",
       },
       nurture: {
-        eyebrow: "Thanks for applying",
-        title: "A 1:1 isn't the right next step yet.",
-        body: "From your answers, the timing, budget or decision maker isn't lined up for a private session yet. Start with the free resources below. When that changes, apply again and you'll see the calendar.",
+        title: "Your answers are in.",
+        body: "Hamilton reads every application personally and will be in touch by email. In the meantime, join a free Monday Strategy Session and bring your bottleneck. We work on real problems live.",
       },
       not_fit: {
-        eyebrow: "Thanks for applying",
-        title: "Start with the free resources.",
-        body: "1:1 Strategy Calls are for business owners and leadership teams ready to install a system. The free sessions and write-ups below are the best place to learn how it works.",
+        title: "Your answers are in.",
+        body: "Hamilton reads every application personally and will be in touch by email. In the meantime, join a free Monday Strategy Session and bring your bottleneck. We work on real problems live.",
       },
     };
     const c = copy[result];
     return (
       <div ref={boxRef} className="scroll-mt-24 rounded-xl border border-border bg-white p-6 site-panel sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">{c.eyebrow}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Thank you{prefill.firstName ? `, ${prefill.firstName}` : ""}</p>
         <h2 className="mt-2 text-2xl font-bold">{c.title}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{c.body}</p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -262,7 +261,7 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
 
         {step === 2 && (
           <>
-            <Choice name="timeline" label="If there's a strong fit, how soon do you want to start?" options={TIMELINE} value={s("timeline")} onChange={set("timeline")} />
+            <Choice name="timeline" label="How soon do you want to start?" options={TIMELINE} value={s("timeline")} onChange={set("timeline")} />
             <Choice name="budget" label="What budget have you set aside to fix this?" options={BUDGET} value={s("budget")} onChange={set("budget")} />
             <Choice name="decisionMaker" label="Will everyone who makes the decision be on the call?" options={DECISION_MAKER} value={s("decisionMaker")} onChange={set("decisionMaker")} />
             <label className="block">
@@ -319,7 +318,7 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
           disabled={sending}
           className="tap w-full rounded-full bg-brand px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-lg shadow-brand/30 transition hover:brightness-110 disabled:opacity-60"
         >
-          {step < 3 ? "Next" : sending ? "Checking your fit…" : "See if we're a fit"}
+          {step < 3 ? "Next" : sending ? "Sending…" : "Send my answers"}
         </button>
       </form>
     </div>
