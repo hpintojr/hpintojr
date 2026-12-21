@@ -29,20 +29,22 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }} />
       <section className="home-hero" aria-labelledby="hero-title">
         <Container>
-          <div className="hero-topline">
-            <span>Independent perspective. Hands-on execution.</span>
-            <span className="hero-location"><MapPin size={13} aria-hidden="true" /> {site.location}</span>
-          </div>
           <div className="hero-grid">
             <div className="hero-copy">
-              <div className="hero-identity">
-                <h1 id="hero-title">Hamilton Pinto Jr.</h1><span> / Consultant</span>
-              </div>
-              <p className="hero-tagline">Clarity for your <em>next move.</em></p>
-              <p className="hero-description">I help companies connect their technology, marketing, and brand. A clear direction. The right systems. A business ready to move forward.</p>
+              <p className="hero-identity">AI consulting for business owners</p>
+              <h1 id="hero-title" className="hero-tagline">
+                From AI confused <em>to AI confident.</em>
+              </h1>
+              <p className="hero-description">
+                I help business owners choose what to automate and what to
+                keep personal. For example, AI can follow up on a missed call
+                while your team handles the custom quote.
+              </p>
               <div className="hero-actions">
                 <ButtonLink href="/consulting">Explore consulting</ButtonLink>
-                <Link href="/about" className="text-link">Meet Hamilton <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                <Link href="/masterclass#labs" className="text-link">
+                  See my AI Labs <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
               </div>
               <p className="hero-disciplines">Technology advisor <span aria-hidden="true">/</span> Marketing strategist <span aria-hidden="true">/</span> Creative director</p>
             </div>
@@ -50,7 +52,12 @@ export default function Home() {
               <div className="portrait-frame">
                 <Image src={headshot} alt={`${site.name}, portrait`} priority placeholder="blur" sizes="(min-width: 1024px) 440px, (min-width: 640px) 480px, 100vw" className="portrait-image" />
               </div>
-              <figcaption><span>Hamilton Pinto Jr.</span><span>Strategy meets execution.</span></figcaption>
+              <figcaption>
+                <Link href="/about" className="text-link">
+                  Meet Hamilton Pinto Jr. <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+                <span className="hero-location"><MapPin size={13} aria-hidden="true" /> {site.location}</span>
+              </figcaption>
             </figure>
           </div>
         </Container>
