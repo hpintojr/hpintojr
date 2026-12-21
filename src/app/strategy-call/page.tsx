@@ -7,7 +7,7 @@ import StrategyCallForm from "@/components/strategy-call/StrategyCallForm";
 import { crmConfigured } from "@/lib/booking/crm-api";
 
 const description =
-  "Request a 1:1 Strategy Call with Hamilton Pinto Jr. Answer a few quick questions about your business and the bottleneck you want to fix.";
+  "Request a 1:1 Strategy Call with Hamilton Pinto Jr. Answer a few quick questions about your business and one task you want to hand to AI.";
 
 export const metadata: Metadata = {
   title: "Request a 1:1 Strategy Call",
@@ -30,9 +30,9 @@ async function Form() {
 }
 
 const expect = [
-  "We focus on the one bottleneck costing you the most time or revenue.",
+  "We focus on one task you want AI to take off your team\u2019s plate.",
   "You leave knowing which system to install first and what it takes.",
-  "Bring whoever makes the decision, so we can map next steps together.",
+  "Bring whoever signs off, so we can map next steps together.",
   "No pitch deck, no AI hype. Just your business and a clear plan.",
 ];
 
@@ -43,7 +43,7 @@ export default function StrategyCallPage() {
         <Eyebrow>1:1 Strategy Call</Eyebrow>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Request a 1:1 Strategy Call.</h1>
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-          Answer a few quick questions so we can spend our time on your bottleneck instead of introductions.
+          What&apos;s one task you&apos;d like to hand off to AI? Tell me how much time it takes and when you&apos;d like to tackle it, so we can spend the hour on it instead of introductions.
         </p>
         <h2 className="mt-10 text-lg font-semibold">What to expect</h2>
         <ul className="mt-3 space-y-2 text-muted-foreground">
