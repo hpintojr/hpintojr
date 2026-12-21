@@ -7,7 +7,7 @@ import StrategyCallForm from "@/components/strategy-call/StrategyCallForm";
 import { crmConfigured } from "@/lib/booking/crm-api";
 
 const description =
-  "Apply for a 1:1 Strategy Call with Hamilton Pinto Jr. Answer a few questions about your business and bottleneck. If it's a fit, pick a time right here.";
+  "Request a 1:1 Strategy Call with Hamilton Pinto Jr. Answer a few quick questions about your business and the bottleneck you want to fix.";
 
 export const metadata: Metadata = {
   title: "Request a 1:1 Strategy Call",
@@ -29,11 +29,11 @@ async function Form() {
   return <StrategyCallForm bookingEnabled={crmConfigured()} />;
 }
 
-const fit = [
-  "You own or lead a business with a team of 2 or more.",
-  "One bottleneck is costing real hours or missed revenue every week.",
-  "The person who signs off will be on the call.",
-  "You want a working system installed, not another AI course.",
+const expect = [
+  "We focus on the one bottleneck costing you the most time or revenue.",
+  "You leave knowing which system to install first and what it takes.",
+  "Bring whoever makes the decision, so we can map next steps together.",
+  "No pitch deck, no AI hype. Just your business and a clear plan.",
 ];
 
 export default function StrategyCallPage() {
@@ -41,19 +41,19 @@ export default function StrategyCallPage() {
     <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
       <div>
         <Eyebrow>1:1 Strategy Call</Eyebrow>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Let&apos;s make sure you&apos;re in the right place.</h1>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Request a 1:1 Strategy Call.</h1>
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-          Answer a few quick questions. If it&apos;s a fit, you&apos;ll pick a time right here, and we&apos;ll spend the hour on your bottleneck instead of introductions.
+          Answer a few quick questions so we can spend our time on your bottleneck instead of introductions.
         </p>
-        <h2 className="mt-10 text-lg font-semibold">This call is for you if</h2>
+        <h2 className="mt-10 text-lg font-semibold">What to expect</h2>
         <ul className="mt-3 space-y-2 text-muted-foreground">
-          {fit.map((f) => (
+          {expect.map((f) => (
             <li key={f} className="flex gap-3"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />{f}</li>
           ))}
         </ul>
         <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
-          Not there yet? The free <a href="/strategy" className="font-semibold text-brand underline underline-offset-4">Monday Strategy Sessions</a> and{" "}
-          <a href="/masterclass" className="font-semibold text-brand underline underline-offset-4">MasterClass write-ups</a> are a great place to start.
+          Also free: the <a href="/strategy" className="font-semibold text-brand underline underline-offset-4">Monday Strategy Sessions</a> and{" "}
+          <a href="/masterclass" className="font-semibold text-brand underline underline-offset-4">MasterClass write-ups</a>.
         </p>
       </div>
       <div>
