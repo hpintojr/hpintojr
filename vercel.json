@@ -8,6 +8,15 @@
         }
       ],
       "source": "/ama/:path*"
+    },
+    {
+      "source": "/feedback/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "crons": [
@@ -22,6 +31,14 @@
     {
       "path": "/api/strategy/send",
       "schedule": "45 22 21 12 *"
+    },
+    {
+      "path": "/api/feedback/send",
+      "schedule": "*/10 18-19 22 12 *"
+    },
+    {
+      "path": "/api/feedback/send",
+      "schedule": "*/10 18-19 28 12 *"
     }
   ]
 }
