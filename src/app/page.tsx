@@ -126,7 +126,10 @@ export default function Home() {
               Tell me where your business is getting stuck. I&apos;ll help you decide
               what to simplify, what to automate, and where to start.
             </p>
-            <ButtonLink href="/contact" variant="outline">Start a conversation</ButtonLink>
+            <div className="flex flex-wrap justify-center gap-3">
+              <ButtonLink href="/strategy-call" variant="outline">Request a strategy call</ButtonLink>
+              <ButtonLink href="/contact" variant="outline">Start a conversation</ButtonLink>
+            </div>
           </div>
         </Container>
       </section>

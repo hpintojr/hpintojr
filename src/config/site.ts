@@ -41,9 +41,9 @@ export const site = {
   location: "Riverside, California",
   birthDate: "1983",
   birthDateDisplay: "1983",
-  // Mercury CRM booking page for discovery calls. Until it is set, the
-  // "Book a call" buttons fall back to the contact form.
-  bookingUrl: null as string | null,
+  // Where "book a call" buttons go: the 1:1 Strategy Call application, which
+  // qualifies the visitor and then shows the calendar (src/app/strategy-call).
+  bookingUrl: "/strategy-call" as string | null,
   // Articles and features. The Press section appears once this has entries.
   press: [] as PressItem[],
   ugcInstagram: "https://www.instagram.com/bpcrew.falseidols/",

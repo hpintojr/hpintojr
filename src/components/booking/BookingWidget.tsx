@@ -22,7 +22,21 @@ type Step = "pick" | "details" | "done";
  * Native booking widget: open times come from the Hamilton Pinto sub-account calendar through /api/booking,
  * the booking is created in the CRM, and the branded confirmation email is sent from there.
  */
-export default function BookingWidget({ cal = "strategy", placement }: { cal?: "strategy"; placement: string }) {
+export type BookingPrefill = { firstName?: string; lastName?: string; email?: string; phone?: string; company?: string; site?: string };
+
+export default function BookingWidget({
+  cal = "strategy",
+  placement,
+  prefill,
+  hideQuestions = false,
+}: {
+  cal?: "strategy";
+  placement: string;
+  /** Fills the details form, e.g. from the Strategy Call application the guest just sent */
+  prefill?: BookingPrefill;
+  /** Skip the "What do you want to work on?" question when it was already answered */
+  hideQuestions?: boolean;
+}) {
   const [tz, setTz] = useState("America/Los_Angeles");
   const [slot, setSlot] = useState<Slot | null>(null);
   const [step, setStep] = useState<Step>("pick");
@@ -30,7 +44,7 @@ export default function BookingWidget({ cal = "strategy", placement }: { cal?: "
   const [error, setError] = useState<string | null>(null);
   const [pickerKey, setPickerKey] = useState(0);
   const meta = META[cal];
-  const questions = QUESTIONS;
+  const questions = hideQuestions ? [] : QUESTIONS;
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- same behaviour as the getmercurycrm.com widget this was ported from
   useEffect(() => setTz(detectTz()), []);
@@ -138,22 +152,22 @@ export default function BookingWidget({ cal = "strategy", placement }: { cal?: "
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className="block text-sm font-semibold text-foreground">First name<span className="text-brand">*</span>
-                <input name="firstName" required autoComplete="given-name" className={field} />
+                <input name="firstName" defaultValue={prefill?.firstName} required autoComplete="given-name" className={field} />
               </label>
               <label className="block text-sm font-semibold text-foreground">Last name<span className="text-brand">*</span>
-                <input name="lastName" required autoComplete="family-name" className={field} />
+                <input name="lastName" defaultValue={prefill?.lastName} required autoComplete="family-name" className={field} />
               </label>
               <label className="block text-sm font-semibold text-foreground">Email<span className="text-brand">*</span>
-                <input name="email" type="email" required autoComplete="email" inputMode="email" className={field} />
+                <input name="email" defaultValue={prefill?.email} type="email" required autoComplete="email" inputMode="email" className={field} />
               </label>
               <label className="block text-sm font-semibold text-foreground">Phone<span className="text-brand">*</span>
-                <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={field} />
+                <input name="phone" defaultValue={prefill?.phone} type="tel" required autoComplete="tel" inputMode="tel" className={field} />
               </label>
               <label className="block text-sm font-semibold text-foreground">Company
-                <input name="company" autoComplete="organization" className={field} />
+                <input name="company" defaultValue={prefill?.company} autoComplete="organization" className={field} />
               </label>
               <label className="block text-sm font-semibold text-foreground">Website
-                <input name="site" autoComplete="url" placeholder="example.com" className={field} />
+                <input name="site" defaultValue={prefill?.site} autoComplete="url" placeholder="example.com" className={field} />
               </label>
               {questions.map((q, i) => (
                 <label key={q.label} className="block text-sm font-semibold text-foreground">{q.label}
