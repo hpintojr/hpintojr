@@ -154,8 +154,8 @@ export default function BookingWidget({
               <label className="block text-sm font-semibold text-foreground">First name<span className="text-brand">*</span>
                 <input name="firstName" defaultValue={prefill?.firstName} required autoComplete="given-name" className={field} />
               </label>
-              <label className="block text-sm font-semibold text-foreground">Last name<span className="text-brand">*</span>
-                <input name="lastName" defaultValue={prefill?.lastName} required autoComplete="family-name" className={field} />
+              <label className="block text-sm font-semibold text-foreground">Last name
+                <input name="lastName" defaultValue={prefill?.lastName} autoComplete="family-name" className={field} />
               </label>
               <label className="block text-sm font-semibold text-foreground">Email<span className="text-brand">*</span>
                 <input name="email" defaultValue={prefill?.email} type="email" required autoComplete="email" inputMode="email" className={field} />

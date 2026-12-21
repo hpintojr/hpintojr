@@ -33,22 +33,19 @@ export function answerLines(p: Applicant, a: Answers, r: Assessment) {
   return [
     ["Result", `${RESULT_LABEL[r.result]} (fit score ${r.score}/100)`],
     ["Why", r.reasons.join("; ")],
-    ["Name", `${p.firstName} ${p.lastName}`],
+    ["Name", `${p.firstName} ${p.lastName}`.trim()],
     ["Email", p.email],
     ["Mobile", p.phone],
     ["Company", p.company],
     ["Website", p.website],
     ["Role", a.role],
     ["Team size", a.teamSize],
-    ["Annual revenue", a.revenue],
     ["Wants help with", a.focus.join(", ")],
     ["Bottleneck", a.bottleneck],
     ["Hours lost per week", a.hoursLost],
-    ["Where they are with AI", a.aiStage],
     ["Start", a.timeline],
     ["Budget", a.budget],
     ["Decision maker", a.decisionMaker],
-    ["A win looks like", a.goal],
     ["Heard about Hamilton", a.heardFrom],
     ["SMS consent", [p.smsTransactional && "appointment texts", p.smsMarketing && "marketing texts"].filter(Boolean).join(", ") || "none"],
   ].filter(([, v]) => v) as [string, string][];
@@ -64,7 +61,7 @@ export async function saveApplication(p: Applicant, a: Answers, r: Assessment, s
   ];
   const contact = await crm.createContact({
     firstName: p.firstName,
-    lastName: p.lastName,
+    ...(p.lastName ? { lastName: p.lastName } : {}),
     email: p.email,
     phone: p.phone,
     ...(p.company ? { company: p.company } : {}),
@@ -73,15 +70,12 @@ export async function saveApplication(p: Applicant, a: Answers, r: Assessment, s
     customFields: {
       sc_role: a.role,
       sc_team_size: a.teamSize,
-      sc_revenue: a.revenue,
       sc_focus: a.focus.join(", "),
       sc_bottleneck: a.bottleneck,
       sc_hours_lost: a.hoursLost,
-      sc_ai_stage: a.aiStage,
       sc_timeline: a.timeline,
       sc_budget: a.budget,
       sc_decision_maker: a.decisionMaker,
-      ...(a.goal ? { sc_goal: a.goal } : {}),
       sc_score: r.score,
       sc_result: RESULT_LABEL[r.result],
       sc_reasons: r.reasons.join("; "),
@@ -101,7 +95,7 @@ export async function saveApplication(p: Applicant, a: Answers, r: Assessment, s
       pipelineId: PIPELINE_ID,
       stageId: NEW_LEAD_STAGE_ID,
       contactId: contact.id,
-      name: `${p.firstName} ${p.lastName}${p.company ? ` (${p.company})` : ""}: ${r.result === "qualified" ? "Strategy Call" : "Mercury CRM"}`,
+      name: `${`${p.firstName} ${p.lastName}`.trim()}${p.company ? ` (${p.company})` : ""}: ${r.result === "qualified" ? "Strategy Call" : "Mercury CRM"}`,
       source,
       tags: [APPLIED_TAG, RESULT_TAG[r.result]],
     };
@@ -123,7 +117,7 @@ export async function saveApplication(p: Applicant, a: Answers, r: Assessment, s
   }
 
   // Alert Hamilton. A failed alert never fails the application: the CRM already has it.
-  const subject = `Strategy Call application: ${p.firstName} ${p.lastName} — ${RESULT_LABEL[r.result]} (${r.score}/100)`;
+  const subject = `Strategy Call application: ${`${p.firstName} ${p.lastName}`.trim()} · ${RESULT_LABEL[r.result]} (${r.score}/100)`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0f172a"><p><strong>${esc(subject)}</strong></p><table cellpadding="6" style="border-collapse:collapse">${lines
     .map(([k, v]) => `<tr><td style="vertical-align:top;color:#475569;white-space:nowrap">${esc(k)}</td><td>${esc(v)}</td></tr>`)
     .join("")}</table><p style="color:#475569">Saved to the Hamilton Pinto CRM sub-account. Qualified applicants were shown your 1:1 calendar.</p></div>`;

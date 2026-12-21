@@ -30,7 +30,7 @@ async function Form() {
 }
 
 const fit = [
-  "You own or lead a business with a team, usually 10 to 100 people.",
+  "You own or lead a business with a team of 2 or more.",
   "One bottleneck is costing real hours or missed revenue every week.",
   "The person who signs off will be on the call.",
   "You want a working system installed, not another AI course.",

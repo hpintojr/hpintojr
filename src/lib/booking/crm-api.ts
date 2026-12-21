@@ -243,7 +243,7 @@ export async function sendContactEmail(o: { contactId: string; to: string; subje
  */
 export async function createContact(body: {
   firstName: string;
-  lastName: string;
+  lastName?: string;
   email: string;
   phone?: string;
   company?: string;

@@ -39,7 +39,7 @@ export async function POST(req: Request) {
   const lastName = str(b.lastName, 60);
   const email = str(b.email, 120).toLowerCase();
   const phone = str(b.phone, 30);
-  if (!firstName || !lastName) return NextResponse.json({ ok: false, error: "Please enter your name." }, { status: 400 });
+  if (!firstName) return NextResponse.json({ ok: false, error: "Please enter your first name." }, { status: 400 });
   if (!EMAIL.test(email)) return NextResponse.json({ ok: false, error: "Please enter a valid email." }, { status: 400 });
   if (phone.replace(/\D/g, "").length < 10) return NextResponse.json({ ok: false, error: "Please enter a valid mobile number." }, { status: 400 });
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import BookingWidget, { type BookingPrefill } from "@/components/booking/BookingWidget";
 import { track } from "@/lib/track";
 import {
-  AI_STAGE, BOTTLENECK_MIN, BUDGET, DECISION_MAKER, FOCUS, HEARD_FROM, HOURS_LOST, REVENUE, ROLE, TEAM_SIZE, TIMELINE,
+  BUDGET, DECISION_MAKER, FOCUS, HEARD_FROM, HOURS_LOST, ROLE, TEAM_SIZE, TIMELINE, bottleneckOk,
   type Result,
 } from "@/lib/strategy-call/questions";
 
@@ -14,7 +14,7 @@ const legend = "text-[15px] font-semibold text-foreground";
 
 type Draft = Record<string, string | string[] | boolean>;
 
-const STEPS = ["About you", "The bottleneck", "Readiness", "Your details"] as const;
+const STEPS = ["About you", "The problem", "Readiness", "Your details"] as const;
 
 function Choice({ name, options, value, onChange, multiple = false, label, required = true }: {
   name: string;
@@ -99,13 +99,11 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
     if (i === 0) {
       if (!s("role")) return "Please choose what best describes you.";
       if (!s("teamSize")) return "Please choose your team size.";
-      if (!s("revenue")) return "Please choose your annual revenue.";
     }
     if (i === 1) {
       if (!Array.isArray(d.focus) || !d.focus.length) return "Please choose at least one area you want help with.";
-      if (s("bottleneck").trim().length < BOTTLENECK_MIN) return "Please describe the bottleneck in a sentence or two.";
+      if (!bottleneckOk(s("bottleneck"))) return "Please describe the bottleneck in a sentence or two (at least 20 characters).";
       if (!s("hoursLost")) return "Please choose how many hours it costs each week.";
-      if (!s("aiStage")) return "Please choose where you are with AI today.";
     }
     if (i === 2) {
       if (!s("timeline")) return "Please choose when you want to start.";
@@ -144,9 +142,9 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
           smsMarketing: f.get("smsMarketing") === "on",
           utm,
           answers: {
-            role: s("role"), teamSize: s("teamSize"), revenue: s("revenue"), focus: d.focus ?? [], bottleneck: s("bottleneck"),
-            hoursLost: s("hoursLost"), aiStage: s("aiStage"), timeline: s("timeline"), budget: s("budget"),
-            decisionMaker: s("decisionMaker"), goal: s("goal"), heardFrom: s("heardFrom"),
+            role: s("role"), teamSize: s("teamSize"), focus: d.focus ?? [], bottleneck: s("bottleneck"),
+            hoursLost: s("hoursLost"), timeline: s("timeline"), budget: s("budget"),
+            decisionMaker: s("decisionMaker"), heardFrom: s("heardFrom"),
           },
         }),
       });
@@ -242,7 +240,6 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
           <>
             <Choice name="role" label="Which best describes you?" options={ROLE} value={s("role")} onChange={set("role")} />
             <Choice name="teamSize" label="How many people are on your team?" options={TEAM_SIZE} value={s("teamSize")} onChange={set("teamSize")} />
-            <Choice name="revenue" label="What is your company's annual revenue?" options={REVENUE} value={s("revenue")} onChange={set("revenue")} />
           </>
         )}
 
@@ -260,7 +257,6 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
               />
             </label>
             <Choice name="hoursLost" label="Roughly how many hours a week does it cost your team?" options={HOURS_LOST} value={s("hoursLost")} onChange={set("hoursLost")} />
-            <Choice name="aiStage" label="Where are you with AI today?" options={AI_STAGE} value={s("aiStage")} onChange={set("aiStage")} />
           </>
         )}
 
@@ -270,11 +266,7 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
             <Choice name="budget" label="What budget have you set aside to fix this?" options={BUDGET} value={s("budget")} onChange={set("budget")} />
             <Choice name="decisionMaker" label="Will everyone who makes the decision be on the call?" options={DECISION_MAKER} value={s("decisionMaker")} onChange={set("decisionMaker")} />
             <label className="block">
-              <span className={legend}>What would make this call a win for you?</span>
-              <textarea rows={3} value={s("goal")} onChange={(e) => set("goal")(e.target.value)} className={field} />
-            </label>
-            <label className="block">
-              <span className={legend}>How did you hear about Hamilton?</span>
+              <span className={legend}>How did you hear about Hamilton? <span className="text-sm font-normal text-muted-foreground">Optional</span></span>
               <select value={s("heardFrom")} onChange={(e) => set("heardFrom")(e.target.value)} className={field}>
                 <option value="">Choose one</option>
                 {HEARD_FROM.map((o) => <option key={o}>{o}</option>)}
@@ -290,8 +282,8 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
               <label className="block text-sm font-semibold text-foreground">First name<span className="text-brand">*</span>
                 <input name="firstName" required autoComplete="given-name" defaultValue={prefill.firstName} className={field} />
               </label>
-              <label className="block text-sm font-semibold text-foreground">Last name<span className="text-brand">*</span>
-                <input name="lastName" required autoComplete="family-name" defaultValue={prefill.lastName} className={field} />
+              <label className="block text-sm font-semibold text-foreground">Last name
+                <input name="lastName" autoComplete="family-name" defaultValue={prefill.lastName} className={field} />
               </label>
               <label className="block text-sm font-semibold text-foreground">Best email<span className="text-brand">*</span>
                 <input name="email" type="email" required autoComplete="email" inputMode="email" defaultValue={prefill.email} className={field} />

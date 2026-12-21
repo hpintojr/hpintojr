@@ -37,7 +37,7 @@ export async function POST(req: Request) {
   const email = str(b.email, 120).toLowerCase();
   const phone = str(b.phone, 30);
   const start = str(b.start, 40);
-  if (!firstName || !lastName) return NextResponse.json({ ok: false, error: "Please enter your name." }, { status: 400 });
+  if (!firstName) return NextResponse.json({ ok: false, error: "Please enter your first name." }, { status: 400 });
   if (!EMAIL.test(email)) return NextResponse.json({ ok: false, error: "Please enter a valid email." }, { status: 400 });
   if (phone.replace(/\D/g, "").length < 10) return NextResponse.json({ ok: false, error: "Please enter a valid phone number." }, { status: 400 });
   if (!start || Number.isNaN(new Date(start).getTime()) || new Date(start).getTime() < Date.now()) {

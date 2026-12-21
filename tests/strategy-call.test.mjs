@@ -13,13 +13,11 @@ const { parseAnswers, assess } = exports;
 const base = {
   role: 'Founder, CEO or owner',
   teamSize: '10 to 49',
-  revenue: '$1M to $5M',
   focus: ['Missed calls, booking and follow-up'],
   bottleneck: 'We miss calls after 5 PM and leads go cold.',
   hoursLost: '10 to 20',
-  aiStage: 'Using tools, no real system',
   timeline: 'Within 30 days',
-  budget: '$10K to $25K',
+  budget: '$5K to $10K',
   decisionMaker: 'I make the decision',
 };
 const run = (over = {}) => {
@@ -28,16 +26,26 @@ const run = (over = {}) => {
   return assess(p.answers);
 };
 
-test('rejects missing or made-up answers', () => {
+test('rejects missing, made-up or junk answers', () => {
   assert.equal(parseAnswers({ ...base, role: 'CEO of Earth' }).ok, false);
-  assert.equal(parseAnswers({ ...base, bottleneck: 'help' }).ok, false);
+  assert.equal(parseAnswers({ ...base, bottleneck: 'help us please' }).ok, false);
+  assert.equal(parseAnswers({ ...base, bottleneck: 'asdfghjkl qwrtzxcvbnm sdfghjklqwe' }).ok, false);
+  assert.equal(parseAnswers({ ...base, bottleneck: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }).ok, false);
+  assert.equal(parseAnswers({ ...base, bottleneck: 'asdf asdf asdf asdf asdf' }).ok, false);
+  assert.equal(parseAnswers({ ...base, bottleneck: 'test test test test test' }).ok, false);
   assert.equal(parseAnswers({ ...base, focus: [] }).ok, false);
+  assert.equal(parseAnswers({ ...base, budget: '$25K or more' }).ok, false);
 });
 
-test('founder with a team, budget and a start date qualifies', () => {
+test('founder with a small team, a sprint budget and a start date qualifies', () => {
   const r = run();
   assert.equal(r.result, 'qualified');
   assert.ok(r.score >= 60 && r.score <= 100, String(r.score));
+  assert.equal(run({ teamSize: '2 to 9', budget: '$2,500 to $5K' }).result, 'qualified');
+});
+
+test("Hamilton's test case (just me, big budget, someone else decides) does not see the calendar", () => {
+  assert.equal(run({ teamSize: 'Just me', budget: '$10K or more', decisionMaker: "No, I'd bring it to someone else" }).result, 'nurture');
 });
 
 test('an employee who brings the decision makers qualifies; one who does not is nurtured', () => {
@@ -45,20 +53,18 @@ test('an employee who brings the decision makers qualifies; one who does not is 
   assert.equal(run({ role: 'Employee exploring AI for my company', decisionMaker: "No, I'd bring it to someone else" }).result, 'nurture');
 });
 
-test('hard disqualifiers never see the calendar', () => {
-  assert.equal(run({ role: 'Student, job seeker or just learning' }).result, 'not_fit');
+test('students, free-only and just-researching never see the calendar', () => {
+  assert.equal(run({ role: 'Student, job seeker or just learning', budget: '$10K or more' }).result, 'not_fit');
   assert.equal(run({ budget: 'Looking for free resources for now' }).result, 'not_fit');
-});
-
-test('wrong moment goes to nurture', () => {
   assert.equal(run({ timeline: 'Just researching for now' }).result, 'nurture');
-  assert.equal(run({ revenue: 'Pre-revenue' }).result, 'nurture');
-  assert.equal(run({ budget: 'Under $5K', focus: ['Reporting, P&L or dashboards'] }).result, 'nurture');
+  assert.equal(run({ budget: 'Under $2,500', focus: ['Reporting, P&L or dashboards'] }).result, 'nurture');
+  assert.equal(run({ hoursLost: 'Under 5', focus: ['Reporting, P&L or dashboards'] }).result, 'nurture');
 });
 
-test('agency owners and small front-desk teams go to Mercury CRM unless they bring a consulting budget', () => {
-  assert.equal(run({ role: 'Agency owner', budget: '$5K to $10K' }).result, 'mercury');
-  assert.equal(run({ role: 'Agency owner', budget: '$25K or more' }).result, 'qualified');
-  assert.equal(run({ teamSize: '2 to 9', budget: 'Under $5K' }).result, 'mercury');
-  assert.equal(run({ teamSize: '2 to 9', focus: ['Training my team to use AI'] }).result, 'nurture');
+test('agency owners under $5K and solo front-desk owners go to Mercury CRM', () => {
+  assert.equal(run({ role: 'Agency owner', budget: '$2,500 to $5K' }).result, 'mercury');
+  assert.equal(run({ role: 'Agency owner', budget: '$10K or more' }).result, 'qualified');
+  assert.equal(run({ teamSize: 'Just me' }).result, 'mercury');
+  assert.equal(run({ budget: 'Under $2,500' }).result, 'mercury');
+  assert.equal(run({ teamSize: 'Just me', focus: ['Training my team to use AI'] }).result, 'nurture');
 });
