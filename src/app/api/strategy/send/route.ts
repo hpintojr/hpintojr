@@ -2,7 +2,7 @@ import { connection, NextResponse } from "next/server";
 import { crmConfigured } from "@/lib/booking/crm-api";
 import { sendStrategyEmails } from "@/lib/strategy/send";
 
-export const maxDuration = 60;
+export const maxDuration = 300; // a cohort-wide reminder takes about two minutes
 
 /**
  * GET /api/strategy/send: sends Strategy Session confirmations and reminders that are due.
