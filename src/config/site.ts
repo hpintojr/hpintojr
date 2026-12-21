@@ -91,8 +91,8 @@ export const site = {
         "Technology advisory for a nano-graphene AAC building-systems company: commerce platform, integrations, and go-to-market systems.",
     },
     {
-      name: "Advantage First Financial",
-      url: "https://www.advantagefirst.com",
+      name: "Free and Clear",
+      url: "https://www.freeclearfinance.com/",
       role: "Marketing",
       category: "Financial Services",
       image: "/ventures/advantage-first-financial.jpg",

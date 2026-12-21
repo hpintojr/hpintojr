@@ -68,8 +68,8 @@ export function personJsonLd() {
       },
       {
         "@type": "Organization",
-        name: "Advantage First Financial",
-        url: "https://www.advantagefirst.com",
+        name: "Free and Clear",
+        url: "https://www.freeclearfinance.com/",
       },
     ],
     knowsAbout: [
