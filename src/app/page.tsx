@@ -103,8 +103,13 @@ export default function Home() {
       <section aria-labelledby="cta" className="section-space">
         <Container>
           <div className="contact-banner">
-            <div><p className="contact-eyebrow">Let&apos;s work together</p><h2 id="cta">What&apos;s your<br /><em>next move?</em></h2></div>
-            <div className="contact-banner-copy"><p>For advisory engagements, project work, or a fresh perspective on your business, start a conversation.</p><ButtonLink href="/contact" variant="outline">Get in touch</ButtonLink></div>
+            <p className="contact-eyebrow">Let&apos;s work together</p>
+            <h2 id="cta">What&apos;s your <em>next move?</em></h2>
+            <p className="contact-banner-copy">
+              Tell me where your business is getting stuck. I&apos;ll help you decide
+              what to simplify, what to automate, and where to start.
+            </p>
+            <ButtonLink href="/contact" variant="outline">Start a conversation</ButtonLink>
           </div>
         </Container>
       </section>
