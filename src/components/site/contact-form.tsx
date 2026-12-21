@@ -36,12 +36,14 @@ function FieldError({ id, text }: { id: string; text?: string }) {
 
 export function ContactForm({
   defaultTopic = "Consulting",
+  services,
   page,
   companyLabel = "Company",
   messagePlaceholder = "What are you working on, and how can I help?",
   className,
 }: {
   defaultTopic?: Topic;
+  services?: string[];
   page: string;
   companyLabel?: string;
   messagePlaceholder?: string;
@@ -54,7 +56,7 @@ export function ContactForm({
 
   if (state.status === "success") {
     return (
-      <div className={cn("rounded-2xl border bg-card p-8 text-center", className)}>
+      <div className={cn("site-panel rounded-xl border bg-card p-8 text-center", className)}>
         <CheckCircle2 className="mx-auto size-10 text-brand" />
         <p className="mt-4 text-lg font-semibold">Message sent</p>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -70,7 +72,7 @@ export function ContactForm({
     <form
       action={action}
       noValidate
-      className={cn("rounded-2xl border bg-card p-6 shadow-xs sm:p-8", className)}
+      className={cn("site-panel rounded-xl border bg-card p-6 sm:p-8", className)}
     >
       <input type="hidden" name="page" value={page} />
       <div className="hidden" aria-hidden="true">
@@ -131,14 +133,18 @@ export function ContactForm({
           />
         </div>
         <div className="sm:col-span-2">
-          <Label htmlFor={`${page}-topic`}>What&apos;s this about?</Label>
+          <Label htmlFor={`${page}-topic`}>
+            {services ? "Which service interests you?" : "What’s this about?"}
+          </Label>
+          {services && <input type="hidden" name="topic" value={defaultTopic} />}
           <select
             id={`${page}-topic`}
-            name="topic"
-            defaultValue={defaultTopic}
+            name={services ? "service" : "topic"}
+            defaultValue={services ? "" : defaultTopic}
             className={inputClass}
           >
-            {topicOptions.map((t) => (
+            {services && <option value="">I’m not sure yet</option>}
+            {(services ?? topicOptions).map((t) => (
               <option key={t}>{t}</option>
             ))}
           </select>

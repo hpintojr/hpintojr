@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
-import {
-  CalendarCheck,
-  Compass,
-  Megaphone,
-  Palette,
-  PhoneCall,
-  Rocket,
-  Search,
-} from "lucide-react";
+import { ArrowDown, CalendarCheck, PhoneMissed, MessageSquareText, UserRoundCheck, Search, Rocket } from "lucide-react";
+import { services } from "@/content/consulting";
+import { InquiryLink } from "./inquiry-link";
 import { site } from "@/config/site";
 import { ButtonLink, Card, Container, Eyebrow } from "@/components/site/ui";
 import { ContactForm } from "@/components/site/contact-form";
 
-const title = `Consulting with ${site.name}`;
+const title = `AI Consulting with ${site.name}`;
 const description =
-  "Technology, marketing, and brand consulting for growing companies: software and platform decisions, go-to-market, creative direction, and CRM and AI phone systems.";
+  "AI consulting for business owners. Choose a practical first project, connect your systems, and train your team to use AI confidently.";
 
 export const metadata: Metadata = {
-  title: "Consulting",
+  title: "AI Consulting",
   description,
   alternates: { canonical: `${site.url}/consulting` },
   openGraph: {
@@ -30,44 +24,27 @@ export const metadata: Metadata = {
   },
 };
 
-const services = [
-  {
-    Icon: Compass,
-    title: "Technology advisory",
-    body: "Platform and software architecture decisions, vendor selection, and a build plan your team can execute.",
-  },
-  {
-    Icon: Megaphone,
-    title: "Marketing and growth",
-    body: "Go-to-market strategy, lead capture, and campaigns tied to the numbers that matter for your business.",
-  },
-  {
-    Icon: Palette,
-    title: "Brand and creative direction",
-    body: "Positioning, identity, and creative systems that keep your website, content, and sales material consistent.",
-  },
-  {
-    Icon: PhoneCall,
-    title: "CRM and AI phone systems",
-    body: "Pipelines, automations, and AI assistants that answer, book, and follow up, built on Mercury CRM.",
-  },
+const example = [
+  { Icon: PhoneMissed, title: "A customer calls after hours", body: "Your phone system captures the request." },
+  { Icon: MessageSquareText, title: "AI prepares the follow-up", body: "It summarizes the call and creates a task in your CRM." },
+  { Icon: UserRoundCheck, title: "Your team takes it from here", body: "A person reviews the details and sends the quote." },
 ];
 
 const steps = [
   {
     Icon: CalendarCheck,
     title: "Discovery call",
-    body: "A short call about where you are, where you want to be, and what is in the way.",
+    body: "Bring one task that slows your team down. We’ll walk through how you handle it today.",
   },
   {
     Icon: Search,
     title: "Proposal",
-    body: "A clear scope, timeline, and fee, as an advisory retainer or a defined project.",
+    body: "I’ll outline the work, timeline, fee, and how we’ll measure progress before you commit.",
   },
   {
     Icon: Rocket,
-    title: "Build and advise",
-    body: "Hands-on work with your team, with regular check-ins and measurable milestones.",
+    title: "Test and hand off",
+    body: "We’ll test the approach on real examples and document what your team can repeat.",
   },
 ];
 
@@ -91,56 +68,78 @@ export default function Consulting() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="border-b">
-        <Container className="py-16 sm:py-24">
-          <Eyebrow>Consulting</Eyebrow>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-            Technology, marketing, and brand, working as one plan.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            I help founders and growing companies make the technology
-            decisions, marketing moves, and brand choices that move the
-            business forward, drawing on work for enterprise clients and
-            Southern California businesses.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={bookHref}>Book a call</ButtonLink>
-            <ButtonLink href="/about" variant="outline">
-              About Hamilton
-            </ButtonLink>
+      <section className="home-hero">
+        <Container className="grid items-center gap-10 py-12 md:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-20">
+          <div>
+            <p className="hero-identity">AI consulting for business owners</p>
+            <h1 className="mt-5 text-[clamp(2.4rem,5vw,4.75rem)] leading-[1.04]">
+              What should you <em className="block text-brand">automate first?</em>
+            </h1>
+            <p className="mt-6 max-w-[48ch] leading-relaxed text-muted-foreground">
+              I’ll help you choose one task worth automating, connect the tools
+              you already use, and show your team where human judgment matters.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <ButtonLink href={bookHref}>Talk through a project</ButtonLink>
+              <a className="text-link" href="#services">Explore services <ArrowDown size={16} aria-hidden="true" /></a>
+            </div>
           </div>
+          <aside className="rounded-2xl bg-primary p-6 text-primary-foreground shadow-lg lg:p-9">
+            <p className="text-xs font-semibold tracking-[.16em] text-[#b4ccc3] uppercase">A workflow in practice</p>
+            <h2 className="mt-3 text-3xl">From missed call to quote</h2>
+            <ol className="mt-6 space-y-5">
+              {example.map(({ Icon, title, body }) => (
+                <li className="flex gap-4" key={title}>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-[#b4ccc3]">
+                    <Icon size={19} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-semibold">{title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-[#d0dad6]">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </aside>
         </Container>
       </section>
 
-      <section aria-labelledby="services" className="py-20">
+      <section aria-labelledby="services" className="section-space">
         <Container>
-          <h2 id="services" className="text-3xl font-bold tracking-tight">
-            How I can help
-          </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            {services.map(({ Icon, title, body }) => (
-              <Card key={title} className="p-6">
-                <span className="flex size-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                  <Icon className="size-5" />
-                </span>
-                <h3 className="mt-4 text-lg font-semibold tracking-tight">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {body}
-                </p>
-              </Card>
+          <div className="section-heading">
+            <div>
+              <Eyebrow>How I can help</Eyebrow>
+              <h2 id="services" className="text-balance">Choose your <em className="text-brand">starting point.</em></h2>
+            </div>
+            <p>We can work on one service or combine all three. If you’re unsure, bring your biggest bottleneck to our first call.</p>
+          </div>
+          <div className="service-grid">
+            {services.map(({ id, step, title, scope, deliverable, Visual }) => (
+              <article key={id} id={id} className="site-card service-card rounded-xl border bg-card target:ring-2 target:ring-brand">
+                <div className="service-visual" aria-hidden="true"><Visual /></div>
+                <div className="service-content">
+                  <span className="service-number">{step}</span>
+                  <h3>{title}</h3>
+                  <p>{scope}</p>
+                  <div className="service-detail"><strong className="block">What you get</strong>{deliverable}</div>
+                  <InquiryLink service={title} label={id} />
+                </div>
+              </article>
             ))}
           </div>
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            I also advise on technology, marketing, and creative direction when a project calls for it.
+            {" "}<a href="/about" className="font-semibold text-brand underline underline-offset-4">Meet Hamilton</a>
+          </p>
         </Container>
       </section>
 
       <section aria-labelledby="process" className="border-y bg-muted/30 py-20">
         <Container>
-          <h2 id="process" className="text-3xl font-bold tracking-tight">
+          <h2 id="process" className="text-4xl">
             How it works
           </h2>
-          <ol className="mt-10 grid gap-5 md:grid-cols-3">
+          <ol className="mt-10 grid gap-[22px] md:grid-cols-3">
             {steps.map(({ Icon, title, body }, i) => (
               <li key={title}>
                 <Card className="h-full p-6">
@@ -166,19 +165,22 @@ export default function Consulting() {
       <section
         id="consulting-form"
         aria-labelledby="start"
-        className="scroll-mt-20 py-20"
+        className="section-space"
       >
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 id="start" className="text-3xl font-bold tracking-tight">
+            <h2 id="start" className="text-4xl">
               Start a conversation
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Tell me a little about your company and what you need. I&apos;ll
-              reply with next steps and times for a discovery call.
+              What takes more time than it should? Tell me how your team handles it today. I’ll reply with next steps and times for a discovery call.
             </p>
           </div>
-          <ContactForm page="consulting" defaultTopic="Consulting" />
+          <ContactForm
+            page="consulting"
+            services={services.map((service) => service.title)}
+            messagePlaceholder="We spend too much time on…"
+          />
         </Container>
       </section>
     </>

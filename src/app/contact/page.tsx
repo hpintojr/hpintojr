@@ -51,7 +51,7 @@ export default function Contact() {
                   rel="noopener noreferrer me"
                   aria-label={l.label}
                   title={l.label}
-                  className="inline-flex size-12 items-center justify-center rounded-xl border bg-card text-foreground transition-colors hover:bg-muted"
+                  className="site-social inline-flex size-12 items-center justify-center rounded-xl border bg-card text-foreground transition-colors hover:bg-muted"
                 >
                   <SocialIcon label={l.label} className="size-6" />
                 </a>

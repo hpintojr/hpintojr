@@ -99,16 +99,16 @@ export default function Ugc() {
           <h2 id="formats" className="text-3xl font-bold tracking-tight">
             What I create
           </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
             {formats.map(({ Icon, title, body }) => (
-              <Card key={title} className="p-6">
-                <span className="flex size-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
+              <Card key={title} className="service-content">
+                <span className="flex shrink-0 size-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
                   <Icon className="size-5" />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold tracking-tight">
                   {title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mb-0!">
                   {body}
                 </p>
               </Card>
@@ -126,9 +126,9 @@ export default function Ugc() {
             <h2 id="brands" className="text-3xl font-bold tracking-tight">
               Brands and programs I represent
             </h2>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {ambassadorships.map((v) => (
-                <VentureCard key={v.name} venture={v} />
+            <div className="mt-10 grid gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
+              {ambassadorships.map((v, index) => (
+                <VentureCard key={v.name} venture={v} number={index + 1} />
               ))}
             </div>
           </Container>
