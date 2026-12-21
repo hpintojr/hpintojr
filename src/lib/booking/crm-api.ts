@@ -236,3 +236,49 @@ export async function sendContactEmail(o: { contactId: string; to: string; subje
     return { via: "transactional" as const };
   }
 }
+
+/**
+ * Creates a contact. When the email already exists the CRM merges into that contact instead
+ * (tags are unioned, empty fields are filled, custom fields are set), so this is an upsert by email.
+ */
+export async function createContact(body: {
+  firstName: string;
+  lastName?: string;
+  email: string;
+  phone?: string;
+  company?: string;
+  source?: string;
+  tags?: string[];
+  customFields?: Record<string, string | number | boolean>;
+}): Promise<Contact & { merged?: boolean }> {
+  return call("createContact", [{ method: "POST", path: `/contacts`, body }]);
+}
+
+export type Opportunity = { id: string; contactId: string; pipelineId: string; stageId: string; status?: string; tags?: string[] };
+
+/** Ensures one open deal for the contact on the pipeline: updates it if it exists, creates it otherwise */
+export async function upsertOpportunity(body: {
+  pipelineId: string;
+  stageId: string;
+  contactId: string;
+  name: string;
+  value?: number;
+  source?: string;
+  tags?: string[];
+}): Promise<Opportunity> {
+  return call("upsertOpportunity", [
+    { method: "POST", path: `/opportunities/upsert`, body },
+    { method: "PUT", path: `/opportunities/upsert`, body },
+  ]);
+}
+
+export async function listOpenOpportunities(contactId: string, pipelineId: string): Promise<Opportunity[]> {
+  const data = await call<Opportunity[]>("listOpportunities", [
+    { method: "GET", path: `/opportunities${q({ contactId, pipelineId, status: "open", limit: 20 })}` },
+  ]);
+  return Array.isArray(data) ? data : [];
+}
+
+export async function createOpportunity(body: Parameters<typeof upsertOpportunity>[0]): Promise<Opportunity> {
+  return call("createOpportunity", [{ method: "POST", path: `/opportunities`, body }]);
+}

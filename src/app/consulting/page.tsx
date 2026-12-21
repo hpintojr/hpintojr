@@ -80,7 +80,7 @@ export default function Consulting() {
               you already use, and show your team where human judgment matters.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <ButtonLink href={bookHref}>Talk through a project</ButtonLink>
+              <ButtonLink href={bookHref}>Request a strategy call</ButtonLink>
               <a className="text-link" href="#services">Explore services <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>
@@ -174,6 +174,11 @@ export default function Consulting() {
             </h2>
             <p className="mt-4 text-muted-foreground">
               What takes more time than it should? Tell me how your team handles it today. I’ll reply with next steps and times for a discovery call.
+            </p>
+            <p className="mt-4 text-muted-foreground">
+              Ready to talk now?{" "}
+              <a href="/strategy-call" className="font-semibold text-brand underline underline-offset-4">Apply for a 1:1 Strategy Call</a>{" "}
+              and pick a time if it&apos;s a fit.
             </p>
           </div>
           <ContactForm
