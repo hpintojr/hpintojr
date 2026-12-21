@@ -25,7 +25,7 @@ async function Booking() {
     <iframe
       title="Strategy session booking calendar"
       src={`${FALLBACK_EMBED}?embed=true`}
-      className="h-[760px] w-full rounded-xl border border-border bg-white"
+      className="site-panel h-[760px] w-full rounded-xl border border-border bg-white"
       referrerPolicy="no-referrer"
     />
   );

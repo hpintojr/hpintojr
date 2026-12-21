@@ -37,6 +37,8 @@ export async function submitLead(
   const rawPage = field(data, "page", 120);
   const page = ["contact", "consulting", "ugc"].includes(rawPage) ? rawPage : "contact";
 
+  const service = page === "consulting" ? field(data, "service", 60).replace(/[\r\n]/g, " ") : "";
+
   const fieldErrors: LeadState["fieldErrors"] = {};
   if (!name) fieldErrors.name = "Please enter your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
@@ -69,7 +71,7 @@ export async function submitLead(
     phone,
     company,
     topic,
-    message,
+    message: service ? `Service: ${service}\n\n${message}` : message,
     source: `hamiltonpinto.com/${page}`,
     page,
     tags,

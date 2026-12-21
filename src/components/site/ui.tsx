@@ -51,7 +51,7 @@ export function ButtonLink({
   return (
     <Link href={href} className={cn(buttonBase, styles)}>
       {children}
-      <ArrowRight className="size-4 opacity-60 transition-transform group-hover:translate-x-0.5" />
+      <ArrowRight className="size-4 opacity-60 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
     </Link>
   );
 }
@@ -73,7 +73,7 @@ export function ExternalLink({
       className="group inline-flex items-center gap-1 text-sm font-semibold text-foreground underline-offset-4 hover:underline"
     >
       {children}
-      <ArrowUpRight className="size-3.5 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      <ArrowUpRight className="size-3.5 opacity-60 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
     </a>
   );
 }
@@ -88,7 +88,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl border bg-card text-card-foreground",
+        "site-card rounded-xl border bg-card text-card-foreground",
         className,
       )}
     >
@@ -97,16 +97,6 @@ export function Card({
   );
 }
 
-export function Monogram({ className }: { className?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "inline-flex size-8 items-center justify-center rounded-lg bg-primary text-[13px] font-bold tracking-tight text-primary-foreground",
-        className,
-      )}
-    >
-      HP
-    </span>
-  );
+export function Monogram() {
+  return <span aria-hidden="true" className="footer-monogram" />;
 }

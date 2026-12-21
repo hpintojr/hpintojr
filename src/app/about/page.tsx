@@ -58,7 +58,7 @@ export default function About() {
             priority
             placeholder="blur"
             sizes="160px"
-            className="size-32 shrink-0 rounded-2xl border object-cover shadow-sm sm:size-40"
+            className="size-32 shrink-0 rounded-2xl border object-cover site-panel sm:size-40"
           />
         </div>
         <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
@@ -94,9 +94,9 @@ export default function About() {
           <h2 id="ventures" className="text-2xl font-bold tracking-tight">
             Ventures
           </h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            {site.ventures.filter((v) => !v.hideOnHome && !v.ugcOnly).map((v) => (
-              <VentureCard key={v.name} venture={v} />
+          <div className="mt-6 grid gap-[22px] sm:grid-cols-2">
+            {site.ventures.filter((v) => !v.hideOnHome && !v.ugcOnly).map((v, index) => (
+              <VentureCard key={v.name} venture={v} number={index + 1} />
             ))}
           </div>
         </section>
@@ -114,7 +114,7 @@ export default function About() {
                   rel="noopener noreferrer me"
                   aria-label={l.label}
                   title={l.label}
-                  className="inline-flex size-12 items-center justify-center rounded-xl border bg-card text-foreground transition-colors hover:bg-muted"
+                  className="site-social inline-flex size-12 items-center justify-center rounded-xl border bg-card text-foreground transition-colors hover:bg-muted"
                 >
                   <SocialIcon label={l.label} className="size-6" />
                 </a>

@@ -64,9 +64,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="site-footer mt-24 border-t">
           <Container className="flex flex-col items-start justify-between gap-6 py-10 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
-              <Monogram className="size-7 text-xs" />
+              <Monogram />
               <p className="text-sm text-muted-foreground">
-                &copy; 2026 {site.name} {site.location}.
+                &copy; 2026 {site.name} <span className="whitespace-nowrap">{site.location}.</span>
               </p>
             </div>
             <div className="flex flex-col items-start gap-4 sm:items-end">

@@ -63,3 +63,19 @@ test('legacy webhook remains supported and an unknown page cannot forge source a
   assert.equal((await submit({}, lead('untrusted-site'))).status, 'success');
   assert.equal(payload.source, 'hamiltonpinto.com/contact');
 });
+
+test('consulting service selection reaches the message without changing CRM routing', async () => {
+  let payload;
+  const submit = loadAction({ LEADS_WEBHOOK_URL: 'https://legacy.example.test/intake' }, async (_, req) => {
+    payload = JSON.parse(req.body);
+    return { ok: true };
+  });
+  const service = 'AI Training & Enablement';
+  const message = 'Help us review our customer replies.';
+  await submit({}, lead('consulting', { service, message }));
+  assert.equal(payload.topic, 'Consulting');
+  assert.equal(payload.message, `Service: ${service}\n\n${message}`);
+  await submit({}, lead('contact', { service, message }));
+  assert.equal(payload.message, message);
+  assert.equal((await submit({}, lead('consulting', { service, message: '' }))).status, 'error');
+});

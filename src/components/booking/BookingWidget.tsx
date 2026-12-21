@@ -106,7 +106,7 @@ export default function BookingWidget({ cal = "strategy", placement }: { cal?: "
   }
 
   return (
-    <div ref={boxRef} className="scroll-mt-24 overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+    <div ref={boxRef} className="scroll-mt-24 overflow-hidden rounded-xl border border-border bg-white site-panel">
       <div className="flex items-center gap-3 border-b border-border bg-primary px-5 py-4 text-white sm:px-6">
         <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10">
           <Icon name="calendar" className="h-5 w-5 text-white" />
