@@ -195,11 +195,16 @@ export async function updateContact(id: string, body: Record<string, unknown>) {
   ]);
 }
 
+/**
+ * Adds tags without removing any. PATCH /contacts/{id} with `tags` REPLACES the whole list, so the
+ * current tags are read first and the union is written back. (Dec 20, 2026: the old fallback sent
+ * only the new tags and wiped every other tag on the contact.)
+ */
 export async function addContactTags(id: string, tags: string[]) {
-  return call("addTags", [
-    { method: "POST", path: `/contacts/${id}/tags`, body: { tags } },
-    { method: "PATCH", path: `/contacts/${id}`, body: { tags } },
-  ]);
+  const current = (await getContact(id)).tags ?? [];
+  const merged = [...new Set([...current, ...tags])];
+  if (merged.length === current.length) return {};
+  return updateContact(id, { tags: merged });
 }
 
 type Note = { id: string; content?: string; body?: string };
