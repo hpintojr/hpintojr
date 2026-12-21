@@ -33,7 +33,7 @@ const facts = [
   {
     label: "Roles",
     value:
-      "Technology Advisor, American Colonial Capital; Technology Advisor, X-Beton; Founder, CEO and Developer, Benny & Penny (formerly Pinto Design Group); Founder, Mercury CRM; Marketing, Advantage First Financial; Pod 3 Leader, MasterClass Executive AI Labs",
+      "Technology Advisor, American Colonial Capital; Technology Advisor, X-Beton; Founder, CEO and Developer, Benny & Penny (formerly Pinto Design Group); Founder, Mercury CRM; Marketing, Free and Clear; Pod 3 Leader, MasterClass Executive AI Labs",
   },
 ];
 
