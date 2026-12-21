@@ -27,15 +27,20 @@ test("sprint prospect needs a senior role and 11 to 200 people", () => {
   assert.equal(isSprintProspect({ role: "Owner or Founder", companySize: "1 to 10" }), false);
 });
 
-const { COMPLETE_TAG, REQUESTS_START, THANKS_APPROVED, WAVES, dueWave, needsWave, peopleToAsk } = await import("../src/lib/member-profile/schedule.ts");
+const { COMPLETE_TAG, THANKS_APPROVED, WAVES, dueWave, needsWave, peopleToAsk } = await import("../src/lib/member-profile/schedule.ts");
 const { render, requests, thanks } = await import("../src/lib/member-profile/emails.ts");
 const START = "2027-01-05T10:00:00-08:00";
 const at = (hours) => Date.parse(START) + hours * 3600_000;
 
-test("no email is switched on without Hamilton's approval", () => {
-  assert.equal(THANKS_APPROVED, false);
-  assert.equal(REQUESTS_START, null);
-  assert.equal(dueWave(Date.now()), null);
+test("requests go out only on the dates Hamilton approved: Dec 29, 30 and 31 at 10 AM Pacific", () => {
+  assert.equal(THANKS_APPROVED, true);
+  assert.equal(dueWave(Date.parse("2026-12-28T10:30:00-08:00")), null);
+  assert.equal(dueWave(Date.parse("2026-12-29T09:59:00-08:00")), null);
+  assert.equal(dueWave(Date.parse("2026-12-29T10:00:00-08:00")).id, "request");
+  assert.equal(dueWave(Date.parse("2026-12-30T10:00:00-08:00")).id, "reminder1");
+  assert.equal(dueWave(Date.parse("2026-12-31T10:00:00-08:00")).id, "reminder2");
+  assert.equal(dueWave(Date.parse("2027-01-01T10:00:00-08:00")), null);
+  assert.equal(dueWave(Date.now(), null), null);
 });
 
 test("each request email has its own two-hour window, a day apart", () => {
