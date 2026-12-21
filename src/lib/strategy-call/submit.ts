@@ -21,7 +21,6 @@ export type Applicant = {
   lastName: string;
   email: string;
   phone: string;
-  company: string;
   website: string;
   smsTransactional: boolean;
   smsMarketing: boolean;
@@ -36,16 +35,19 @@ export function answerLines(p: Applicant, a: Answers, r: Assessment) {
     ["Name", `${p.firstName} ${p.lastName}`.trim()],
     ["Email", p.email],
     ["Mobile", p.phone],
-    ["Company", p.company],
+    ["Company", a.company],
     ["Website", p.website],
     ["Role", a.role],
-    ["Team size", a.teamSize],
-    ["Wants help with", a.focus.join(", ")],
-    ["Bottleneck", a.bottleneck],
-    ["Hours lost per week", a.hoursLost],
+    ["Industry", a.industry],
+    ["Company size", a.teamSize],
+    ["Anyone else on the team", a.hasTeam],
+    ["AI could help most with", a.focus],
+    ["Task to hand to AI", a.bottleneck],
+    ["Hours a week", a.hoursLost],
     ["Start", a.timeline],
     ["Budget", a.budget],
-    ["Decision maker", a.decisionMaker],
+    ["Who decides", a.decisionMaker],
+    ["Signer joins the call", a.signerJoins],
     ["Heard about Hamilton", a.heardFrom],
     ["SMS consent", [p.smsTransactional && "appointment texts", p.smsMarketing && "marketing texts"].filter(Boolean).join(", ") || "none"],
   ].filter(([, v]) => v) as [string, string][];
@@ -64,13 +66,14 @@ export async function saveApplication(p: Applicant, a: Answers, r: Assessment, s
     ...(p.lastName ? { lastName: p.lastName } : {}),
     email: p.email,
     phone: p.phone,
-    ...(p.company ? { company: p.company } : {}),
+    company: a.company,
     source,
     tags,
     customFields: {
       sc_role: a.role,
+      industry: a.industry,
       sc_team_size: a.teamSize,
-      sc_focus: a.focus.join(", "),
+      sc_focus: a.focus,
       sc_bottleneck: a.bottleneck,
       sc_hours_lost: a.hoursLost,
       sc_timeline: a.timeline,
@@ -82,6 +85,8 @@ export async function saveApplication(p: Applicant, a: Answers, r: Assessment, s
       sc_submitted_at: new Date().toISOString().slice(0, 10),
     },
   });
+  // A merge by email may keep an old company name, so set it explicitly (same as /member-profile)
+  await crm.updateContact(contact.id, { company: a.company }).catch((e) => console.warn("[strategy-call] company:", String(e)));
   // A merge may not union tags on every CRM release, so add them explicitly too
   await crm.addContactTags(contact.id, tags).catch((e) => console.warn("[strategy-call] tags:", String(e)));
 
@@ -95,7 +100,7 @@ export async function saveApplication(p: Applicant, a: Answers, r: Assessment, s
       pipelineId: PIPELINE_ID,
       stageId: NEW_LEAD_STAGE_ID,
       contactId: contact.id,
-      name: `${`${p.firstName} ${p.lastName}`.trim()}${p.company ? ` (${p.company})` : ""}: ${r.result === "qualified" ? "Strategy Call" : "Mercury CRM"}`,
+      name: `${`${p.firstName} ${p.lastName}`.trim()}${a.company ? ` (${a.company})` : ""}: ${r.result === "qualified" ? "Strategy Call" : "Mercury CRM"}`,
       source,
       tags: [APPLIED_TAG, RESULT_TAG[r.result]],
     };

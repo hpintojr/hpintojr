@@ -54,7 +54,6 @@ export async function POST(req: Request) {
     lastName,
     email,
     phone,
-    company: str(b.company, 120),
     website: str(b.site, 200),
     smsTransactional: b.smsTransactional === true,
     smsMarketing: b.smsMarketing === true,

@@ -36,7 +36,7 @@ export default function Home() {
                 while your team handles the custom quote.
               </p>
               <div className="hero-actions">
-                <ButtonLink href="/consulting">Explore consulting</ButtonLink>
+                <ButtonLink href="/strategy-call">Request a strategy call</ButtonLink>
                 <Link href="/masterclass#labs" className="text-link">
                   See my AI Labs <ArrowUpRight size={17} aria-hidden="true" />
                 </Link>

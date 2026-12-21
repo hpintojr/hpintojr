@@ -177,8 +177,8 @@ export default function Consulting() {
             </p>
             <p className="mt-4 text-muted-foreground">
               Ready to talk now?{" "}
-              <a href="/strategy-call" className="font-semibold text-brand underline underline-offset-4">Apply for a 1:1 Strategy Call</a>{" "}
-              and pick a time if it&apos;s a fit.
+              <a href="/strategy-call" className="font-semibold text-brand underline underline-offset-4">Request a strategy call</a>.
+              It takes about two minutes.
             </p>
           </div>
           <ContactForm
