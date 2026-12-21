@@ -9,7 +9,12 @@ import { SocialIcon, socialLinks } from "@/components/site/social-icons";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 } },
+  // Search-engine ownership tags, set in Vercel env vars (not needed when the domain is verified by DNS).
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
   title: {
     default: `${site.name} | ${site.title}`,
     template: `%s | ${site.name}`,
@@ -47,6 +52,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full">
       <body className="flex min-h-full flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${site.url}/#website`,
+              url: site.url,
+              name: site.name,
+              alternateName: ["Hamilton Pinto", "hamiltonpinto.com"],
+              inLanguage: "en-US",
+              publisher: { "@id": `${site.url}/#person` },
+              about: { "@id": `${site.url}/#person` },
+            }),
+          }}
+        />
         <a href="#main-content" className="skip-link">Skip to content</a>
         <header className="site-header sticky top-0 z-50 border-b">
           <Container className="header-inner flex items-center justify-between gap-4">

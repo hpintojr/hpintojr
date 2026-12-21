@@ -55,6 +55,7 @@ export function personJsonLd() {
       },
       {
         "@type": "Organization",
+        "@id": "https://getmercurycrm.com/#organization",
         name: "Mercury CRM",
         url: "https://getmercurycrm.com",
         sameAs: ["https://www.crunchbase.com/organization/mercury-call-desk"],

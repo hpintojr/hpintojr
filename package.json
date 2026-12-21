@@ -11,7 +11,8 @@
     "labs": "node scripts/mcx-ai-labs/build.mjs && node scripts/aeo/schema.mjs",
     "aeo": "node scripts/aeo/schema.mjs",
     "strategy": "node scripts/strategy/build.mjs",
-    "strategy:og": "node scripts/strategy/og.mjs"
+    "strategy:og": "node scripts/strategy/og.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
