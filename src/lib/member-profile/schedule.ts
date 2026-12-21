@@ -1,14 +1,13 @@
 /**
  * When the Member Profile emails go out, and to whom. No imports, so the tests can run it as is.
  *
- * NOTHING SENDS until Hamilton approves it:
- *  - THANKS_APPROVED turns on the thank-you a member gets after finishing the form.
- *  - REQUESTS_START is the first request email's send time, e.g. "2027-01-05T10:00:00-08:00".
- *    The two reminders follow at the same time on the next two days. Setting it also needs a cron line in
- *    vercel.json for /api/member-profile/send that covers each two-hour window (see /api/feedback/send).
+ * Approved by Hamilton on Dec 21, 2026: the thank-you, and requests on Dec 29, 30 and 31 at 10 AM Pacific.
+ *  - THANKS_APPROVED: the thank-you a member gets after finishing the form. false stops it.
+ *  - REQUESTS_START: the first request email's send time. The two reminders follow at the same time on the
+ *    next two days. null stops them all. To move it, change the /api/member-profile/send cron in vercel.json too.
  */
-export const THANKS_APPROVED: boolean = false;
-export const REQUESTS_START: string | null = null;
+export const THANKS_APPROVED: boolean = true;
+export const REQUESTS_START: string | null = "2026-12-29T10:00:00-08:00";
 
 export const COMPLETE_TAG = "profile-complete";
 export const PROSPECT_TAG = "sprint-prospect";
