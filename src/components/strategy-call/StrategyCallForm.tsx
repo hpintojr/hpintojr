@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import BookingWidget, { type BookingPrefill } from "@/components/booking/BookingWidget";
 import { track } from "@/lib/track";
 import {
-  BUDGET, DECISION_MAKER, FOCUS, HEARD_FROM, HOURS_LOST, ROLE, TEAM_SIZE, TIMELINE, bottleneckOk,
+  BUDGET, COMPANY_SIZE, DECISION_MAKER, FOCUS, HAS_TEAM, HEARD_FROM, HOURS_LOST, INDUSTRY, ROLE, SIGNER_JOINS, TIMELINE, bottleneckOk,
   type Result,
 } from "@/lib/strategy-call/questions";
 
@@ -14,7 +14,7 @@ const legend = "text-[15px] font-semibold text-foreground";
 
 type Draft = Record<string, string | string[] | boolean>;
 
-const STEPS = ["About you", "The problem", "Readiness", "Your details"] as const;
+const STEPS = ["About you", "The task", "Readiness", "Your details"] as const;
 
 function Choice({ name, options, value, onChange, multiple = false, label, required = true }: {
   name: string;
@@ -87,6 +87,9 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
     }
   };
   const s = (k: string) => (typeof d[k] === "string" ? (d[k] as string) : "");
+  // Follow-up questions shown only when needed (Notion plan, Dec 21, section 4)
+  const small = s("teamSize") === "1 to 10";
+  const shared = !!s("decisionMaker") && s("decisionMaker") !== "I decide";
 
   const firstRender = useRef(true);
   useEffect(() => {
@@ -97,18 +100,22 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
 
   function check(i: number): string | null {
     if (i === 0) {
-      if (!s("role")) return "Please choose what best describes you.";
-      if (!s("teamSize")) return "Please choose your team size.";
+      if (!s("company").trim()) return "Please enter your company name.";
+      if (!s("role")) return "Please choose your role.";
+      if (!s("industry")) return "Please choose your industry.";
+      if (!s("teamSize")) return "Please choose your company size.";
+      if (small && !s("hasTeam")) return "Please tell us whether anyone else works with you.";
     }
     if (i === 1) {
-      if (!Array.isArray(d.focus) || !d.focus.length) return "Please choose at least one area you want help with.";
-      if (!bottleneckOk(s("bottleneck"))) return "Please describe the bottleneck in a sentence or two (at least 20 characters).";
-      if (!s("hoursLost")) return "Please choose how many hours it costs each week.";
+      if (!s("focus")) return "Please choose where AI could help you most.";
+      if (!bottleneckOk(s("bottleneck"))) return "Please describe the task in a sentence or two (at least 20 characters).";
+      if (!s("hoursLost")) return "Please choose how many hours a week it takes.";
     }
     if (i === 2) {
       if (!s("timeline")) return "Please choose when you want to start.";
       if (!s("budget")) return "Please choose a budget range.";
-      if (!s("decisionMaker")) return "Please tell us who makes the decision.";
+      if (!s("decisionMaker")) return "Please tell us who decides on this investment.";
+      if (shared && !s("signerJoins")) return "Please tell us whether the person who signs off can join the call.";
     }
     return null;
   }
@@ -126,7 +133,7 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const get = (k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
-    const contact = { firstName: get("firstName"), lastName: get("lastName"), email: get("email"), phone: get("phone"), company: get("company"), site: get("site") };
+    const contact = { firstName: get("firstName"), lastName: get("lastName"), email: get("email"), phone: get("phone"), company: s("company").trim(), site: get("site") };
     setSending(true);
     setError(null);
     try {
@@ -142,9 +149,10 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
           smsMarketing: f.get("smsMarketing") === "on",
           utm,
           answers: {
-            role: s("role"), teamSize: s("teamSize"), focus: d.focus ?? [], bottleneck: s("bottleneck"),
+            company: s("company"), role: s("role"), industry: s("industry"), teamSize: s("teamSize"),
+            hasTeam: small ? s("hasTeam") : "", focus: s("focus"), bottleneck: s("bottleneck"),
             hoursLost: s("hoursLost"), timeline: s("timeline"), budget: s("budget"),
-            decisionMaker: s("decisionMaker"), heardFrom: s("heardFrom"),
+            decisionMaker: s("decisionMaker"), signerJoins: shared ? s("signerJoins") : "", heardFrom: s("heardFrom"),
           },
         }),
       });
@@ -171,8 +179,8 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">You&apos;re all set</p>
           <h2 className="mt-2 text-2xl font-bold">Pick a time that works for you.</h2>
           <p className="mt-2 text-muted-foreground">
-            Thanks, {prefill.firstName}. Your answers are saved, so we&apos;ll start the call on your bottleneck, not on introductions.
-            {s("decisionMaker") === "Yes, the decision makers will join" && " Please add the decision makers to the invite once it arrives."}
+            Thanks, {prefill.firstName}. Your answers are saved, so we&apos;ll start the call on your task, not on introductions.
+            {shared && " Please add the person who signs off to the invite once it arrives."}
           </p>
         </div>
         <div className="mt-6">
@@ -192,15 +200,15 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
     const copy: Record<Exclude<Result, "qualified">, { title: string; body: string }> = {
       mercury: {
         title: "Your answers are in.",
-        body: "Hamilton reads every application personally and will be in touch by email. Since missed calls and follow-up came up, take a look at Mercury CRM, the AI front desk he built to answer, book and follow up for you.",
+        body: "Hamilton reads every application personally and will be in touch by email. Since sales follow-up came up, take a look at Mercury CRM, the AI front desk he built to answer, book and follow up for you.",
       },
       nurture: {
         title: "Your answers are in.",
-        body: "Hamilton reads every application personally and will be in touch by email. In the meantime, join a free Monday Strategy Session and bring your bottleneck. We work on real problems live.",
+        body: "Hamilton reads every application personally and will be in touch by email. In the meantime, join a free Monday Strategy Session and bring your task. We work on real problems live.",
       },
       not_fit: {
         title: "Your answers are in.",
-        body: "Hamilton reads every application personally and will be in touch by email. In the meantime, join a free Monday Strategy Session and bring your bottleneck. We work on real problems live.",
+        body: "Hamilton reads every application personally and will be in touch by email. In the meantime, join a free Monday Strategy Session and bring your task. We work on real problems live.",
       },
     };
     const c = copy[result];
@@ -237,33 +245,50 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
       <form onSubmit={step < 3 ? next : submit} className="space-y-8 p-5 sm:p-6" noValidate={step < 3}>
         {step === 0 && (
           <>
-            <Choice name="role" label="Which best describes you?" options={ROLE} value={s("role")} onChange={set("role")} />
-            <Choice name="teamSize" label="How many people are on your team?" options={TEAM_SIZE} value={s("teamSize")} onChange={set("teamSize")} />
+            <label className="block">
+              <span className={legend}>Company name<span className="text-brand">*</span></span>
+              <input value={s("company")} onChange={(e) => set("company")(e.target.value)} autoComplete="organization" className={field} />
+            </label>
+            <Choice name="role" label="Your role" options={ROLE} value={s("role")} onChange={set("role")} />
+            <label className="block">
+              <span className={legend}>Industry<span className="text-brand">*</span></span>
+              <select value={s("industry")} onChange={(e) => set("industry")(e.target.value)} className={field}>
+                <option value="">Choose one</option>
+                {INDUSTRY.map((o) => <option key={o}>{o}</option>)}
+              </select>
+            </label>
+            <Choice name="teamSize" label="Company size" options={COMPANY_SIZE} value={s("teamSize")} onChange={set("teamSize")} />
+            {small && (
+              <Choice name="hasTeam" label="Does anyone else work in the business with you?" options={HAS_TEAM} value={s("hasTeam")} onChange={set("hasTeam")} />
+            )}
           </>
         )}
 
         {step === 1 && (
           <>
-            <Choice name="focus" label="Where do you want help?" options={FOCUS} value={d.focus as string[] | undefined} onChange={set("focus")} multiple />
+            <Choice name="focus" label="Where could AI help you most right now?" options={FOCUS} value={s("focus")} onChange={set("focus")} />
             <label className="block">
-              <span className={legend}>What is the one bottleneck costing you the most right now?<span className="text-brand">*</span></span>
+              <span className={legend}>Describe one task you&apos;d hand to AI tomorrow<span className="text-brand">*</span></span>
               <textarea
                 rows={3}
                 value={s("bottleneck")}
                 onChange={(e) => set("bottleneck")(e.target.value)}
-                placeholder="We miss calls after 5 PM and leads go cold before anyone follows up…"
+                placeholder="Every Monday someone spends half a day pulling numbers from three tools into one report…"
                 className={field}
               />
             </label>
-            <Choice name="hoursLost" label="Roughly how many hours a week does it cost your team?" options={HOURS_LOST} value={s("hoursLost")} onChange={set("hoursLost")} />
+            <Choice name="hoursLost" label="How many hours a week does this take your team?" options={HOURS_LOST} value={s("hoursLost")} onChange={set("hoursLost")} />
           </>
         )}
 
         {step === 2 && (
           <>
-            <Choice name="timeline" label="How soon do you want to start?" options={TIMELINE} value={s("timeline")} onChange={set("timeline")} />
-            <Choice name="budget" label="What budget have you set aside to fix this?" options={BUDGET} value={s("budget")} onChange={set("budget")} />
-            <Choice name="decisionMaker" label="Will everyone who makes the decision be on the call?" options={DECISION_MAKER} value={s("decisionMaker")} onChange={set("decisionMaker")} />
+            <Choice name="timeline" label="When do you want to start?" options={TIMELINE} value={s("timeline")} onChange={set("timeline")} />
+            <Choice name="budget" label="Budget set aside for this" options={BUDGET} value={s("budget")} onChange={set("budget")} />
+            <Choice name="decisionMaker" label="Who decides on this investment?" options={DECISION_MAKER} value={s("decisionMaker")} onChange={set("decisionMaker")} />
+            {shared && (
+              <Choice name="signerJoins" label="Can the person who signs off join the call?" options={SIGNER_JOINS} value={s("signerJoins")} onChange={set("signerJoins")} />
+            )}
             <label className="block">
               <span className={legend}>How did you hear about Hamilton? <span className="text-sm font-normal text-muted-foreground">Optional</span></span>
               <select value={s("heardFrom")} onChange={(e) => set("heardFrom")(e.target.value)} className={field}>
@@ -289,9 +314,6 @@ export default function StrategyCallForm({ bookingEnabled }: { bookingEnabled: b
               </label>
               <label className="block text-sm font-semibold text-foreground">Mobile<span className="text-brand">*</span>
                 <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" defaultValue={prefill.phone} className={field} />
-              </label>
-              <label className="block text-sm font-semibold text-foreground">Company
-                <input name="company" autoComplete="organization" defaultValue={prefill.company} className={field} />
               </label>
               <label className="block text-sm font-semibold text-foreground">Website
                 <input name="site" autoComplete="url" placeholder="example.com" defaultValue={prefill.site} className={field} />
