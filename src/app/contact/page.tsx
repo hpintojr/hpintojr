@@ -5,7 +5,6 @@ import { crmConfigured } from "@/lib/booking/crm-api";
 import StrategyCallForm from "@/components/strategy-call/StrategyCallForm";
 import { site } from "@/config/site";
 import { Container, Eyebrow } from "@/components/site/ui";
-import { ContactForm } from "@/components/site/contact-form";
 import { SocialIcon, socialLinks } from "@/components/site/social-icons";
 
 export const metadata: Metadata = {
@@ -46,7 +45,7 @@ export default function Contact() {
         </p>
         <p className="mt-4 text-muted-foreground">
           UGC, brand partnerships or press?{" "}
-          <a href="#message" className="font-semibold text-brand underline underline-offset-4">Send me a note</a> instead.
+          <a href="/message" className="font-semibold text-brand underline underline-offset-4">Send me a note</a> instead.
         </p>
         <section aria-labelledby="social" className="mt-10">
           <h2
@@ -73,17 +72,10 @@ export default function Contact() {
           </ul>
         </section>
       </div>
-      <div className="space-y-14">
+      <div>
         <Suspense fallback={<p className="text-sm text-muted-foreground">Loading the application…</p>}>
           <CallForm />
         </Suspense>
-        <section id="message" aria-labelledby="message-title" className="scroll-mt-24">
-          <h2 id="message-title" className="text-2xl font-bold tracking-tight">Something else?</h2>
-          <p className="mt-2 mb-6 text-muted-foreground">
-            UGC and brand partnerships, press, or a project you want a second opinion on. Send a note and I&apos;ll get back to you directly.
-          </p>
-          <ContactForm page="contact" />
-        </section>
       </div>
     </Container>
   );

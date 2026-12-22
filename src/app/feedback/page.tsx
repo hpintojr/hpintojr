@@ -37,8 +37,8 @@ export default function FeedbackPage({ searchParams }: { searchParams: Promise<{
           Three minutes, eight questions. Honest answers help most, including what didn&apos;t land. Your answers come straight to Hamilton.
         </p>
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-          A review is only shared on hamiltonpinto.com if you say yes below, and only the way you choose. To change your mind later, reply to the survey email or use the{" "}
-          <a href="/contact" className="font-semibold text-brand underline underline-offset-4">contact page</a>, and it comes down within 48 hours.
+          A review is only shared on hamiltonpinto.com if you say yes below, and only the way you choose. To change your mind later, reply to the survey email or{" "}
+          <a href="/message" className="font-semibold text-brand underline underline-offset-4">send me a note</a>, and it comes down within 48 hours.
         </p>
       </div>
       <div>
