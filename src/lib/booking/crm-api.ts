@@ -26,6 +26,15 @@ type Candidate = { method: Method; path: string; body?: unknown };
 
 const resolved = new Map<string, number>();
 
+/** The CRM limits bursts of calls. A 429 means it did nothing with the call, so wait and send it again. */
+async function patientFetch(url: string, init: RequestInit) {
+  for (let i = 1; ; i++) {
+    const res = await fetch(url, init);
+    if (res.status !== 429 || i > 3) return res;
+    await new Promise((r) => setTimeout(r, 3000 * i));
+  }
+}
+
 async function call<T = unknown>(op: string, candidates: Candidate[], envelope = false): Promise<T> {
   const key = process.env.CRM_BOOKING_API_KEY;
   if (!key) throw new CrmError(503, "CRM_BOOKING_API_KEY is not set");
@@ -33,7 +42,7 @@ async function call<T = unknown>(op: string, candidates: Candidate[], envelope =
   const order = [...candidates.slice(start), ...candidates.slice(0, start)];
   let last: CrmError | null = null;
   for (const c of order) {
-    const res = await fetch(`${BASE}${c.path}`, {
+    const res = await patientFetch(`${BASE}${c.path}`, {
       method: c.method,
       headers: {
         Authorization: `Bearer ${key}`,

@@ -26,23 +26,11 @@ const RUN_BUDGET = 200_000;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** The CRM limits bursts of calls, so wait and try again when it says so */
-async function patient<T>(fn: () => Promise<T>): Promise<T> {
-  for (let i = 0; ; i++) {
-    try {
-      return await fn();
-    } catch (err) {
-      if (!(err instanceof crm.CrmError) || err.status !== 429 || i >= 3) throw err;
-      await sleep(3000 * (i + 1));
-    }
-  }
-}
-
-const setTags = (id: string, tags: string[]) => patient(() => crm.updateContact(id, { tags: [...new Set(tags)] }));
+const setTags = (id: string, tags: string[]) => crm.updateContact(id, { tags: [...new Set(tags)] });
 
 async function tellHost(subject: string, line: string) {
   const html = `<p>${line.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`;
-  await patient(() => crm.sendEmail({ to: HOST_EMAIL, subject, html, text: line })).catch((err) =>
+  await crm.sendEmail({ to: HOST_EMAIL, subject, html, text: line }).catch((err) =>
     console.error("[strategy] host alert failed", String(err)),
   );
 }
@@ -59,7 +47,7 @@ async function sendOnce(c: crm.Contact, id: MailId, now: number) {
   await setTags(c.id, [...before, ...tagsFor(id, plan, now), ...thanked]);
   try {
     // Direct send: conversation emails wait in the CRM's background queue, which can stall
-    await patient(() => crm.sendEmail({ to: c.email!, ...render(id, session, c.firstName ?? "", thanked.length > 0) }));
+    await crm.sendEmail({ to: c.email!, ...render(id, session, c.firstName ?? "", thanked.length > 0) });
   } catch (err) {
     const giveUp = before.includes(plan.retry);
     await setTags(c.id, [...before, giveUp ? plan.failed : plan.retry]).catch(() => {});
@@ -87,7 +75,7 @@ async function adoptOldFormSignups(known: crm.Contact[]) {
   for (const id of new Set(await crm.listFormContactIds(OLD_FORM.id, OLD_FORM.since))) {
     if (have.has(id)) continue;
     try {
-      const c = await patient(() => crm.getContact(id));
+      const c = await crm.getContact(id);
       if (!(c.tags ?? []).includes(plan.registered)) await setTags(id, [...(c.tags ?? []), plan.registered, COHORT]);
       known.push({ ...c, tags: [...(c.tags ?? []), plan.registered, COHORT] });
     } catch (err) {
@@ -110,7 +98,7 @@ async function run(now: number) {
     if (Date.now() - began > RUN_BUDGET) break; // the next run carries on
     try {
       // Fresh copy, so an overlapping run can't double-send
-      const c = await patient(() => crm.getContact(row.id));
+      const c = await crm.getContact(row.id);
       const id = stopped(c) ? null : nextMail(c.tags ?? [], plan, now);
       if (!id) continue;
       await sendOnce(c, id, now);

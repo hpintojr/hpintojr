@@ -2,7 +2,8 @@ import { connection, NextResponse } from "next/server";
 import { crmConfigured } from "@/lib/booking/crm-api";
 import { sendProfileRequests } from "@/lib/member-profile/send";
 
-export const maxDuration = 60;
+// Long enough to wait out the CRM's rate limit without being cut off between recording a tag and sending
+export const maxDuration = 300;
 
 /**
  * GET /api/member-profile/send: sends the Member Profile request or reminder that is due (dates in

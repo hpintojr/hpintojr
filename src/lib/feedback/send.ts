@@ -19,6 +19,8 @@ const GROUP = "strategy-session-registered";
 const ONE_ON_ONE = "strategy-session";
 const DO_NOT_ASK = "feedback-do-not-ask";
 const MIN = 60_000;
+/** Stop early enough that a run is never cut off between recording a tag and sending */
+const RUN_BUDGET = 200_000;
 
 export const waves = [
   { id: "invite", tag: "feedback-sent-invite", at: Date.parse("2026-12-22T10:00:00-08:00"), windowMin: 120 },
@@ -43,7 +45,7 @@ export function blocked(c: Raw) {
 /**
  * Everyone tagged for the group or a 1:1, one email per person: some people have two records
  * (a typo'd or second address), so records with the same full name are merged and the one with
- * the most history (tags) is kept. Note: listContactsByTag returns up to 100 per tag.
+ * the most history (tags) is kept.
  */
 export async function audience() {
   const byId = new Map<string, Raw>();
@@ -75,7 +77,9 @@ async function run(now: number) {
     if (wave.id === "reminder" && (t.includes(RESPONDED_TAG) || !t.includes(waves[0].tag))) return false;
     return true;
   };
+  const began = Date.now();
   for (const row of await audience()) {
+    if (Date.now() - began > RUN_BUDGET) break; // the next run carries on
     if (!needs(row)) {
       report.skipped++;
       continue;
