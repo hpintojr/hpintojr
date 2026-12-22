@@ -16,6 +16,7 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { site } from "@/config/site";
 import type { Contact } from "@/lib/booking/crm-api";
+import { SIGNATURE_HEADER } from "@/lib/email-html";
 import { COMPANY_SIZE, FOCUS, INDUSTRY, ROLE } from "./questions";
 
 function secret() {
@@ -104,7 +105,7 @@ export function linkEmail(firstName: string, url: string, hours = linkHours()) {
   ];
   const after = "Didn't ask for this? You can ignore this email. Nothing changes unless you open the link and send the form.";
   const p = (t: string, style = "font-size:16px;line-height:1.6;color:#172b34;") => `<p style="margin:0 0 16px;${style}">${esc(t)}</p>`;
-  const html = `<div style="margin:0;padding:0;background:#faf9f6;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#faf9f6;"><tr><td align="center" style="padding:28px 12px;"><table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #dedfd8;border-radius:18px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;"><tr><td style="background:#172b34;padding:20px 32px;color:#ffffff;font-size:15px;font-weight:bold;letter-spacing:.3px;">Hamilton Pinto Jr.</td></tr><tr><td style="padding:32px 32px 8px;">${lines.map((l) => p(l)).join("")}<p style="margin:8px 0 24px;"><a href="${esc(url)}" style="display:inline-block;background:#e8b931;color:#172b34;font-weight:bold;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:10px;">Continue my application</a></p>${p("Hamilton")}</td></tr><tr><td style="padding:0 32px 28px;font-size:12px;line-height:1.5;color:#6b7280;">${esc(after)}<br>Hamilton Pinto Jr. · 231 E Alessandro Blvd Ste A-208, Riverside, CA 92508</td></tr></table></td></tr></table></div>`;
+  const html = `<div style="margin:0;padding:0;background:#faf9f6;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#faf9f6;"><tr><td align="center" style="padding:28px 12px;"><table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #dedfd8;border-radius:18px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;">${SIGNATURE_HEADER}<tr><td style="padding:32px 32px 8px;">${lines.map((l) => p(l)).join("")}<p style="margin:8px 0 24px;"><a href="${esc(url)}" style="display:inline-block;background:#e8b931;color:#172b34;font-weight:bold;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:10px;">Continue my application</a></p>${p("Hamilton")}</td></tr><tr><td style="padding:0 32px 28px;font-size:12px;line-height:1.5;color:#6b7280;">${esc(after)}<br>Hamilton Pinto Jr. · 231 E Alessandro Blvd Ste A-208, Riverside, CA 92508</td></tr></table></td></tr></table></div>`;
   const text = [...lines, `Continue my application: ${url}`, "Hamilton", after].join("\n\n");
   return { subject: "Your Strategy Call link", html, text };
 }
