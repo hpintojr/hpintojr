@@ -1,4 +1,6 @@
 /** Member Profile emails. Copy is from section 3 of the Dec 21, 2026 plan in Notion. */
+// Relative with .ts so the tests can load this file directly
+import { SIGNATURE_HEADER } from "../email-html.ts";
 import type { Wave } from "./schedule";
 
 export type ProfileEmail = { subject: string; preheader: string; paragraphs: string[]; button?: string };
@@ -54,7 +56,7 @@ export function render(mail: ProfileEmail, firstName: string, url: string) {
   const button = mail.button
     ? `<p style="margin:8px 0 24px;"><a href="${esc(url)}" style="display:inline-block;background:#e8b931;color:#172b34;font-weight:bold;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:10px;">${esc(mail.button)}</a></p>`
     : "";
-  const html = `<div style="margin:0;padding:0;background:#faf9f6;"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(mail.preheader)}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#faf9f6;"><tr><td align="center" style="padding:28px 12px;"><table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #dedfd8;border-radius:18px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;"><tr><td style="background:#172b34;padding:20px 32px;color:#ffffff;font-size:15px;font-weight:bold;letter-spacing:.3px;">Hamilton Pinto Jr.</td></tr><tr><td style="padding:32px 32px 8px;">${lines.map(p).join("")}${button}${p("Hamilton")}</td></tr><tr><td style="padding:0 32px 28px;font-size:12px;line-height:1.5;color:#6b7280;">${footer(mail).map(esc).join("<br>")}</td></tr></table></td></tr></table></div>`;
+  const html = `<div style="margin:0;padding:0;background:#faf9f6;"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(mail.preheader)}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#faf9f6;"><tr><td align="center" style="padding:28px 12px;"><table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #dedfd8;border-radius:18px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;">${SIGNATURE_HEADER}<tr><td style="padding:32px 32px 8px;">${lines.map(p).join("")}${button}${p("Hamilton")}</td></tr><tr><td style="padding:0 32px 28px;font-size:12px;line-height:1.5;color:#6b7280;">${footer(mail).map(esc).join("<br>")}</td></tr></table></td></tr></table></div>`;
   const text = [...lines, ...(mail.button ? [`${mail.button}: ${url}`] : []), "Hamilton", footer(mail).join("\n")].join("\n\n");
   return { subject: mail.subject, html, text };
 }

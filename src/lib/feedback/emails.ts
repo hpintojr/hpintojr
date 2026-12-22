@@ -1,4 +1,7 @@
 /** Feedback and Review survey emails. {{name}} and {{url}} are filled in per person by send.ts. */
+// Relative with .ts so the tests can load this file directly
+import { SIGNATURE_HEADER } from "../email-html.ts";
+
 export type SurveyEmail = { subject: string; preheader: string; paragraphs: string[]; button: string };
 
 export const groupInvite: SurveyEmail = {
@@ -51,7 +54,7 @@ export function render(mail: SurveyEmail, firstName: string, url: string) {
   const p = mail.paragraphs
     .map((t) => `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#172b34;">${t.split("{{name}}").join(name)}</p>`)
     .join("");
-  const html = `<div style="margin:0;padding:0;background:#faf9f6;"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(mail.preheader)}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#faf9f6;"><tr><td align="center" style="padding:28px 12px;"><table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #dedfd8;border-radius:18px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;"><tr><td style="background:#172b34;padding:20px 32px;color:#ffffff;font-size:15px;font-weight:bold;letter-spacing:.3px;">Hamilton Pinto Jr.</td></tr><tr><td style="padding:32px 32px 8px;">${p.replace(
+  const html = `<div style="margin:0;padding:0;background:#faf9f6;"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(mail.preheader)}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#faf9f6;"><tr><td align="center" style="padding:28px 12px;"><table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #dedfd8;border-radius:18px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;">${SIGNATURE_HEADER}<tr><td style="padding:32px 32px 8px;">${p.replace(
     /(<p[^>]*>Thank you,<br>Hamilton<\/p>)$/,
     `<p style="margin:8px 0 24px;"><a href="${href}" style="display:inline-block;background:#e8b931;color:#172b34;font-weight:bold;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:10px;">${esc(mail.button)}</a></p>$1`,
   )}</td></tr><tr><td style="padding:0 32px 28px;font-size:12px;line-height:1.5;color:#6b7280;">${FOOTER}</td></tr></table></td></tr></table></div>`;

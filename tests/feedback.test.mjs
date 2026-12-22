@@ -4,11 +4,12 @@ import { test } from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
 
-const load = (path) => {
-  const source = readFileSync(new URL(path, import.meta.url), 'utf8');
+const load = (path, base = import.meta.url) => {
+  const url = new URL(path, base);
+  const source = readFileSync(url, 'utf8');
   const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const exports = {};
-  vm.runInNewContext(compiled, { exports });
+  vm.runInNewContext(compiled, { exports, require: (id) => load(id, url) });
   return exports;
 };
 const { parseFeedback, mayPublish, DID_NOT_ATTEND } = load('../src/lib/feedback/questions.ts');

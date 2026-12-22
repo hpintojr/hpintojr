@@ -8,6 +8,7 @@
  * A few routes have more than one known spelling across CRM releases, so each call lists its
  * candidates and remembers the first one that is not a 404/405 for the life of the server.
  */
+import { asciiHtml } from "@/lib/email-html";
 
 const BASE = (process.env.CRM_BOOKING_API_URL ?? "https://neat-platypus-153.convex.site/api/v1").replace(/\/$/, "");
 
@@ -210,7 +211,7 @@ export async function listFormContactIds(formId: string, since: number): Promise
 
 /** Plain transactional email, not tied to a contact */
 export async function sendEmail(o: { to: string; subject: string; html: string; text: string }) {
-  await call("sendEmail", [{ method: "POST", path: `/emails/send`, body: { to: [o.to], subject: o.subject, bodyHtml: o.html, bodyText: o.text } }]);
+  await call("sendEmail", [{ method: "POST", path: `/emails/send`, body: { to: [o.to], subject: o.subject, bodyHtml: asciiHtml(o.html), bodyText: o.text } }]);
 }
 
 /** Exact email lookup. Returns null when nobody has that email. */
@@ -264,7 +265,7 @@ export async function sendContactEmail(o: { contactId: string; to: string; subje
     ]);
     const convId = conv?.id ?? conv?.conversationId ?? conv?.conversation?.id;
     if (!convId) throw new CrmError(500, "no conversation id");
-    const body = { channel: "email", toAddress: o.to, subject: o.subject, bodyText: o.text, bodyHtml: o.html, confirm: true };
+    const body = { channel: "email", toAddress: o.to, subject: o.subject, bodyText: o.text, bodyHtml: asciiHtml(o.html), confirm: true };
     await call("sendMessage", [
       { method: "POST", path: `/conversations/${convId}/messages`, body },
       { method: "POST", path: `/conversations/${convId}/send`, body },
@@ -272,7 +273,7 @@ export async function sendContactEmail(o: { contactId: string; to: string; subje
     return { via: "conversation" as const };
   } catch (err) {
     console.warn("[booking] conversation email failed, using transactional send:", String(err));
-    await call("sendEmail", [{ method: "POST", path: `/emails/send`, body: { to: [o.to], subject: o.subject, bodyHtml: o.html, bodyText: o.text } }]);
+    await call("sendEmail", [{ method: "POST", path: `/emails/send`, body: { to: [o.to], subject: o.subject, bodyHtml: asciiHtml(o.html), bodyText: o.text } }]);
     return { via: "transactional" as const };
   }
 }

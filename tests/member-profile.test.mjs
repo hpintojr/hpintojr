@@ -87,3 +87,15 @@ test("a profile from the QR code is labeled and tagged; unknown links are not", 
   for (const u of [undefined, null, "qr", {}, { medium: "sprint-prospect" }, { medium: ["qr"] }]) assert.deepEqual(profileSource(u), plain);
   assert.equal(profileSource({ medium: "qr", campaign: "<b>x</b>" }).source, "hamiltonpinto.com/member-profile (qr)");
 });
+
+const { asciiHtml } = await import("../src/lib/email-html.ts");
+
+test("emails carry the signature logo and reach Gmail as plain ASCII", () => {
+  for (const mail of [...Object.values(requests), thanks]) {
+    const html = asciiHtml(render(mail, "José 🎉", "https://hamiltonpinto.com/member-profile").html);
+    assert.match(html, /hamilton-signature-white\.png" alt="Hamilton Pinto Jr\."/);
+    assert.match(html, /&#183;/);
+    assert.doesNotMatch(html, /[^\x00-\x7F]/);
+  }
+  assert.equal(asciiHtml("José 🎉 · <b>"), "Jos&#233; &#127881; &#183; <b>");
+});
