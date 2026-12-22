@@ -4,7 +4,10 @@ import { services } from "@/content/consulting";
 import { InquiryLink } from "./inquiry-link";
 import { site } from "@/config/site";
 import { ButtonLink, Card, Container, Eyebrow } from "@/components/site/ui";
-import { ContactForm } from "@/components/site/contact-form";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { crmConfigured } from "@/lib/booking/crm-api";
+import StrategyCallForm from "@/components/strategy-call/StrategyCallForm";
 
 const title = `AI Consulting with ${site.name}`;
 const description =
@@ -48,7 +51,14 @@ const steps = [
   },
 ];
 
-const bookHref = site.bookingUrl ?? "#consulting-form";
+// The Strategy Call application is on this page (Dec 22, 2026), so the hero button scrolls to it
+const bookHref = "#consulting-form";
+
+async function CallForm() {
+  // Read CRM_BOOKING_API_KEY at request time, not build time (same as /strategy-call)
+  await connection();
+  return <StrategyCallForm bookingEnabled={crmConfigured()} />;
+}
 
 export default function Consulting() {
   const jsonLd = {
@@ -170,22 +180,19 @@ export default function Consulting() {
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <h2 id="start" className="text-4xl">
-              Start a conversation
+              Request a strategy call
             </h2>
             <p className="mt-4 text-muted-foreground">
-              What takes more time than it should? Tell me how your team handles it today. I’ll reply with next steps and times for a discovery call.
+              What&apos;s one task you&apos;d like to hand off to AI? Tell me how much time it takes and when you&apos;d like to tackle it, so we can spend the hour on it instead of introductions.
             </p>
             <p className="mt-4 text-muted-foreground">
-              Ready to talk now?{" "}
-              <a href="/strategy-call" className="font-semibold text-brand underline underline-offset-4">Request a strategy call</a>.
-              It takes about two minutes.
+              It takes about two minutes. Something else?{" "}
+              <a href="/message" className="font-semibold text-brand underline underline-offset-4">Send me a note</a>.
             </p>
           </div>
-          <ContactForm
-            page="consulting"
-            services={services.map((service) => service.title)}
-            messagePlaceholder="We spend too much time on…"
-          />
+          <Suspense fallback={<p className="text-sm text-muted-foreground">Loading the application…</p>}>
+            <CallForm />
+          </Suspense>
         </Container>
       </section>
     </>
