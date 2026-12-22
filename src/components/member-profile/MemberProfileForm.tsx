@@ -26,10 +26,12 @@ export default function MemberProfileForm() {
     setBusy(true);
     setError(null);
     try {
+      const params = new URLSearchParams(window.location.search);
+      const utm = { medium: params.get("utm_medium"), campaign: params.get("utm_campaign") };
       const res = await fetch("/api/member-profile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...v, website_hp: hp }),
+        body: JSON.stringify({ ...v, utm, website_hp: hp }),
       });
       const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !out.ok) throw new Error(out.error ?? "Something went wrong. Please try again.");
