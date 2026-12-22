@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COMPANY_SIZE, FOCUS, INDUSTRY, ROLE } from '../../src/lib/member-profile/questions.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -16,7 +17,6 @@ const data = JSON.parse(readFileSync(join(here, 'sessions.json'), 'utf8'));
 const BASE = data.basePath;
 const OUT = join(root, 'public', BASE.slice(1));
 const SITE = 'https://hamiltonpinto.com';
-const SULUS = 'https://crm.sulus.ai/f/';
 
 const esc = (s = '') => String(s).replace(/&(?!(#\d+|#x[0-9a-f]+|[a-z]+);)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sessions = [...data.sessions].sort((a, b) => b.slug.localeCompare(a.slug));
@@ -160,6 +160,23 @@ const EXTRA_CSS = `<style>
 @media (prefers-reduced-motion:reduce){.lu{transition:none}.lu:hover{transform:none}}
 </style>`;
 
+const FORM_CSS = `<style>
+.rf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:0}
+.rf label{display:block;font-size:14px;font-weight:600;color:var(--text)}
+.rf .full{grid-column:1/-1}
+.rf label i{font-style:normal;color:var(--brand)}
+.rf label small{font-weight:400;font-size:13px;color:var(--dim)}
+.rf input,.rf select{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 13px;font:inherit;font-size:16px;font-weight:400;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:10px}
+.rf input:focus,.rf select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.rf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rf .err{margin:0;padding:12px 14px;border-radius:10px;background:#fdf0ed;color:#a3321f;font-size:14.5px}
+.rf .err[hidden]{display:none}
+.rf .btn{width:100%;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:600}
+.rf .btn[disabled]{opacity:.6;cursor:default}
+.returning{margin:0 0 16px;padding:11px 14px;border-radius:12px;background:var(--accent);font-size:14.5px;line-height:1.5}
+@media (max-width:420px){.rf{grid-template-columns:1fr}}
+</style>`;
+
 function head(s, path, isNext) {
   const cl = clockLabels(s);
   const t = isNext ? `Strategy Session | ${s.shortDate}, ${cl.start} | Hamilton Pinto Jr.` : `Strategy Session | ${s.shortDate} (archived) | Hamilton Pinto Jr.`;
@@ -184,7 +201,7 @@ function head(s, path, isNext) {
 <meta name="twitter:image" content="${SITE}${BASE}/${s.ogImage || 'og.jpg'}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ama/ama.css">
-${EXTRA_CSS}
+${EXTRA_CSS}${isNext ? `\n${FORM_CSS}` : ''}
 </head>
 <body>`;
 }
@@ -217,7 +234,9 @@ const ICONS = {
 // Start/end clock labels come from the session's timeLabel, e.g. "10:00 AM PT" / "12:00 PM PT".
 function clockLabels(s) {
   const [a, b] = s.timeLabel.split(' to ');
-  return { start: `${a} PT`, end: b };
+  // "3:00 to 5:00 PM PT" starts at "3:00 PM". Archived pages keep the label they were published with.
+  const ampm = s.status === 'upcoming' && !/[AP]M/.test(a) ? ` ${b.match(/[AP]M/)[0]}` : '';
+  return { start: `${a}${ampm} PT`, end: b };
 }
 function hourLabel(iso) {
   return new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
@@ -321,18 +340,24 @@ function lineup(s) {
 </section>`;
 }
 
+// Posts to /api/strategy/register, which also works without JavaScript. Questions and options are the Member
+// Profile ones (src/lib/member-profile/questions.ts).
 function register(s) {
   const cl = clockLabels(s);
-  const form = SULUS + s.sulusFormId;
+  const input = (name, label, attrs, full = false) =>
+    `<label${full ? ' class="full"' : ''}>${label} <i aria-hidden="true">*</i><input name="${name}" required ${attrs}></label>`;
+  const select = (name, label, options) =>
+    `<label class="full">${label} <i aria-hidden="true">*</i><select name="${name}" required><option value="" selected disabled>Choose one</option>${options.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>`;
   return `
 <section class="band reg-wrap" id="register">
   <div class="wrap reg">
     <div class="reg-copy">
       <p class="eyebrow">Register</p>
-      <h2>Get the Google Meet link</h2>
-      <p>Register and the link is yours on the spot. It takes about 20 seconds. Joined us on a previous Monday? You're already in. Your Meet link is in your inbox, so there's no need to register again.</p>
+      <h2>What would you like AI to help with?</h2>
+      <p>Tell me a little about your work so I can choose examples that fit the room. Your Google Meet link is yours as soon as you register.</p>
+      <p>Joined us on a previous Monday? Your seat is already saved and the Meet link hasn't changed, so there's no need to register again.</p>
       <ol class="steps">
-        <li><strong>Register here.</strong> Name and email. Phone is optional.</li>
+        <li><strong>Register here.</strong> Your name, email and a few questions about your work. Phone is optional.</li>
         <li><strong>Save it to your calendar.</strong> The next screen and your confirmation email both have one-tap buttons for Apple, Google and Outlook.</li>
         <li><strong>Join at ${cl.start}.</strong> No waiting room. Click the link and you're in. We wrap at ${cl.end}.</li>
       </ol>
@@ -344,12 +369,41 @@ function register(s) {
         <strong>Reserve your seat</strong>
         <span class="seats">Open to all</span>
       </div>
-      <iframe class="form" title="Register for the ${esc(s.shortDate)} Strategy Session" src="${form}" loading="eager"></iframe>
+      <p class="returning">Already registered? <a href="/member-profile">Update your profile</a></p>
+      <form class="rf" id="reg-form" method="post" action="/api/strategy/register">
+        ${input('firstName', 'First name', 'maxlength="60" autocomplete="given-name"')}
+        ${input('lastName', 'Last name', 'maxlength="60" autocomplete="family-name"')}
+        ${input('email', 'Email', 'type="email" maxlength="120" autocomplete="email"', true)}
+        <label class="full">Phone <small>(optional)</small><input name="phone" type="tel" maxlength="25" autocomplete="tel"></label>
+        ${input('company', 'Company name', 'maxlength="120" autocomplete="organization"', true)}
+        ${select('role', 'Your role', ROLE)}
+        ${select('industry', 'Industry', INDUSTRY)}
+        ${select('companySize', 'Company size', COMPANY_SIZE)}
+        ${select('focus', 'Where could AI help you most right now?', FOCUS)}
+        <div class="hp" aria-hidden="true"><label>Website<input name="website_hp" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err full" id="reg-err" role="alert" hidden></p>
+        <button class="btn primary full" type="submit">Reserve my seat</button>
+      </form>
       <p class="fine center after">Your Meet link and calendar buttons appear as soon as you register.</p>
-      <p class="fine center">Form not loading? <a href="${form}" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
     </div>
   </div>
-</section>`;
+</section>
+<script>
+(function(){
+  var f=document.getElementById('reg-form'), err=document.getElementById('reg-err'), btn=f.querySelector('button');
+  if(!window.fetch||!window.FormData||!Object.fromEntries) return;
+  function idle(){btn.disabled=false; btn.textContent='Reserve my seat';}
+  window.addEventListener('pageshow',idle);
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); if(btn.disabled) return;
+    btn.disabled=true; btn.textContent='Saving your seat\u2026'; err.hidden=true;
+    fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
+      .then(function(r){return r.json().catch(function(){return {};});})
+      .then(function(o){ if(!o.ok) throw new Error(o.error||'We couldn\u2019t save your seat. Please try again.'); location.href=o.next; })
+      .catch(function(x){ idle(); err.textContent=x instanceof TypeError?'We couldn\u2019t reach the site. Check your connection and try again.':x.message; err.hidden=false; });
+  });
+})();
+</script>`;
 }
 
 function plan(s, isNext, alt) {

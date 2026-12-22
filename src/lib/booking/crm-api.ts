@@ -26,7 +26,7 @@ type Candidate = { method: Method; path: string; body?: unknown };
 
 const resolved = new Map<string, number>();
 
-async function call<T = unknown>(op: string, candidates: Candidate[]): Promise<T> {
+async function call<T = unknown>(op: string, candidates: Candidate[], envelope = false): Promise<T> {
   const key = process.env.CRM_BOOKING_API_KEY;
   if (!key) throw new CrmError(503, "CRM_BOOKING_API_KEY is not set");
   const start = resolved.get(op) ?? 0;
@@ -56,6 +56,7 @@ async function call<T = unknown>(op: string, candidates: Candidate[]): Promise<T
     resolved.set(op, candidates.indexOf(c));
     if (!text) return {} as T;
     const json = JSON.parse(text);
+    if (envelope) return json as T;
     return (json && typeof json === "object" && "data" in json ? json.data : json) as T;
   }
   throw last ?? new CrmError(500, `${op}: no route`);
@@ -154,9 +155,18 @@ export async function cancelAppointment(id: string, reason: string) {
 
 export type Contact = { id: string; email?: string | null; firstName?: string | null; lastName?: string | null; tags?: string[] };
 
+/** Everyone with a tag (the CRM returns 100 per page) */
 export async function listContactsByTag(tag: string): Promise<Contact[]> {
-  const data = await call<Contact[]>("listContacts", [{ method: "GET", path: `/contacts${q({ tags: tag, limit: 100 })}` }]);
-  return Array.isArray(data) ? data : [];
+  type Page = { data?: Contact[]; meta?: { cursor?: string | null; hasMore?: boolean } };
+  const all: Contact[] = [];
+  let cursor: string | undefined;
+  for (let page = 0; page < 20; page++) {
+    const res = await call<Page>("listContacts", [{ method: "GET", path: `/contacts${q({ tags: tag, limit: 100, cursor })}` }], true);
+    if (Array.isArray(res?.data)) all.push(...res.data);
+    cursor = res?.meta?.hasMore ? (res.meta.cursor ?? undefined) : undefined;
+    if (!cursor) break;
+  }
+  return all;
 }
 
 /** Contacts that submitted a form since a moment (newest 100 submissions) */

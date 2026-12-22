@@ -26,11 +26,7 @@
     },
     {
       "path": "/api/strategy/send",
-      "schedule": "*/10 * 17-22 12 *"
-    },
-    {
-      "path": "/api/strategy/send",
-      "schedule": "45 22 21 12 *"
+      "schedule": "*/5 * * * *"
     },
     {
       "path": "/api/feedback/send",
