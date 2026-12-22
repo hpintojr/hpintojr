@@ -47,7 +47,7 @@ export const site = {
   // Articles and features. The Press section appears once this has entries.
   press: [] as PressItem[],
   // Off since Dec 22, 2026 at Hamilton's request ("only my personal Instagram for the time being").
-  // It was https://www.instagram.com/bpcrew.falseidols/ — set it back to bring the UGC profile back everywhere.
+  // The branded UGC account is now https://www.instagram.com/bpcrew.fi/ (was bpcrew.falseidols) — set it here to bring it back to the footer, contact page and UGC button.
   ugcInstagram: null as string | null,
   social: {
     instagram: "https://www.instagram.com/hpintojr",
@@ -124,7 +124,7 @@ export const site = {
       blurb:
         "Freestyle athletics apparel. I create UGC for the brand on Instagram, and code BPCREW takes a discount off your order.",
       linkLabel: "Shop with code BPCREW",
-      // instagram: "https://www.instagram.com/bpcrew.falseidols/", (hidden Dec 22, 2026; see ugcInstagram above)
+      instagram: "https://www.instagram.com/bpcrew.fi/",
       disclosure:
         "I'm a False Idols brand ambassador. This link applies my discount code.",
       hideOnHome: true,
