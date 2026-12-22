@@ -76,3 +76,14 @@ test("emails escape the name; requests carry the link and unsubscribe line", () 
   }
   assert.ok(!render(thanks, "Eve", "").html.includes("Eve"));
 });
+
+const { profileSource } = await import("../src/lib/member-profile/source.ts");
+
+test("a profile from the QR code is labeled and tagged; unknown links are not", () => {
+  assert.deepEqual(profileSource({ medium: "qr", campaign: "lab_2027_01_04" }), {
+    source: "hamiltonpinto.com/member-profile (qr lab_2027_01_04)", tags: ["profile-via-qr"],
+  });
+  const plain = { source: "hamiltonpinto.com/member-profile", tags: [] };
+  for (const u of [undefined, null, "qr", {}, { medium: "sprint-prospect" }, { medium: ["qr"] }]) assert.deepEqual(profileSource(u), plain);
+  assert.equal(profileSource({ medium: "qr", campaign: "<b>x</b>" }).source, "hamiltonpinto.com/member-profile (qr)");
+});

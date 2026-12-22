@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { crmConfigured } from "@/lib/booking/crm-api";
 import { parseProfile } from "@/lib/member-profile/questions";
+import { profileSource } from "@/lib/member-profile/source";
 import { saveProfile } from "@/lib/member-profile/submit";
 
 const hits = new Map<string, number[]>();
@@ -36,7 +37,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "We couldn't save your answers. Please try again later." }, { status: 503 });
   }
   try {
-    await saveProfile(parsed.profile, "hamiltonpinto.com/member-profile");
+    const { source, tags } = profileSource(b.utm);
+    await saveProfile(parsed.profile, source, { tags });
   } catch (err) {
     console.error("[member-profile] save failed", String(err));
     return NextResponse.json({ ok: false, error: "We couldn't save your answers. Please try again." }, { status: 502 });
