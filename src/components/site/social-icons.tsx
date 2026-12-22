@@ -58,7 +58,7 @@ export function socialLinks(): { label: SocialLabel; href: string }[] {
     { label: "X", href: site.social.x },
     { label: "Instagram", href: site.social.instagram },
     { label: "Facebook", href: site.social.facebook },
-    { label: "UGC on Instagram", href: site.ugcInstagram },
+    ...(site.ugcInstagram ? [{ label: "UGC on Instagram" as const, href: site.ugcInstagram }] : []),
   ];
 }
 

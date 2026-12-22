@@ -83,7 +83,7 @@ export default function Ugc() {
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="#ugc-form">Work with me</ButtonLink>
             <a
-              href={site.ugcInstagram}
+              href={site.ugcInstagram ?? site.social.instagram}
               target="_blank"
               rel="noopener noreferrer me"
               className="inline-flex h-11 items-center gap-2 rounded-lg border bg-card px-5 text-sm font-semibold transition-colors hover:bg-muted"
