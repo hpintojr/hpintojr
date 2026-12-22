@@ -35,6 +35,10 @@
     {
       "path": "/api/feedback/send",
       "schedule": "*/10 18-19 28 12 *"
+    },
+    {
+      "path": "/api/member-profile/send",
+      "schedule": "*/10 18-19 29-31 12 *"
     }
   ]
 }
