@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { crmConfigured } from "@/lib/booking/crm-api";
+import { CrmError, crmConfigured, getContact } from "@/lib/booking/crm-api";
+import { savedProfile, verifyMemberToken } from "@/lib/strategy-call/member-link";
 import { assess, parseAnswers } from "@/lib/strategy-call/questions";
 import { saveApplication } from "@/lib/strategy-call/submit";
 
@@ -32,21 +33,49 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (limited(ip)) return NextResponse.json({ ok: false, error: "Too many attempts. Please try again in a few minutes." }, { status: 429 });
 
-  const parsed = parseAnswers((b.answers && typeof b.answers === "object" ? b.answers : {}) as Record<string, unknown>);
-  if (!parsed.ok) return NextResponse.json({ ok: false, error: parsed.error }, { status: 400 });
-
-  const firstName = str(b.firstName, 60);
-  const lastName = str(b.lastName, 60);
-  const email = str(b.email, 120).toLowerCase();
-  const phone = str(b.phone, 30);
-  if (!firstName) return NextResponse.json({ ok: false, error: "Please enter your first name." }, { status: 400 });
-  if (!EMAIL.test(email)) return NextResponse.json({ ok: false, error: "Please enter a valid email." }, { status: 400 });
-  if (phone.replace(/\D/g, "").length < 10) return NextResponse.json({ ok: false, error: "Please enter a valid mobile number." }, { status: 400 });
-
   if (!crmConfigured()) {
     console.error("[strategy-call] CRM_BOOKING_API_KEY is not set; application was not saved.");
     return NextResponse.json({ ok: false, error: "Applications are paused for a moment. Please email or message Hamilton instead." }, { status: 503 });
   }
+
+  const rawAnswers = { ...((b.answers && typeof b.answers === "object" ? b.answers : {}) as Record<string, unknown>) };
+  let firstName = str(b.firstName, 60);
+  let lastName = str(b.lastName, 60);
+  let email = str(b.email, 120).toLowerCase();
+  let phone = str(b.phone, 30);
+  let member = false;
+
+  // Returning member (Notion handoff C4): the link names the contact. Saved profile answers and the
+  // contact's own name and email are used; the browser only sends what was still missing.
+  if (b.memberToken !== undefined && b.memberToken !== "") {
+    const check = verifyMemberToken(b.memberToken);
+    if (check.status === "expired") {
+      return NextResponse.json({ ok: false, expired: true, error: "This link has expired. Ask for a new one, or fill in the form without it." }, { status: 410 });
+    }
+    if (check.status !== "ok") return NextResponse.json({ ok: false, error: "This link isn't valid. Please fill in the form without it." }, { status: 400 });
+    let contact;
+    try {
+      contact = await getContact(check.contactId);
+    } catch (err) {
+      if (err instanceof CrmError && err.status === 404) return NextResponse.json({ ok: false, error: "This link isn't valid. Please fill in the form without it." }, { status: 400 });
+      console.error("[strategy-call] member lookup failed", String(err));
+      return NextResponse.json({ ok: false, error: "We couldn't save your answers. Please try again." }, { status: 502 });
+    }
+    if (contact.deletedAt || !contact.email) return NextResponse.json({ ok: false, error: "This link isn't valid. Please fill in the form without it." }, { status: 400 });
+    for (const [k, v] of Object.entries(savedProfile(contact))) if (v) rawAnswers[k] = v;
+    firstName = (contact.firstName ?? "").trim() || firstName;
+    lastName = (contact.lastName ?? "").trim() || lastName;
+    email = contact.email.toLowerCase();
+    if ((contact.phone ?? "").replace(/\D/g, "").length >= 10) phone = contact.phone!;
+    member = true;
+  }
+
+  const parsed = parseAnswers(rawAnswers);
+  if (!parsed.ok) return NextResponse.json({ ok: false, error: parsed.error }, { status: 400 });
+
+  if (!firstName) return NextResponse.json({ ok: false, error: "Please enter your first name." }, { status: 400 });
+  if (!EMAIL.test(email)) return NextResponse.json({ ok: false, error: "Please enter a valid email." }, { status: 400 });
+  if (phone.replace(/\D/g, "").length < 10) return NextResponse.json({ ok: false, error: "Please enter a valid mobile number." }, { status: 400 });
 
   const assessment = assess(parsed.answers);
   const applicant = {
@@ -60,11 +89,16 @@ export async function POST(req: Request) {
   };
 
   try {
-    await saveApplication(applicant, parsed.answers, assessment, `hamiltonpinto.com/strategy-call${str(b.utm, 80) ? `?${str(b.utm, 80)}` : ""}`);
+    await saveApplication(applicant, parsed.answers, assessment, `hamiltonpinto.com/strategy-call${member ? " (member link)" : ""}${str(b.utm, 80) ? `?${str(b.utm, 80)}` : ""}`);
   } catch (err) {
     console.error("[strategy-call] save failed", String(err));
     return NextResponse.json({ ok: false, error: "We couldn't save your answers. Please try again." }, { status: 502 });
   }
 
-  return NextResponse.json({ ok: true, result: assessment.result });
+  // A verified member never typed their details, so the calendar gets them from here
+  return NextResponse.json({
+    ok: true,
+    result: assessment.result,
+    ...(member ? { prefill: { firstName, lastName, email, phone } } : {}),
+  });
 }

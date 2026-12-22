@@ -153,7 +153,17 @@ export async function cancelAppointment(id: string, reason: string) {
   ]);
 }
 
-export type Contact = { id: string; email?: string | null; firstName?: string | null; lastName?: string | null; tags?: string[] };
+export type Contact = {
+  id: string;
+  email?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
+  phone?: string | null;
+  company?: string | null;
+  tags?: string[];
+  customFields?: Record<string, unknown> | null;
+  deletedAt?: string | number | null;
+};
 
 /** Everyone with a tag (the CRM returns 100 per page) */
 export async function listContactsByTag(tag: string): Promise<Contact[]> {
@@ -192,6 +202,12 @@ export async function listFormContactIds(formId: string, since: number): Promise
 /** Plain transactional email, not tied to a contact */
 export async function sendEmail(o: { to: string; subject: string; html: string; text: string }) {
   await call("sendEmail", [{ method: "POST", path: `/emails/send`, body: { to: [o.to], subject: o.subject, bodyHtml: o.html, bodyText: o.text } }]);
+}
+
+/** Exact email lookup. Returns null when nobody has that email. */
+export async function findContactByEmail(email: string): Promise<Contact | null> {
+  const data = await call<Contact[]>("findContactByEmail", [{ method: "GET", path: `/contacts${q({ email, limit: 1 })}` }]);
+  return Array.isArray(data) && data[0] ? data[0] : null;
 }
 
 export async function getContact(id: string): Promise<Contact> {
