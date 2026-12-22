@@ -47,6 +47,9 @@ async function tellHost(subject: string, line: string) {
   );
 }
 
+/** Bounced, unsubscribed or opted out. Asking not to get the feedback survey doesn't stop session emails. */
+const stopped = (c: crm.Contact) => blocked({ ...c, tags: (c.tags ?? []).filter((t) => t !== "feedback-do-not-ask") });
+
 const nameOf = (c: crm.Contact) => [c.firstName, c.lastName].filter(Boolean).join(" ") || "Someone";
 
 /** Record the tags, then send. If the send fails, undo them and note the failure: one more try, then stop and tell Hamilton. */
@@ -75,7 +78,7 @@ async function sendOnce(c: crm.Contact, id: MailId, now: number) {
 export async function confirmRegistration(contactId: string) {
   const c = await crm.getContact(contactId);
   const now = Date.now();
-  if (!blocked(c) && nextMail(c.tags ?? [], plan, now) === "confirm") await sendOnce(c, "confirm", now);
+  if (!stopped(c) && nextMail(c.tags ?? [], plan, now) === "confirm") await sendOnce(c, "confirm", now);
 }
 
 /** Tags anyone who used the old CRM form after the Dec 21 session, so they count as registered */
@@ -103,12 +106,12 @@ async function run(now: number) {
   await adoptOldFormSignups(list).catch((err) => console.error("[strategy] old form check failed", String(err)));
 
   for (const row of onePerPerson(list, plan)) {
-    if (blocked(row) || !nextMail(row.tags ?? [], plan, now)) continue;
+    if (stopped(row) || !nextMail(row.tags ?? [], plan, now)) continue;
     if (Date.now() - began > RUN_BUDGET) break; // the next run carries on
     try {
       // Fresh copy, so an overlapping run can't double-send
       const c = await patient(() => crm.getContact(row.id));
-      const id = blocked(c) ? null : nextMail(c.tags ?? [], plan, now);
+      const id = stopped(c) ? null : nextMail(c.tags ?? [], plan, now);
       if (!id) continue;
       await sendOnce(c, id, now);
       if (id === "confirm") report.confirmed++;
