@@ -9,6 +9,9 @@ import { blocked } from "@/lib/feedback/send";
 import { render, requests, thanks } from "./emails";
 import { COHORT_TAG, COMPLETE_TAG, REQUESTS_START, THANKS_APPROVED, THANKS_TAG, dueWave, needsWave, peopleToAsk } from "./schedule";
 
+/** Stop early enough that a run is never cut off between recording a tag and sending */
+const RUN_BUDGET = 200_000;
+
 export const PROFILE_URL = `${site.url}/member-profile`;
 
 /** Adds the tag, sends, and puts the tags back if the send fails */
@@ -37,8 +40,9 @@ async function run(now: number, start: string | null) {
   if (!wave) return report;
   report.wave = wave.id;
   const needs = (c: crm.Contact) => !blocked(c) && needsWave(c.tags ?? [], wave);
-  // listContactsByTag returns up to 100 per tag
+  const began = Date.now();
   for (const row of peopleToAsk(await crm.listContactsByTag(COHORT_TAG), await crm.listContactsByTag(COMPLETE_TAG))) {
+    if (Date.now() - began > RUN_BUDGET) break; // the next run carries on
     try {
       // Fresh copy, so someone who just finished the form, or an overlapping run, is skipped
       const c = needs(row) ? await crm.getContact(row.id) : null;

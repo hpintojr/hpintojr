@@ -2,7 +2,8 @@ import { connection, NextResponse } from "next/server";
 import { crmConfigured } from "@/lib/booking/crm-api";
 import { sendFeedbackEmails } from "@/lib/feedback/send";
 
-export const maxDuration = 60;
+// Long enough to wait out the CRM's rate limit without being cut off between recording a tag and sending
+export const maxDuration = 300;
 
 /**
  * GET /api/feedback/send: sends the Feedback and Review survey wave that is due (see
