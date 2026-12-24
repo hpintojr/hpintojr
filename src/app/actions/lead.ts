@@ -79,6 +79,28 @@ export async function submitLead(
     callbackRequested: "no",
     submittedAt: new Date().toISOString(),
   });
+  // The CRM has turned webhook calls away since late December 2026, so keep a second way in.
+  const saveDirectly = async () => {
+    if (!process.env.CRM_BOOKING_API_KEY) return false;
+    try {
+      const { saveNoteLead } = await import("@/lib/pipeline/save-note-lead");
+      await saveNoteLead({
+        firstName,
+        lastName: rest.join(" "),
+        email,
+        phone,
+        company,
+        topic,
+        message: service ? `Service: ${service}\n\n${message}` : message,
+        source: `hamiltonpinto.com/${page}`,
+      });
+      return true;
+    } catch (err) {
+      console.error("Saving the lead directly failed too.", String(err));
+      return false;
+    }
+  };
+
   try {
     const headers: Record<string, string> = { "Content-Type": "application/json" };
     if (crmUrl && secret) {
@@ -91,13 +113,15 @@ export async function submitLead(
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
-  } catch {
-    console.error("CRM lead delivery failed; no successful delivery was confirmed.");
-    return {
-      status: "error",
-      message:
-        "Sorry, something went wrong sending your message. Please try again or reach out on Instagram.",
-    };
+  } catch (err) {
+    console.error("CRM webhook delivery failed; saving the lead directly.", String(err));
+    if (!(await saveDirectly())) {
+      return {
+        status: "error",
+        message:
+          "Sorry, something went wrong sending your message. Please try again or reach out on Instagram.",
+      };
+    }
   }
 
   // Tell Hamilton. The lead is already delivered, so a failed alert never shows the visitor an error.
