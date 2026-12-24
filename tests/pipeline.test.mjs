@@ -10,7 +10,7 @@ const load = (path, stubs = {}, env = {}) => {
   const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const exports = {};
   const real = createRequire(import.meta.url);
-  vm.runInNewContext(compiled, { exports, require: (id) => stubs[id] ?? real(id), process: { env }, console: { log() {}, warn() {}, error() {} }, Intl, Date, fetch: async () => ({ ok: true }), AbortSignal });
+  vm.runInNewContext(compiled, { exports, require: (id) => stubs[id] ?? real(id), process: { env }, console: { log() {}, warn() {}, error() {} }, Intl, Date, fetch: async () => ({ ok: stubs.webhookOk !== false, status: 500 }), AbortSignal });
   return exports;
 };
 const stages = load('../src/lib/pipeline/stages.ts');
@@ -113,4 +113,25 @@ test('website note: Hamilton is emailed after delivery, and a failed alert does 
   assert.match(seen[0].subject, /Ann Lee/);
   const bad = load('../src/app/actions/lead.ts', { '@/lib/host-alert': { alertHost: async () => { throw new Error('down'); } } }, env);
   assert.equal((await bad.submitLead({}, data())).status, 'success');
+});
+
+test('website note: when the CRM webhook fails, the message is saved directly, and only then counts as sent', async () => {
+  const data = () => { const d = new FormData(); for (const [k, v] of Object.entries({ name: 'Ann Lee', email: 'ann@example.com', message: 'Please call me about CRM.', topic: 'Other', page: 'contact' })) d.set(k, v); return d; };
+  const env = { CRM_WEBHOOK_URL: 'https://crm.example.test/intake', CRM_WEBHOOK_SECRET: 's', CRM_BOOKING_API_KEY: 'k' };
+  const run = async (over) => {
+    const { calls, crm } = crmStub(over);
+    const deals = load('../src/lib/pipeline/deals.ts', { '@/lib/booking/crm-api': crm, './stages': stages });
+    const note = load('../src/lib/pipeline/save-note-lead.ts', { '@/lib/booking/crm-api': crm, './deals': deals });
+    const alerts = [];
+    const lead = load('../src/app/actions/lead.ts', { webhookOk: false, '@/lib/pipeline/save-note-lead': note, '@/lib/host-alert': { alertHost: async (o) => alerts.push(o) } }, env);
+    return { calls, alerts, status: (await lead.submitLead({}, data())).status };
+  };
+  const ok = await run();
+  assert.equal(ok.status, 'success');
+  assert.equal(ok.alerts.length, 1);
+  assert.match(ok.calls.find((c) => c[0] === 'note')[2], /Please call me about CRM/);
+  assert.equal(ok.calls.find((c) => c[0] === 'create')[1].stageId, STAGE.newLead);
+  const lost = await run({ addContactNote: async () => { throw new Error('down'); } });
+  assert.equal(lost.status, 'error');
+  assert.equal(lost.alerts.length, 0);
 });

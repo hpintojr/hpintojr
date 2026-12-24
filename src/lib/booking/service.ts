@@ -117,23 +117,20 @@ export async function book(i: BookInput) {
     } catch (err) {
       console.error("[booking] confirmation email failed", id, String(err));
     }
-    // The CRM's "appointment booked" trigger is unreliable, so the deal and alert happen here. They run after the guest has their answer, so they can neither slow nor fail the booking.
+    // The CRM's "appointment booked" trigger is unreliable, so the deal happens here. It runs after the guest has their answer, so it can neither slow nor fail the booking.
     after(async () => {
       const guest = `${i.firstName} ${i.lastName}`.trim();
       const deal = await syncDeal("booked", { contactId, name: `${guest}: ${i.cal.name}`, source: i.source });
-      const when = new Intl.DateTimeFormat("en-US", { timeZone: i.cal.timezone, dateStyle: "full", timeStyle: "short" }).format(new Date(startMs));
+      // The calendar already emails Hamilton a host copy of every booking, so only write when the deal needs a hand
+      if (deal !== "failed") return;
       await alertHost({
-        subject: `Session booked: ${guest}, ${when} PT`,
+        subject: `Deal not updated for a new booking: ${guest}`,
         lines: [
           ["Name", guest],
           ["Email", i.email],
           ["Phone", i.phone],
-          ["Company", i.company],
-          ["Website", i.website],
-          ...Object.entries(i.answers ?? {}),
-          ["Notes", i.message],
-          ["Deal", { created: "Created in Discovery Call Booked", moved: "Moved to Discovery Call Booked", kept: "Already further along, left where it is", failed: "Not updated, please check the CRM" }[deal]],
         ],
+        footer: "The session itself is booked. Please move or add their deal in Discovery Call Booked.",
       });
     });
   }
