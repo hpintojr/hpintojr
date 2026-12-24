@@ -5,6 +5,12 @@ export type DealResult = "created" | "moved" | "kept" | "failed";
 
 /** Keeps the contact's deal in step with what just happened. Sets no value. Never throws. */
 export async function syncDeal(event: "lead" | "booked" | "completed", o: { contactId: string; name: string; source: string }): Promise<DealResult> {
+  const result = await run(event, o);
+  console.log(`[pipeline] ${event} ${o.contactId}: ${result}`);
+  return result;
+}
+
+async function run(event: "lead" | "booked" | "completed", o: { contactId: string; name: string; source: string }): Promise<DealResult> {
   try {
     const open = (await crm.listOpenOpportunities(o.contactId, PIPELINE_ID)).filter((d) => d.contactId === o.contactId && d.pipelineId === PIPELINE_ID);
     const p = plan(event, open);
