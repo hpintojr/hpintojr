@@ -323,3 +323,13 @@ export async function listOpenOpportunities(contactId: string, pipelineId: strin
 export async function createOpportunity(body: Parameters<typeof upsertOpportunity>[0]): Promise<Opportunity> {
   return call("createOpportunity", [{ method: "POST", path: `/opportunities`, body }]);
 }
+
+/** Moves a deal to another stage of its pipeline */
+export async function moveOpportunity(id: string, stageId: string) {
+  return call("moveOpportunity", [
+    { method: "PATCH", path: `/opportunities/${id}/stage`, body: { stageId } },
+    { method: "PUT", path: `/opportunities/${id}/stage`, body: { stageId } },
+    { method: "POST", path: `/opportunities/${id}/stage`, body: { stageId } },
+    { method: "PATCH", path: `/opportunities/${id}`, body: { stageId } },
+  ]);
+}

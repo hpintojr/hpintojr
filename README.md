@@ -56,11 +56,21 @@ Before switching `/card/book` to `/book`: turn off the calendar's built-in guest
 Static HTML in `public/card`, served through rewrites in `next.config.ts` (no site header or nav, `noindex`).
 
 - `/card`: swipeable carousel of three QR codes (`public/card/qr-join|book|saved.png/.svg`). `/card#book` and `/card#contact` open on the second and third code.
-- `/card/join`: redirects to the Hamilton Pinto sub-account card form (`https://crm.sulus.ai/f/z17f2cp0q9pcb0ny1hhp8trgkd8m1kje`). Until 2026-12-13 it pointed at the Mercury CRM form `z17dar9da2f3kjjngejve043ss8gtzf9`.
-- `/card/book`: embeds the Hamilton Pinto sub-account **Strategy Session** calendar (`https://crm.sulus.ai/b/strategy-session1`, 60 minutes, Google Meet) in an iframe. Planned: a native booking page backed by the sub-account's booking API. Until 2026-12-13 it embedded the Mercury CRM calendar `strategy-session`.
+- The three codes are tracked: they encode the Hamilton Pinto sub-account's QR codes (**Hamilton Card - Join / Book / Saved**, under QR Codes in the CRM), which count each scan and redirect to `/card/join`, `/book` and `/card/saved`. To change where a code leads, edit it in the CRM; the image stays the same. Codes made before 2026-12-24 (plain links, and the ones in Mercury CRM) keep working because the pages keep their addresses.
+- `/card/join`: "Share your info" form (name, phone and email; address optional). It posts to `/api/card/join`, which saves the contact, opens a New Lead deal and emails Hamilton. Until 2026-12-24 it redirected to the CRM form `z17f2cp0q9pcb0ny1hhp8trgkd8m1kje`, whose submissions stopped starting workflows.
+- `/card/book`: redirects to the native booking page, `/book`.
 - `/card/saved`: phone, email, socials, False Idols (code BPCREW) and `public/hamilton.vcf` (with photo).
 
-If a URL changes, regenerate the matching QR code with the same path so printed cards keep working.
+## Pipeline automations (src/lib/pipeline)
+
+The CRM's form and appointment triggers stopped starting workflows in December 2026, so the site does this work itself through the sub-account API. It sets no deal value and never emails or texts the lead.
+
+- Card sign-up: deal in New Lead when the person has no open deal, email to Hamilton.
+- Booking on `/book`: a New Lead or Qualified deal moves to Discovery Call Booked, or one is created there; email to Hamilton.
+- Session marked Completed or No-show in the CRM: picked up within 10 minutes by `/api/booking/reminders`. Completed moves the deal to Discovery Call Completed; No-show adds the `discovery-no-show` tag. Email to Hamilton either way. Only sessions from 2026-12-24 on.
+- Website note (`submitLead`): email to Hamilton with the message. The CRM webhook still saves the lead.
+
+Alerts go to `HOST_ALERT_EMAIL`, then `STRATEGY_CALL_ALERT_EMAIL`, then hpintojr@gmail.com.
 
 ## Event page (/ama)
 
