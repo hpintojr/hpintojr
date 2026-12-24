@@ -135,3 +135,22 @@ test('website note: when the CRM webhook fails, the message is saved directly, a
   assert.equal(lost.status, 'error');
   assert.equal(lost.alerts.length, 0);
 });
+
+test('moving a deal: a reply that leaves the deal in place does not count, and the next way is tried', async () => {
+  const run = async (moves) => {
+    const seen = [];
+    const source = readFileSync(new URL('../src/lib/booking/crm-api.ts', import.meta.url), 'utf8');
+    const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+    const exports = {};
+    const fetch = async (url, init) => {
+      seen.push(init.method);
+      const stageId = moves === init.method ? JSON.parse(init.body).stageId : 'old';
+      return { status: 200, ok: true, text: async () => JSON.stringify({ data: { id: 'd1', stageId } }) };
+    };
+    vm.runInNewContext(compiled, { exports, require: () => ({ asciiHtml: (x) => x }), process: { env: { CRM_BOOKING_API_KEY: 'k', CRM_BOOKING_API_URL: 'https://crm.example.test' } }, console, fetch });
+    return { seen, result: await exports.moveOpportunity('d1', 'new').then(() => 'moved', () => 'failed') };
+  };
+  same(await run('POST'), { seen: ['POST'], result: 'moved' });
+  same(await run('PATCH'), { seen: ['POST', 'PUT', 'PATCH'], result: 'moved' });
+  assert.equal((await run('none')).result, 'failed');
+});

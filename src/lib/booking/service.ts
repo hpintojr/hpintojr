@@ -116,8 +116,8 @@ export async function book(i: BookInput) {
     } catch (err) {
       console.error("[booking] confirmation email failed", id, String(err));
     }
-    // The CRM's "appointment booked" trigger is unreliable, so the deal happens here, before the guest gets their
-    // answer. (Run after the response on Vercel, it left the deal where it was.) It never throws, so it can't fail the booking.
+    // The CRM's "appointment booked" trigger is unreliable, so the deal happens here. It never throws,
+    // so it can't fail the booking.
     const guest = `${i.firstName} ${i.lastName}`.trim();
     const deal = await syncDeal("booked", { contactId, name: `${guest}: ${i.cal.name}`, source: i.source });
     // The calendar already emails Hamilton a host copy of every booking, so only write when the deal needs a hand
