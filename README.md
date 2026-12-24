@@ -66,7 +66,7 @@ Static HTML in `public/card`, served through rewrites in `next.config.ts` (no si
 The CRM's form and appointment triggers stopped starting workflows in December 2026, so the site does this work itself through the sub-account API. It sets no deal value and never emails or texts the lead.
 
 - Card sign-up: deal in New Lead when the person has no open deal, email to Hamilton.
-- Booking on `/book`: a New Lead or Qualified deal moves to Discovery Call Booked, or one is created there; email to Hamilton.
+- Booking on `/book`: a New Lead or Qualified deal moves to Discovery Call Booked, or one is created there. The calendar's own host copy is the alert, so the site only emails Hamilton if the deal could not be updated.
 - Session marked Completed or No-show in the CRM: picked up within 10 minutes by `/api/booking/reminders`. Completed moves the deal to Discovery Call Completed; No-show adds the `discovery-no-show` tag. Email to Hamilton either way. Only sessions from 2026-12-24 on.
 - Website note (`submitLead`): email to Hamilton with the message. The CRM webhook still saves the lead.
 
