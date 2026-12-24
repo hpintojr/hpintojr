@@ -324,14 +324,25 @@ export async function createOpportunity(body: Parameters<typeof upsertOpportunit
   return call("createOpportunity", [{ method: "POST", path: `/opportunities`, body }]);
 }
 
-/** Moves a deal to another stage of its pipeline, and checks that the CRM really moved it */
+/**
+ * Moves a deal to another stage of its pipeline. Seen live on Dec 24, 2026: PATCH /opportunities/{id}/stage
+ * answers 200 and returns the deal unmoved, so each way is checked against the stage the CRM returns.
+ */
 export async function moveOpportunity(id: string, stageId: string) {
-  const deal = await call<Partial<Opportunity>>("moveOpportunity", [
-    { method: "PATCH", path: `/opportunities/${id}/stage`, body: { stageId } },
-    { method: "PUT", path: `/opportunities/${id}/stage`, body: { stageId } },
+  const ways: Candidate[] = [
     { method: "POST", path: `/opportunities/${id}/stage`, body: { stageId } },
+    { method: "PUT", path: `/opportunities/${id}/stage`, body: { stageId } },
     { method: "PATCH", path: `/opportunities/${id}`, body: { stageId } },
-  ]);
-  if (deal?.stageId !== stageId) throw new CrmError(502, `Deal ${id} did not move to ${stageId}`);
-  return deal;
+  ];
+  const tried: string[] = [];
+  for (const way of ways) {
+    try {
+      const deal = await call<Partial<Opportunity>>(`moveOpportunity ${way.method}`, [way]);
+      if (deal?.stageId === stageId) return deal;
+      tried.push(`${way.method}: accepted but not moved`);
+    } catch (err) {
+      tried.push(`${way.method}: ${err instanceof CrmError ? err.status : String(err)}`);
+    }
+  }
+  throw new CrmError(502, `Deal ${id} did not move to ${stageId} (${tried.join(", ")})`);
 }
