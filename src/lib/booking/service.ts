@@ -3,10 +3,13 @@
  * The CRM holds the appointments; the site sends the branded emails itself (calendar
  * built-in guest emails are switched off in the CRM so guests never get two).
  */
+import { after } from "next/server";
 import { calendars, calendarById, type BookingCalendar } from "./config";
 import * as crm from "./crm-api";
 import { buildEmail, type EmailKind } from "./emails";
 import { TZ_LINE, timeZoneFromNotes } from "./links";
+import { alertHost } from "@/lib/host-alert";
+import { syncDeal } from "@/lib/pipeline/deals";
 
 /** YYYY-MM-DD for a moment, in a time zone */
 export function ymd(d: Date, tz: string) {
@@ -114,6 +117,25 @@ export async function book(i: BookInput) {
     } catch (err) {
       console.error("[booking] confirmation email failed", id, String(err));
     }
+    // The CRM's "appointment booked" trigger is unreliable, so the deal and alert happen here. They run after the guest has their answer, so they can neither slow nor fail the booking.
+    after(async () => {
+      const guest = `${i.firstName} ${i.lastName}`.trim();
+      const deal = await syncDeal("booked", { contactId, name: `${guest}: ${i.cal.name}`, source: i.source });
+      const when = new Intl.DateTimeFormat("en-US", { timeZone: i.cal.timezone, dateStyle: "full", timeStyle: "short" }).format(new Date(startMs));
+      await alertHost({
+        subject: `Session booked: ${guest}, ${when} PT`,
+        lines: [
+          ["Name", guest],
+          ["Email", i.email],
+          ["Phone", i.phone],
+          ["Company", i.company],
+          ["Website", i.website],
+          ...Object.entries(i.answers ?? {}),
+          ["Notes", i.message],
+          ["Deal", { created: "Created in Discovery Call Booked", moved: "Moved to Discovery Call Booked", kept: "Already further along, left where it is", failed: "Not updated, please check the CRM" }[deal]],
+        ],
+      });
+    });
   }
   return { ok: true as const, appointmentId: id, start: new Date(startMs).toISOString(), end: new Date(endMs).toISOString(), emailed };
 }

@@ -100,6 +100,29 @@ export async function submitLead(
     };
   }
 
+  // Tell Hamilton. The lead is already delivered, so a failed alert never shows the visitor an error.
+  if (process.env.CRM_BOOKING_API_KEY) {
+    try {
+      const { alertHost } = await import("@/lib/host-alert");
+      await alertHost({
+        subject: `New website note: ${name} (${topic})`,
+        lines: [
+          ["Name", name],
+          ["Email", email],
+          ["Phone", phone],
+          ["Company", company],
+          ["Topic", topic],
+          ["Service", service],
+          ["Message", message],
+          ["Page", `hamiltonpinto.com/${page}`],
+        ],
+        footer: "Saved to your Hamilton Pinto CRM account.",
+      });
+    } catch {
+      console.error("Website note alert failed; the lead itself was delivered.");
+    }
+  }
+
   return {
     status: "success",
     message: "Thanks! Your message is in. I'll get back to you shortly.",

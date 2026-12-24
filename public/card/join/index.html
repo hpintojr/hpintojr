@@ -7,15 +7,58 @@
 <meta name="robots" content="noindex">
 <title>Connect with Hamilton Pinto Jr.</title>
 <meta name="description" content="Share your details and save Hamilton Pinto Jr.'s contact.">
-<meta http-equiv="refresh" content="0;url=https://crm.sulus.ai/f/z17f2cp0q9pcb0ny1hhp8trgkd8m1kje">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/card/card.css">
+<style>
+.rf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:0;text-align:left}
+.rf label{display:block;font-size:14px;font-weight:600;color:var(--text)}
+.rf .full{grid-column:1/-1}
+.rf label i{font-style:normal;color:var(--brand)}
+.rf label small{font-weight:400;font-size:13px;color:var(--muted)}
+.rf input{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 13px;font:inherit;font-size:16px;font-weight:400;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:12px}
+.rf input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.rf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rf .err{margin:0;padding:12px 14px;border-radius:12px;background:#fdf0ed;color:#a3321f;font-size:14.5px}
+.rf .err[hidden]{display:none}
+.rf .btn{margin:4px 0 0;cursor:pointer;font:inherit;font-weight:600}
+.rf .btn[disabled]{opacity:.6;cursor:default}
+@media (max-width:340px){.rf{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <main class="card">
-<p>Taking you to the contact form…</p>
-<p><a href="https://crm.sulus.ai/f/z17f2cp0q9pcb0ny1hhp8trgkd8m1kje">Continue</a></p>
+<img class="photo" src="/hamilton-pinto-jr.jpg" alt="Hamilton Pinto Jr." width="104" height="104">
+<h1>Stay in touch</h1>
+<p>Leave your name, phone and email, then save my contact.</p>
+<form class="rf" id="join-form" method="post" action="/api/card/join">
+<label>First name <i aria-hidden="true">*</i><input name="firstName" required maxlength="60" autocomplete="given-name"></label>
+<label>Last name <i aria-hidden="true">*</i><input name="lastName" required maxlength="60" autocomplete="family-name"></label>
+<label class="full">Phone <i aria-hidden="true">*</i><input name="phone" required type="tel" maxlength="25" autocomplete="tel"></label>
+<label class="full">Email <i aria-hidden="true">*</i><input name="email" required type="email" maxlength="120" autocomplete="email"></label>
+<label class="full">Address <small>(optional)</small><input name="address" maxlength="200" autocomplete="street-address"></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_hp" tabindex="-1" autocomplete="off"></label></div>
+<p class="err full" id="join-err" role="alert" hidden></p>
+<button class="btn primary full" type="submit">Share your info</button>
+</form>
+<p class="small">I use your details only to follow up with you.</p>
+<p class="small"><a class="link" href="/card/saved">Skip to my contact info</a></p>
+<p class="member-led" style="margin:22px 0 0;text-align:center;font-size:12px;line-height:1.5;color:#6b7b80">Hamilton Pinto Jr. &middot; Pod 3 Leader &middot; MasterClass Executive AI Labs, Fall 2026 Cohort 2 &middot; Member-Led</p>
 </main>
-<script>location.replace("https://crm.sulus.ai/f/z17f2cp0q9pcb0ny1hhp8trgkd8m1kje");</script>
+<script>
+(function(){
+var f=document.getElementById('join-form'),err=document.getElementById('join-err'),btn=f.querySelector('button');
+if(!window.fetch||!window.FormData||!Object.fromEntries)return;
+function idle(){btn.disabled=false;btn.textContent='Share your info'}
+window.addEventListener('pageshow',idle);
+f.addEventListener('submit',function(e){
+e.preventDefault();if(btn.disabled)return;
+btn.disabled=true;btn.textContent='Saving your info\u2026';err.hidden=true;
+fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
+.then(function(r){return r.json().catch(function(){return {}})})
+.then(function(o){if(!o.ok)throw new Error(o.error||'We couldn\u2019t save your info. Please try again.');location.href=o.next})
+.catch(function(x){idle();err.textContent=x instanceof TypeError?'We couldn\u2019t reach the site. Check your connection and try again.':x.message;err.hidden=false});
+});
+})();
+</script>
 </body>
 </html>
