@@ -324,12 +324,14 @@ export async function createOpportunity(body: Parameters<typeof upsertOpportunit
   return call("createOpportunity", [{ method: "POST", path: `/opportunities`, body }]);
 }
 
-/** Moves a deal to another stage of its pipeline */
+/** Moves a deal to another stage of its pipeline, and checks that the CRM really moved it */
 export async function moveOpportunity(id: string, stageId: string) {
-  return call("moveOpportunity", [
+  const deal = await call<Partial<Opportunity>>("moveOpportunity", [
     { method: "PATCH", path: `/opportunities/${id}/stage`, body: { stageId } },
     { method: "PUT", path: `/opportunities/${id}/stage`, body: { stageId } },
     { method: "POST", path: `/opportunities/${id}/stage`, body: { stageId } },
     { method: "PATCH", path: `/opportunities/${id}`, body: { stageId } },
   ]);
+  if (deal?.stageId !== stageId) throw new CrmError(502, `Deal ${id} did not move to ${stageId}`);
+  return deal;
 }

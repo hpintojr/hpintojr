@@ -3,7 +3,6 @@
  * The CRM holds the appointments; the site sends the branded emails itself (calendar
  * built-in guest emails are switched off in the CRM so guests never get two).
  */
-import { after } from "next/server";
 import { calendars, calendarById, type BookingCalendar } from "./config";
 import * as crm from "./crm-api";
 import { buildEmail, type EmailKind } from "./emails";
@@ -117,12 +116,12 @@ export async function book(i: BookInput) {
     } catch (err) {
       console.error("[booking] confirmation email failed", id, String(err));
     }
-    // The CRM's "appointment booked" trigger is unreliable, so the deal happens here. It runs after the guest has their answer, so it can neither slow nor fail the booking.
-    after(async () => {
-      const guest = `${i.firstName} ${i.lastName}`.trim();
-      const deal = await syncDeal("booked", { contactId, name: `${guest}: ${i.cal.name}`, source: i.source });
-      // The calendar already emails Hamilton a host copy of every booking, so only write when the deal needs a hand
-      if (deal !== "failed") return;
+    // The CRM's "appointment booked" trigger is unreliable, so the deal happens here, before the guest gets their
+    // answer. (Run after the response on Vercel, it left the deal where it was.) It never throws, so it can't fail the booking.
+    const guest = `${i.firstName} ${i.lastName}`.trim();
+    const deal = await syncDeal("booked", { contactId, name: `${guest}: ${i.cal.name}`, source: i.source });
+    // The calendar already emails Hamilton a host copy of every booking, so only write when the deal needs a hand
+    if (deal === "failed") {
       await alertHost({
         subject: `Deal not updated for a new booking: ${guest}`,
         lines: [
@@ -132,7 +131,7 @@ export async function book(i: BookInput) {
         ],
         footer: "The session itself is booked. Please move or add their deal in Discovery Call Booked.",
       });
-    });
+    }
   }
   return { ok: true as const, appointmentId: id, start: new Date(startMs).toISOString(), end: new Date(endMs).toISOString(), emailed };
 }
